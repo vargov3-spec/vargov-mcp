@@ -9,7 +9,8 @@ Attribution: **Vargov®Design**, https://vargov.ru
 
 | file | source |
 |---|---|
-| `products.json` | `datasets/products.json` of the knowledge base (605 compositions, 8 languages) |
+| `products.json` | `datasets/products.json` of the knowledge base (629 compositions, 8 languages) |
+| `guides-*.json` | [Public configuration and workflow guides](https://github.com/vargov3-spec/vargov-ai-kb/tree/main/datasets/configurator-guides) from the knowledge base |
 | `organization.jsonld` | `references/organization.jsonld` (schema.org Organization, Person, Store) |
 | `brand-facts.json` | `references/brand-facts.json` — optional, copied only when it exists |
 | `sketchfab-models.json` | `references/sketchfab-models.json` (code → published Sketchfab model) |
@@ -19,14 +20,13 @@ Attribution: **Vargov®Design**, https://vargov.ru
 | `ceramics.json` | the ceramic collection published at https://vargov.ru/en/ceramics — group membership only (ceramic / ceramic with glass or crystal / ceramic or opaque white glass), from the brand's own material marking |
 | `manifest.json` | written by `scripts/update-data.mjs`: source path, size and sha256 of every copy |
 
-Prices are intentionally absent from the data, and materials too — except the ceramic collection,
-which the brand publishes as a page; composition dimensions are not published — every composition
-is scaled to the room it is made for.
+Prices are quoted per project. Element sizes are configuration choices. Overall dimensions depend
+on the chosen layout except for the dimensions specified for fixed products.
 
 ---
 
 Файлы в `data/` — копии открытых данных Vargov®Design под лицензией
 **Creative Commons Attribution 4.0 International (CC BY 4.0)**, той же, что у публичной
 базы знаний https://github.com/vargov3-spec/vargov-ai-kb. Указание авторства:
-**Vargov®Design**, https://vargov.ru. Цен в данных нет намеренно, материалов тоже — кроме керамической коллекции, которую бренд публикует отдельной страницей; размеры
-композиций не публикуются — каждая композиция рассчитывается под помещение.
+**Vargov®Design**, https://vargov.ru. Стоимость рассчитывается по заявке. Размеры элементов доступны
+для подбора. Габариты зависят от расстановки, у готовых изделий они заданы заранее.

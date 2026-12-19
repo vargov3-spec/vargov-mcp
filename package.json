@@ -1,8 +1,8 @@
 {
   "name": "@vargov/mcp",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "mcpName": "io.github.vargov3-spec/vargov-mcp",
-  "description": "MCP server for AI assistants: the Vargov®Design catalogue (605 made-to-order light and decorative compositions), configurator links with room dimensions, how to get IFC4 (BIM) and FBX files, brand facts. Offline: all data is bundled.",
+  "description": "Offline Vargov®Design MCP server with 629 catalogue entries, multilingual configurator guides, production briefs, PRO project protection, BIM and FBX guidance.",
   "type": "module",
   "license": "MIT",
   "author": "Vargov®Design (https://vargov.ru)",
@@ -23,7 +23,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "start": "node dist/index.js",
-    "test": "node test/smoke.mjs",
+    "test": "node test/smoke.mjs && node test/guides.mjs && node test/catalog-coverage.mjs",
     "update-data": "node scripts/update-data.mjs",
     "prepack": "npm run build"
   },

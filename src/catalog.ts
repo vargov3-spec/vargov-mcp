@@ -2,6 +2,7 @@
 
 import { FAMILIES, LANGS, getData, normalizeCode, type CeramicGroup, type Entry, type Family, type Kind, type Lang } from './data.js';
 import { dealerRouteLine } from './dealers.js';
+import { configurationGuide } from './guides.js';
 
 export const SEARCH_LIMIT_MAX = 50;
 export const SEARCH_LIMIT_DEFAULT = 10;
@@ -45,6 +46,7 @@ export const CERAMIC_LABEL: Record<CeramicGroup, string> = {
 
 export interface SearchRow {
   code: string;
+  mode: string;
   name_en: string;
   name_ru: string;
   family: Family;
@@ -167,6 +169,7 @@ export function searchCompositions(params: SearchParams): { total_matches: numbe
 function toRow(e: Entry): SearchRow {
   return {
     code: e.code,
+    mode: configurationGuide(e.code)!.mode,
     name_en: e.nameEn,
     name_ru: e.nameRu,
     family: e.p.category,
@@ -190,21 +193,21 @@ export function findEntry(codeInput: string): Entry | null {
   return getData().byCode.get(normalizeCode(codeInput)) ?? null;
 }
 
-export function mountSchemeNote(kind: Kind | null): string | null {
+export function mountSchemeNote(kind: Kind | null, code?: string): string | null {
   switch (kind) {
     case 'ribbon':
       return 'No 1:1 ceiling drawing: a ribbon has no cloud of elements; it is built differently.';
     case 'frame':
-      return 'No 1:1 ceiling drawing: the elements have no strands of their own to the ceiling — they hang from the frame, and the frame itself is suspended from the ceiling; the IFC4 file records the number of frame suspensions (property SuspensionCount) but not their coordinates, and the suspension points themselves are shown on the frame drawing and on the side view in the configurator.';
+      return 'The ceiling drawing uses the suspension points of the frame. Individual elements hang from the frame.';
     case 'ready-scene':
-      return 'No 1:1 ceiling drawing: it is a wall sconce — the composition is ready-made rather than calculated, so there is no layout and no ceiling setting-out; the IFC4 file has no ceiling fixing points.';
+      return code === 'LC0556' ? 'Fixed suspension points are used for this ceiling model.' : 'No 1:1 ceiling drawing for this mounting type.';
     default:
       return null;
   }
 }
 
-export function hasMountScheme(kind: Kind | null): boolean {
-  return kind === 'cloud' || kind === 'chain';
+export function hasMountScheme(kind: Kind | null, code?: string): boolean {
+  return kind === 'cloud' || kind === 'chain' || kind === 'frame' || (kind === 'ready-scene' && code === 'LC0556');
 }
 
 export function kindNotes(code: string, kind: Kind | null): string[] {
@@ -212,7 +215,7 @@ export function kindNotes(code: string, kind: Kind | null): string[] {
   if (kind === 'ribbon') notes.push('Ribbon: the plan Length/Width and the composition height are read from the link; the ribbon shape (wave/spiral) is chosen in the configurator; the FBX export button of a ribbon is in the ribbon panel.');
   if (kind === 'chain') notes.push('Chain composition: the form card has no effect on the assembly — the configurator lays the chain out with its own engine.');
   if (kind === 'frame') notes.push('Composition on a load-bearing frame: the number of elements is computed by the configurator from the frame pitch and length and cannot be typed by hand.');
-  if (kind === 'ready-scene') notes.push('Ready scene: the composition opens as its own 3D model; plan dimensions in the link are replaced by the size of the piece; there is no ceiling-height field: the IFC4 model is placed under a 2,700 mm ceiling (the default), and the file does not declare that height as a property.');
+  if (kind === 'ready-scene') notes.push('The composition opens as a ready-made 3D model. Its scene determines the quantities, plan and mounting.');
   if (code === 'LC0106') notes.push('LC0106: instead of plan dimensions the configurator takes the number of jellyfish and the gap between them (link keys jelly and jgap); w/l/h in the link are not used for this composition.');
   return notes;
 }
@@ -224,16 +227,16 @@ export function compositionCard(codeInput: string, lang: Lang = 'en') {
   const p = e.p;
   const L: Lang = LANGS.includes(lang) ? lang : 'en';
   const sk = d.sketchfab.get(e.code);
+  const guide = configurationGuide(e.code, L)!;
 
   const configurator = e.configurable
     ? {
         opens_with_full_calculation: true,
         kind: e.kind,
         exports: ['IFC4 model (BIM)', 'FBX model (3ds Max)', 'PDF specification', 'tender sheet'],
-        mount_scheme_1to1: hasMountScheme(e.kind),
-        ...(mountSchemeNote(e.kind) ? { mount_scheme_1to1_note: mountSchemeNote(e.kind) } : {}),
-        // element_size_series_mm (ряды размеров элементов из open-skus.json) снят 27.10.2026 до слова владельца:
-        // правило бренда «размеры не называть» — решение за ним, вернуть можно, восстановив этот блок из истории.
+        mount_scheme_1to1: hasMountScheme(e.kind, e.code),
+        mount_scheme_1to1_note: [mountSchemeNote(e.kind, e.code), hasMountScheme(e.kind, e.code)
+          ? 'Availability depends on the final mounting, suspension data and production status.' : ''].filter(Boolean).join(' '),
         ...(d.open.mixPairs?.[e.code] ? { paired_with: d.open.mixPairs[e.code] } : {}),
         link_en: linkUrl(e.code, 'en'),
         link_ru: linkUrl(e.code, 'ru'),
@@ -242,9 +245,9 @@ export function compositionCard(codeInput: string, lang: Lang = 'en') {
       }
     : {
         opens_with_full_calculation: false,
-        note: 'Calculated individually: the configurator does not calculate this composition, so it has no IFC4/FBX export, no PDF specification from the configurator and no 1:1 ceiling drawing. The link below opens the configurator showcase without a calculation; the production brief cannot be started for it. Contact the brand for a calculation.',
-        link_en: `${CONFIGURATOR_INTL}?sku=${encodeURIComponent(e.code)}&lang=en`,
-        link_ru: `${CONFIGURATOR_RU}?sku=${encodeURIComponent(e.code)}&lang=ru`,
+        note: guide.steps[0] + ' ' + guide.handoff.next,
+        link_en: configurationGuide(e.code, 'en')!.url,
+        link_ru: configurationGuide(e.code, 'ru')!.url,
       };
 
   const otherType = L !== 'ru' && L !== 'en' && p.type?.[L] ? { [L]: p.type[L] } : {};
@@ -284,9 +287,10 @@ export function compositionCard(codeInput: string, lang: Lang = 'en') {
         : 'Not in the list of certified articles of the dataset snapshot. Details: https://vargov.ru/en/certification',
     },
     configurator,
+    guide,
     elements_in_stock: 'Stock changes four times a day; see https://vargov.ru/en/in-stock',
     ...(e.ceramic ? { ceramic_collection: { group: e.ceramic, elements: CERAMIC_LABEL[e.ceramic], page: CERAMICS_PAGE } } : {}),
-    not_published: 'No price and no composition dimensions are published: every composition is made to order and scaled to the room. Materials are published only for the ceramic collection (vargov.ru/en/ceramics). Quotes come per request (info@vargov.ru, WhatsApp +7 916 537 33 52, Telegram @AntonVargov).',
+    not_published: 'Prices require a quote. Element sizes are setup options. Use the selected layout or the fixed product dimensions where specified. Contact info@vargov.ru, WhatsApp +7 916 537 33 52, Telegram @AntonVargov.',
     supply_and_installation: dealerRouteLine('en'),
   };
 }
@@ -302,12 +306,21 @@ export interface LinkParams {
   ceilingMm?: number;
   lang?: Lang;
   openOnFormStep?: boolean;
+  jellyCount?: number;
+  jellyGapMm?: number;
+  form?: 'wave' | 'ring' | 'cascade' | 'cube' | 'dome';
+  density?: 'airy' | 'medium' | 'dense';
+  sizes?: string[];
+  topMm?: number;
 }
 
 export interface LinkError {
   error: string;
   code?: string;
   product_page?: string;
+  next_step?: string;
+  author_url?: string;
+  brief_url?: string;
 }
 
 /** The configurator does not build a plan smaller than 300 × 300 mm (link-keys contract, memory of the configurator's author, 25.09.2026). */
@@ -328,19 +341,24 @@ export function buildConfiguratorLink(params: LinkParams): { url: string; code: 
   const code = normalizeCode(params.code);
   const e = d.byCode.get(code);
   const lang: Lang = params.lang && LANGS.includes(params.lang) ? params.lang : 'en';
+  const guide = configurationGuide(code, lang);
   if (!d.openSet.has(code)) {
     return {
-      error: e
-        ? `${code} is calculated individually: the configurator does not open it with a calculation (360 of 605 compositions do). A link with ?sku=${code} would only open the showcase. Use the product page and contact the brand for a calculation.`
-        : `${code} is not a code of the Vargov®Design catalogue (LC0001…LC0602, some with a -1/-2 suffix). Use search_compositions to find the code.`,
+      error: guide
+        ? guide.steps[0]
+        : `${code} is not a code of the Vargov®Design catalogue (LC0001…LC0631, some with a -1/-2 suffix). Use search_compositions to find the code.`,
       code,
+      ...(guide ? { next_step: guide.handoff.next, brief_url: guide.handoff.brief, author_url: guide.authorExample?.url } : {}),
       ...(e ? { product_page: e.p.urls?.[lang] ?? sitePage(code, lang) } : {}),
     };
   }
 
-  const w = intMm('lengthMm', params.lengthMm, PLAN_MIN_MM);
-  const l = intMm('widthMm', params.widthMm, PLAN_MIN_MM);
-  const h = intMm('heightMm', params.heightMm, 1);
+  if (!guide) return { code, error: 'Configuration guide unavailable.' };
+  const usesPlan = guide.mode !== 'jelly' && guide.mode !== 'fixed';
+  const min = guide.minPlanMm ?? PLAN_MIN_MM;
+  const w = intMm('lengthMm', usesPlan ? params.lengthMm : undefined, min);
+  const l = intMm('widthMm', usesPlan ? params.widthMm : undefined, min);
+  const h = intMm('heightMm', usesPlan ? params.heightMm : undefined, 1);
   const ceil = intMm('ceilingMm', params.ceilingMm, 1);
   for (const v of [w, l, h, ceil]) if (v && typeof v === 'object') return v;
 
@@ -366,7 +384,55 @@ export function buildConfiguratorLink(params: LinkParams): { url: string; code: 
   }
   q.set('lang', lang);
   keys.lang = 'interface language';
-  if (params.openOnFormStep) {
+  if (params.jellyCount !== undefined || params.jellyGapMm !== undefined) {
+    if (guide.mode !== 'jelly') return { code, error: 'Count and gap apply to LC0106 only.' };
+    if (params.jellyCount !== undefined) {
+      if (!Number.isInteger(params.jellyCount) || params.jellyCount < 1 || params.jellyCount > 60)
+        return { code, error: 'jellyCount must be an integer from 1 to 60.' };
+      q.set('jelly', String(params.jellyCount));
+      keys.jelly = 'number of jellyfish';
+    }
+    const gap = intMm('jellyGapMm', params.jellyGapMm, 300);
+    if (gap && typeof gap === 'object') return gap;
+    if (typeof gap === 'number') {
+      q.set('jgap', String(gap));
+      keys.jgap = 'spacing in mm';
+    }
+  }
+  if (params.form !== undefined || params.density !== undefined || params.topMm !== undefined || params.sizes !== undefined) {
+    if (guide.mode !== 'free') return { code, error: 'Use the article-specific layout settings from configuration_guide.' };
+    if (typeof w !== 'number' || typeof l !== 'number' || typeof h !== 'number')
+      return { code, error: 'Provide the length, width and height of the composition zone in mm.' };
+    if (params.form === 'ring' && w !== l) return { code, error: 'A ring requires equal plan dimensions.' };
+    if (params.sizes) {
+      // Use the index of the display label. A label such as L200 can map to sh, not sd.
+      const series = d.open.series[code];
+      const axis = series?.sh ? 'sh' : 'sd';
+      const values = series?.[axis];
+      const labels = guide.sizes?.available;
+      if (!labels || !values || labels.length !== values.length || !params.sizes.length)
+        return { code, error: 'Check the size options in the configurator.' };
+      const chosen = params.sizes.map(label => values[labels.indexOf(label)]);
+      if (chosen.some(n => !Number.isFinite(n))) return { code, error: 'Choose exact element labels from configuration_guide.sizes.available.' };
+      q.set(axis, [...new Set(chosen)].join(','));
+      keys[axis] = 'selected element sizes';
+    }
+    const top = params.topMm ?? 100;
+    if (!Number.isInteger(top) || top < 100 || top > 5000 || h + top >= (params.ceilingMm ?? 2700))
+      return { code, error: 'Use a top offset of 100 to 5000 mm and leave clearance below the composition.' };
+    if (params.form) {
+      q.set('form', params.form);
+      keys.form = 'layout shape';
+    }
+    if (params.density) {
+      q.set('density', params.density);
+      keys.density = 'element density';
+    }
+    q.set('top', String(top));
+    keys.top = 'top offset in mm';
+    q.set('step', '3d');
+    keys.step = '3D preview';
+  } else if (params.openOnFormStep && guide.mode === 'free') {
     q.set('step', 'form');
     keys.step = 'form — opens the page scrolled to the "Composition form" step';
   }
@@ -376,8 +442,9 @@ export function buildConfiguratorLink(params: LinkParams): { url: string; code: 
     lang === 'ru'
       ? 'Russian interface: the Russian copy configurator.vargov.ru; the same query works on vargov.design.'
       : 'Visitors from Russia are redirected from vargov.design to configurator.vargov.ru with the same query.',
-    'All dimensions are integer millimetres. The plan Length × Width is the zone the composition is laid out in, not a product size; the composition is scaled to it.',
-    'Element sizes, colours and the composition form are chosen in the configurator; its "Share" button then copies a link that reopens the exact same calculation (the address bar does not reflect the state).',
+    ...(usesPlan ? ['Dimensions are integer millimetres for the composition zone.'] : []),
+    'Check the result in 3D. Use Share in the configurator to copy the finished design.',
+    guide.handoff.next,
     ...kindNotes(code, d.byCode.get(code)?.kind ?? null),
   ];
   return { url: host + '?' + q.toString(), code, lang, keys, notes };

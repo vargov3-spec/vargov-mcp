@@ -13,7 +13,7 @@
 
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -27,7 +27,12 @@ if (!process.env.CONFIGURATOR_DIR) {
 }
 const cfgDir = resolve(process.env.CONFIGURATOR_DIR);
 
+const languages = ['ru', 'en', 'de', 'fr', 'it', 'vi', 'es', 'ar'];
 const SOURCES = [
+  ...languages.map(lang => ({
+    to: 'guides-' + lang + '.json', src: 'vargov-ai-kb/datasets/configurator-guides/' + lang + '.json',
+    from: join(kbDir, 'datasets', 'configurator-guides', lang + '.json'), required: true, kind: 'json',
+  })),
   { to: 'products.json', src: 'vargov-ai-kb/datasets/products.json', from: join(kbDir, 'datasets', 'products.json'), required: true, kind: 'json' },
   { to: 'organization.jsonld', src: 'vargov-ai-kb/references/organization.jsonld', from: join(kbDir, 'references', 'organization.jsonld'), required: true, kind: 'json' },
   { to: 'brand-facts.json', src: 'vargov-ai-kb/references/brand-facts.json', from: join(kbDir, 'references', 'brand-facts.json'), required: false, kind: 'json' },
@@ -41,9 +46,9 @@ const SOURCES = [
 mkdirSync(dataDir, { recursive: true });
 
 // Commit of each source repository, so a snapshot can be traced without exposing local folders.
-function headOf(dir) {
+function headOf(dir, revision = 'HEAD') {
   try {
-    return execFileSync('git', ['-C', dir, 'rev-parse', '--short=12', 'HEAD'], { encoding: 'utf8' }).trim();
+    return execFileSync('git', ['-C', dir, 'rev-parse', '--short=12', revision], { encoding: 'utf8' }).trim();
   } catch {
     return null;
   }
@@ -66,7 +71,8 @@ for (const s of SOURCES) {
     }
     continue;
   }
-  const buf = readFileSync(s.from);
+  // Commit and pack the same bytes on Windows and Unix.
+  const buf = Buffer.from(readFileSync(s.from, 'utf8').replace(/\r\n/g, '\n'));
   if (s.kind === 'json') {
     try {
       JSON.parse(buf.toString('utf8'));
@@ -76,7 +82,7 @@ for (const s of SOURCES) {
       continue;
     }
   }
-  copyFileSync(s.from, join(dataDir, s.to));
+  writeFileSync(join(dataDir, s.to), buf);
   const sha256 = createHash('sha256').update(buf).digest('hex');
   manifest.files.push({ file: s.to, from: s.src, bytes: buf.length, sha256 });
   console.error(`copied ${s.to}  ${buf.length} bytes  sha256 ${sha256.slice(0, 12)}…`);
@@ -99,7 +105,7 @@ if (process.env.SITE_REPO) {
       groups[g].push(sku.toUpperCase());
     }
     for (const k of Object.keys(groups)) groups[k].sort();
-    const out = JSON.stringify({ source: 'https://vargov.ru/en/ceramics', site_commit: headOf(process.env.SITE_REPO), groups }, null, 1) + '\n';
+    const out = JSON.stringify({ source: 'https://vargov.ru/en/ceramics', site_commit: headOf(process.env.SITE_REPO, 'origin/main'), groups }, null, 1) + '\n';
     writeFileSync(join(dataDir, 'ceramics.json'), out);
     const sha256 = createHash('sha256').update(out).digest('hex');
     manifest.files.push({ file: 'ceramics.json', from: 'https://vargov.ru/en/ceramics (owner material marking of the site)', bytes: Buffer.byteLength(out), sha256 });
@@ -109,6 +115,8 @@ if (process.env.SITE_REPO) {
     failed = true;
   }
 } else if (existsSync(join(dataDir, 'ceramics.json'))) {
+  const buf = readFileSync(join(dataDir, 'ceramics.json'));
+  manifest.files.push({ file: 'ceramics.json', from: 'https://vargov.ru/en/ceramics', bytes: buf.length, sha256: createHash('sha256').update(buf).digest('hex') });
   console.error('ceramics: SITE_REPO not set — data/ceramics.json kept as it is');
 }
 
@@ -120,6 +128,25 @@ try {
     products: Array.isArray(products) ? products.length : null,
     open_skus: Array.isArray(open.skus) ? open.skus.length : null,
   };
+  const codes = new Set(products.map(p => p.code));
+  const calculated = new Set(open.skus);
+  if (codes.size !== products.length || calculated.size !== open.skus.length ||
+      open.skus.some(code => !codes.has(code))) throw new Error('Invalid catalogue or open SKU list');
+  const modes = new Map();
+  for (const lang of languages) {
+    const { models, specifications, pro } = JSON.parse(readFileSync(join(dataDir, 'guides-' + lang + '.json'), 'utf8'));
+    if (Object.keys(models).length !== codes.size) throw new Error('Guide count mismatch for ' + lang);
+    if (['en','ru'].includes(lang) && (!specifications?.steps?.length || !pro?.steps?.length)) throw new Error('Missing workflow for ' + lang);
+    for (const code of codes) {
+      const g = models[code];
+      if (g?.code !== code || g.lang !== lang || !g.steps?.length || !g.handoff?.brief ||
+          calculated.has(code) !== ['free','ribbon','frame','chain','jelly','fixed'].includes(g.mode) ||
+          (modes.has(code) && modes.get(code) !== g.mode)) throw new Error('Guide mismatch for ' + code + '/' + lang);
+      modes.set(code, g.mode);
+    }
+  }
+  manifest.counts.in_configurator = [...modes.values()].filter(mode => mode !== 'catalog').length;
+  manifest.counts.guide_languages = languages.length;
   console.error(`products: ${manifest.counts.products}, open skus: ${manifest.counts.open_skus}`);
 } catch (e) {
   console.error(`count check failed: ${e.message}`);

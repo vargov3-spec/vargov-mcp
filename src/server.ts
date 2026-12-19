@@ -7,9 +7,10 @@ import { brandFacts } from './brand.js';
 import { dealerForCountry } from './dealers.js';
 import { SEARCH_LIMIT_DEFAULT, SEARCH_LIMIT_MAX, buildConfiguratorLink, compositionCard, isLinkError, searchCompositions } from './catalog.js';
 import { FAMILIES, LANGS, getData } from './data.js';
+import { configurationGuide, projectGuide } from './guides.js';
 
 export const SERVER_NAME = 'vargov-design';
-export const SERVER_VERSION = '0.3.1';
+export const SERVER_VERSION = '0.4.0';
 
 const LangSchema = z.enum(LANGS);
 
@@ -23,9 +24,9 @@ export function createServer(): McpServer {
     { name: SERVER_NAME, version: SERVER_VERSION },
     {
       instructions:
-        'Vargov®Design: 605 made-to-order light and decorative compositions (codes LC0001…LC0602). ' +
+        'Vargov®Design: 629 made-to-order light and decorative compositions (codes LC0001…LC0631). ' +
         'Use search_compositions to find candidates for a room, get_composition for the card, build_configurator_link to open the 3D configurator with the plan dimensions and ceiling height, how_to_get_bim for the IFC4/FBX steps, brand_facts for the brand card, dealer_for_country for who supplies and installs in a given country. ' +
-        'The brand publishes no prices and no composition dimensions: every composition is scaled to the room; quotes come per request. Materials are published only for the ceramic collection (material: "ceramic" in search_compositions; vargov.ru/en/ceramics). All data is bundled; the server makes no network calls.',
+        'For setup questions use configuration_guide with the exact code, including its suffix. Follow the returned mode and ask for missing measurements. Use project_guide for the production brief or optional project protection for design professionals. Prices require a quote. Read quantities and loads from the completed design. All data is bundled. The server makes no network calls.',
     },
   );
 
@@ -34,13 +35,13 @@ export function createServer(): McpServer {
     {
       title: 'Search Vargov®Design compositions',
       description:
-        'Search the Vargov®Design catalogue: 605 made-to-order light and decorative compositions, codes LC0001…LC0602. ' +
+        'Search the Vargov®Design catalogue: 629 made-to-order light and decorative compositions, codes LC0001…LC0631. ' +
         'Full-text over codes, type labels and the brand\'s own texts (description, where it works, style) in Russian and English; other site languages are matched too. ' +
         'Filters: family (lighting | decorative | sculptural-decor | floor-table-lamps); lit (true = the lighting family or a type label mentioning light/lamp/backlit — a hint derived from labels, not a measured property); ' +
-        'awarded (has a listed award); configurable (opens in the 3D configurator with a full calculation: IFC4, FBX, PDF specification, tender sheet — 360 of 605); ' +
+        'awarded (has a listed award); configurable (opens in the 3D configurator with a full calculation: IFC4, FBX, PDF specification, tender sheet — 384 of 629); ' +
         'material: "ceramic" — the ceramic collection published at vargov.ru/en/ceramics (ceramic elements, ceramic with glass or crystal, ceramic or opaque white glass to choose; from the brand\'s own material marking). ' +
         'Returns compact rows: code, names RU/EN, family, type, flags, site pages, cover image, English snippet. ' +
-        'Then use get_composition for details and build_configurator_link to open the configurator with the room plan. No prices or composition dimensions are published.',
+        'Use get_composition for details and follow the mode in its guide. Request a quote for a price.',
       inputSchema: {
         query: z.string().max(300).optional().describe('Words or a code, e.g. "hotel lobby", "birds", "гостиная", "LC0564"'),
         family: z.enum(FAMILIES).optional(),
@@ -62,8 +63,8 @@ export function createServer(): McpServer {
       description:
         'Everything the public dataset knows about one composition by its code (LC0564, lc0564, "564" are all accepted): names RU/EN, family and type, the brand\'s texts in the requested language (default en; ru de it fr es vi ar available), ' +
         'site pages in 8 languages, cover image, 3D models (3ddd/3dsky, Sketchfab), awards, whether it is certified (fact only), ' +
-        'and the configurator status: opens with a full calculation or is calculated individually; kind (cloud of elements / ribbon / chain / on a frame / ready scene); IFC4, FBX, PDF and tender-sheet exports; whether the 1:1 ceiling drawing exists; ready links. ' +
-        'For compositions of the ceramic collection, ceramic_collection gives the group and the page. No price and no composition dimensions — they are not published.',
+        'and the setup route (calculation, author layout, individual brief or catalogue), possible exports, mounting limitations and links. ' +
+        'The guide includes the supported setup steps, suitable sizes where available, links and handoff to the project brief. Prices require a quote.',
       inputSchema: {
         code: z.string().min(1).max(20).describe('Catalogue code, e.g. LC0564 or LC0406-1'),
         lang: LangSchema.optional().describe('Language of the texts, default en'),
@@ -72,9 +73,40 @@ export function createServer(): McpServer {
     },
     async ({ code, lang }) => {
       const card = compositionCard(code, lang ?? 'en');
-      if (!card) return textResult({ error: `Code "${code}" is not in the catalogue (LC0001…LC0602, some with a -1/-2 suffix). Use search_compositions.` }, true);
+      if (!card) return textResult({ error: `Code "${code}" is not in the catalogue (LC0001…LC0631, some with a -1/-2 suffix). Use search_compositions.` }, true);
       return textResult(card);
     },
+  );
+
+  server.registerTool(
+    'configuration_guide',
+    {
+      title: 'How to configure a Vargov®Design composition',
+      description: 'Get step-by-step guidance for one catalogue code. Check mode first. Use the supported settings and authorExample when available. For individual or catalogue-only items use the manual brief. Preserve article suffixes. No network, price or load calculation.',
+      inputSchema: {
+        code: z.string().trim().min(1).max(20).describe('Article such as LC0631 or LC0406-1'),
+        lang: LangSchema.optional().describe('Language of instructions and links, default en'),
+      },
+      annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
+    },
+    async ({ code, lang }) => {
+      const guide = configurationGuide(code, lang);
+      return guide ? textResult(guide) : textResult({ error: 'Unknown code. Check the suffix or use search_compositions.' }, true);
+    },
+  );
+
+  server.registerTool(
+    'project_guide',
+    {
+      title: 'Production brief and PRO project protection',
+      description: 'Choose specifications for the customer’s production brief (ТЗ), or pro for optional project registration by a designer or architect. Returns public steps and checks in Russian or English. No login, request submission or registration is performed.',
+      inputSchema: {
+        topic: z.enum(['specifications', 'pro']),
+        lang: LangSchema.optional().describe('Russian for ru, English for all other locales'),
+      },
+      annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
+    },
+    async ({ topic, lang }) => textResult(projectGuide(topic, lang)),
   );
 
   server.registerTool(
@@ -83,17 +115,23 @@ export function createServer(): McpServer {
       title: 'Configurator link with room dimensions',
       description:
         'Builds a link that opens the Vargov®Design 3D configurator on a composition with the plan dimensions and the room ceiling height already filled in. ' +
-        'Only codes that open with a full calculation are accepted (360 of 605; others return an error with the product page). ' +
+        'Only codes that open with a full calculation are accepted (384 of 629; others return an error with the product page). ' +
         'lengthMm → the "Length" field of the plan, widthMm → the "Width" field, both integer millimetres, at least 300 (the plan is the zone the composition is laid out in, not a product size); ' +
         'heightMm → height of the cloud of elements (optional); ceilingMm → room ceiling height (optional, default 2700 in the configurator; it goes into the IFC4 file and AR); ' +
         'lang → interface language (ru opens configurator.vargov.ru, other languages vargov.design); openOnFormStep → open scrolled to the "Composition form" step. ' +
-        'The visitor then picks element sizes, colours and the form; the configurator\'s "Share" button returns a link that reopens that exact calculation.',
+        'Use form, density, sizes or topMm only for free layouts with all three dimensions. LC0106 uses jellyCount and jellyGapMm. Fixed scenes retain their own dimensions. Save the finished result with Share.',
       inputSchema: {
         code: z.string().min(1).max(20),
         lengthMm: z.number().optional().describe('Plan length, integer mm, ≥ 300'),
         widthMm: z.number().optional().describe('Plan width, integer mm, ≥ 300'),
         heightMm: z.number().optional().describe('Height of the cloud of elements, integer mm (optional)'),
         ceilingMm: z.number().optional().describe('Room ceiling height, integer mm (optional; configurator default 2700)'),
+        form: z.enum(['wave', 'ring', 'cascade', 'cube', 'dome']).optional().describe('Free layouts only. A ring requires equal plan dimensions.'),
+        density: z.enum(['airy', 'medium', 'dense']).optional().describe('Free layouts only'),
+        sizes: z.array(z.string().trim().min(1).max(64)).min(1).max(24).optional().describe('Exact labels from configuration_guide.sizes.available for a free layout, e.g. L200 and L300'),
+        topMm: z.number().int().min(100).max(5000).optional().describe('Offset below the ceiling for a free layout, mm'),
+        jellyCount: z.number().int().min(1).max(60).optional().describe('LC0106 only'),
+        jellyGapMm: z.number().int().min(300).max(50000).optional().describe('Gap for LC0106 only, mm'),
         lang: LangSchema.optional().describe('ru en de it fr es vi ar; default en'),
         openOnFormStep: z.boolean().optional().describe('true: add step=form to open scrolled to the form step'),
       },
@@ -111,7 +149,7 @@ export function createServer(): McpServer {
       title: 'How to get IFC4 (BIM) and FBX',
       description:
         'Step-by-step: where the "Download IFC (BIM)" and "Download FBX (3ds Max)" buttons are (step "3D composition scheme" → "Documents" drawer), what the IFC4 and FBX files contain and what they do not (no textures/UV, BIM properties only in IFC4, ceiling fixing points as IfcDiscreteAccessory objects), ' +
-        'and when the 1:1 ceiling drawing opens (only after the production brief is started in production). With a code, the answer starts with the status of that composition (full calculation / calculated individually; ribbon, chain, frame, ready scene). Text in English or Russian.',
+        'and how mounting and production status affect the 1:1 drawing. With a code, get the appropriate route for calculation, author layouts or a manual brief. Text in English or Russian.',
       inputSchema: {
         code: z.string().max(20).optional().describe('Optional catalogue code to prefix the guide with that composition\'s status'),
         lang: z.enum(['en', 'ru']).optional().describe('en (default) or ru'),

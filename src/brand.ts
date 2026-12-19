@@ -2,6 +2,7 @@
 // (products.json, open-skus.json, organization.jsonld) so that they can be checked, not typed in.
 
 import { bimCounts } from './bim.js';
+import { guideCounts } from './guides.js';
 import { CONFIGURATOR_INTL, CONFIGURATOR_RU, SITE } from './catalog.js';
 import { FAMILIES, getData, type Lang } from './data.js';
 import { dealerForCountry } from './dealers.js';
@@ -45,8 +46,8 @@ export function brandFacts(lang: Lang = 'en') {
     founded: org?.foundingDate,
     founder: person ? { name: person.name, name_ru: person.alternateName, title: person.jobTitle, page: person.url, links: person.sameAs } : undefined,
     made_to_order: ru
-      ? 'Каждая композиция собирается под конкретный интерьер: масштаб и геометрия подстраиваются под пространство. Цены и размеры композиций не публикуются, стоимость — по заявке; материалы публикуются только для керамической коллекции (vargov.ru/ceramics).'
-      : 'Every composition is assembled for a specific interior; its scale and geometry are adjusted to the space. Prices and composition dimensions are not published, a quote comes per request; materials are published only for the ceramic collection (vargov.ru/en/ceramics).',
+      ? 'Стоимость уточняйте по заявке. Размеры элементов и готовых моделей смотрите в инструкции по артикулу. Габариты сборки зависят от выбранной расстановки.'
+      : 'Prices are not published. Request a quote for the selected design. Guides show available element sizes and fixed product dimensions. A custom layout determines the overall dimensions.',
     catalogue: {
       compositions: d.products.length,
       code_range: `${codes[0]}…${codes[codes.length - 1]}`,
@@ -60,7 +61,9 @@ export function brandFacts(lang: Lang = 'en') {
       url_russian: CONFIGURATOR_RU,
       compositions_with_full_calculation: counts.open,
       compositions_with_1to1_ceiling_drawing: counts.withScheme,
-      without_1to1_drawing: { ribbons: counts.ribbons, on_frame: counts.frames, ready_scenes: counts.readyScenes },
+      without_1to1_drawing: counts.withoutScheme,
+      drawing_scope: ru ? 'Возможность по типу модели. Выдача зависит от крепления, данных о подвесах и этапа заказа.' : 'Potential by model type. Availability depends on mounting, suspension data and production status.',
+      ...guideCounts(),
       exports_by_the_visitor: ['IFC4 model (BIM)', 'FBX model (3ds Max)', 'PDF specification', 'tender sheet'],
       production_brief: ru ? `${SITE}/specifications` : `${SITE}/en/specifications`,
       llms: 'https://vargov.design/llms.txt',

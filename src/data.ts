@@ -169,7 +169,7 @@ export interface Data {
  *  - en/llms.txt and knowledge/whats-new-2026-10.md (vargov-ai-kb): "the ready scene LC0406-1 — a wall light
  *    whose composition is ready-made rather than calculated, so there is no layout and no ceiling setting-out";
  *  - open-skus.json `rule`: "ready-made pieces shown as their own 3D model, e.g. the LC0406-1 wall sconce".
- * The 1:1 drawing count published by the brand (345 of 360) = 360 − 10 ribbons − 4 frames − this 1 ready scene;
+ * The 1:1 drawing count excludes ribbons, frames and all ready scenes from open-skus.json.
  * test/smoke.mjs checks that equation against the bundled data.
  */
 const READY_SCENES = ['LC0406-1'];

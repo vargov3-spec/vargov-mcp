@@ -42,8 +42,8 @@ const tools = await client.listTools();
 const names = tools.tools.map((t) => t.name).sort();
 console.log(`tools: ${names.join(', ')}`);
 check(
-  ['brand_facts', 'build_configurator_link', 'get_composition', 'how_to_get_bim', 'search_compositions'].every((n) => names.includes(n)),
-  'all five tools are registered',
+  ['brand_facts', 'build_configurator_link', 'get_composition', 'how_to_get_bim', 'search_compositions', 'dealer_for_country', 'configuration_guide', 'project_guide'].every((n) => names.includes(n)),
+  'all eight tools are registered',
 );
 for (const t of tools.tools) check(t.inputSchema && t.inputSchema.type === 'object', `${t.name} has an input schema`);
 
@@ -75,10 +75,10 @@ check(j.total_matches === 34, `awarded compositions in the dataset = 34 (got ${j
 
 r = await client.callTool({ name: 'search_compositions', arguments: { configurable: true, limit: 1 } });
 j = jsonOf(r);
-check(j.total_matches === 360, `configurable compositions = 360 (got ${j.total_matches})`);
+check(j.total_matches === 384, `configurable compositions = 384 (got ${j.total_matches})`);
 r = await client.callTool({ name: 'search_compositions', arguments: { limit: 1 } });
 j = jsonOf(r);
-check(j.total_matches === 605, `catalogue = 605 (got ${j.total_matches})`);
+check(j.total_matches === 629, `catalogue = 629 (got ${j.total_matches})`);
 
 // ---- get_composition
 console.log('\n# get_composition {code:"LC0564"}');
@@ -89,30 +89,38 @@ check(j.code === 'LC0564' && j.awards.award_winning === true && j.awards.list.le
 check(!JSON.stringify(j).includes('ЕАЭС RU C-') && !JSON.stringify(j).includes('material_en'), 'card carries no certificate numbers and no stock material fields');
 check(typeof j.certification.certified === 'boolean', 'certification is a bare fact');
 
+for (const code of ['LC0572', 'LC0631']) {
+  const page = jsonOf(await client.callTool({ name: 'get_composition', arguments: { code, lang: 'en' } }));
+  check(page.code === code && page.pages.en === 'https://vargov.ru/en/catalog/' + code.toLowerCase(), code + ' is in the new catalogue');
+  check(page.configurator.opens_with_full_calculation === (code === 'LC0631'), code + ' matches open-skus.json');
+}
 const kinds = {};
 for (const [code, expect] of [
   ['lc0217', 'ribbon'],
   ['LC0537', 'chain'],
   ['LC0284', 'frame'],
   ['LC0406-1', 'ready-scene'],
+  ['LC0556', 'ready-scene'],
+  ['LC0606', 'ready-scene'],
   ['LC0599', 'cloud'],
 ]) {
   r = await client.callTool({ name: 'get_composition', arguments: { code, lang: 'ru' } });
   j = jsonOf(r);
   kinds[code] = j.configurator.kind;
+  if (code === 'LC0556' || code === 'LC0606') check(!/wall sconce/i.test(j.configurator.mount_scheme_1to1_note), code + ' is not a wall sconce');
   check(j.configurator.opens_with_full_calculation === true && j.configurator.kind === expect, `${code} → kind ${expect} (got ${j.configurator.kind}), 1:1 drawing: ${j.configurator.mount_scheme_1to1}`);
-  if (expect === 'cloud' || expect === 'chain') check(j.configurator.mount_scheme_1to1 === true, `${code} has the 1:1 drawing`);
+  if (['cloud', 'chain', 'frame'].includes(expect) || code === 'LC0556') check(j.configurator.mount_scheme_1to1 === true, `${code} can support the 1:1 drawing`);
   else check(j.configurator.mount_scheme_1to1 === false && typeof j.configurator.mount_scheme_1to1_note === 'string', `${code} has no 1:1 drawing, with a note`);
 }
 console.log('\n# get_composition {code:"LC0217", lang:"ru"} — configurator block');
 r = await client.callTool({ name: 'get_composition', arguments: { code: 'LC0217', lang: 'ru' } });
 console.log(trim(JSON.stringify(jsonOf(r).configurator, null, 1), 1200));
 
-console.log('\n# get_composition {code:"LC0602"} — floor lamp, not in the configurator');
+console.log('\n# get_composition {code:"LC0602"} — author layout');
 r = await client.callTool({ name: 'get_composition', arguments: { code: 'LC0602' } });
 j = jsonOf(r);
 console.log(trim(JSON.stringify(j.configurator, null, 1), 800));
-check(j.configurator.opens_with_full_calculation === false, 'LC0602 is calculated individually');
+check(j.configurator.opens_with_full_calculation === false && j.guide.mode === 'archive', 'LC0602 has an author layout');
 
 r = await client.callTool({ name: 'get_composition', arguments: { code: 'LC9999' } });
 check(r.isError === true, 'unknown code → isError');
@@ -130,7 +138,7 @@ check(j.url === 'https://configurator.vargov.ru/?sku=LC0599&w=6000&l=4000&h=1200
 
 r = await client.callTool({ name: 'build_configurator_link', arguments: { code: 'LC0602', lengthMm: 1000, widthMm: 1000 } });
 console.log(trim(textOf(r), 500));
-check(r.isError === true && textOf(r).includes('calculated individually'), 'LC0602 → error: calculated individually');
+check(r.isError === true && jsonOf(r).author_url.includes('sku=LC0602') && jsonOf(r).brief_url.endsWith('/specifications'), 'LC0602 routes to an author layout and the brief');
 
 r = await client.callTool({ name: 'build_configurator_link', arguments: { code: 'LC0599', lengthMm: 200, widthMm: 1000 } });
 check(r.isError === true && textOf(r).includes('300'), 'plan under 300 mm → error');
@@ -144,7 +152,22 @@ check(j.url === 'https://vargov.design/?sku=LC0217&w=3000&l=1000&h=800&lang=en' 
 
 r = await client.callTool({ name: 'build_configurator_link', arguments: { code: 'LC0106', lengthMm: 1000, widthMm: 1000 } });
 j = jsonOf(r);
-check(j.notes.some((n) => n.includes('jelly')), 'LC0106 link carries the jellyfish note');
+check(j.notes.some((n) => n.includes('jelly')) && !new URL(j.url).searchParams.has('w'), 'LC0106 skips plan dimensions');
+
+const link = args => client.callTool({ name: 'build_configurator_link', arguments: args });
+const zone = {code:'LC0631', lengthMm:2800, widthMm:1600, heightMm:2300, ceilingMm:6200, topMm:600, form:'cascade', density:'airy', sizes:['L200','L300']};
+const preview = new URL(jsonOf(await link(zone)).url).searchParams;
+check(preview.get('form') === 'cascade' && preview.get('top') === '600' && preview.get('density') === 'airy' && preview.get('step') === '3d', 'LC0631 cascade with top offset');
+check(preview.get('sh') === '200,300' && !preview.has('sd'), 'LC0631 maps display labels to the correct size field');
+check((await link({...zone, sizes:['H200']})).isError, 'unsupported size rejected');
+check((await link({...zone,form:'ring'})).isError, 'unequal ring dimensions rejected');
+check((await link({...zone,ceilingMm:2900})).isError, 'no clearance rejected');
+check((await link({...zone,code:'LC0284'})).isError, 'frame does not accept a free layout');
+check((await link({...zone,code:'LC0066'})).isError, 'individual route has no calculation');
+const jelly = new URL(jsonOf(await link({code:'LC0106',jellyCount:8,jellyGapMm:450,openOnFormStep:true})).url).searchParams;
+check(jelly.get('jelly') === '8' && jelly.get('jgap') === '450' && !jelly.has('step'), 'LC0106 count and gap');
+const fixed = new URL(jsonOf(await link({code:'LC0556',lengthMm:2800,heightMm:300,openOnFormStep:true})).url).searchParams;
+check(!fixed.has('w') && !fixed.has('h') && !fixed.has('step'), 'fixed layout retains its dimensions');
 
 // ---- how_to_get_bim
 console.log('\n# how_to_get_bim {code:"LC0217"}');
@@ -156,27 +179,28 @@ r = await client.callTool({ name: 'how_to_get_bim', arguments: { code: 'LC0602',
 t = textOf(r);
 console.log('\n# how_to_get_bim {code:"LC0602", lang:"ru"} — head');
 console.log(trim(t, 500));
-check(t.includes('рассчитывается индивидуально') && t.includes('Скачать IFC (BIM)'), 'BIM guide RU: individual status + buttons');
+check(t.includes('авторск') && t.includes('Заполнить ТЗ'), 'BIM guide RU: author layout and brief');
 r = await client.callTool({ name: 'how_to_get_bim', arguments: {} });
 t = textOf(r);
-check(t.startsWith('# How to get the IFC4') && t.includes('345 of the 360'), 'BIM guide without a code');
+check(t.startsWith('# How to get the IFC4') && t.includes('372 of the 384'), 'BIM guide without a code');
 
 // ---- brand_facts
 console.log('\n# brand_facts {}');
 r = await client.callTool({ name: 'brand_facts', arguments: {} });
 j = jsonOf(r);
 console.log(trim(JSON.stringify({ ...j, awards: { ...j.awards, list: `[${j.awards.list.length} items]` }, links: '[…]', data_snapshot: '[…]' }, null, 1), 2200));
-check(j.catalogue.compositions === 605, 'brand: 605 compositions');
-check(j.configurator.compositions_with_full_calculation === 360, 'brand: 360 with full calculation');
-check(j.configurator.compositions_with_1to1_ceiling_drawing === 345, `brand: 345 with the 1:1 drawing (got ${j.configurator.compositions_with_1to1_ceiling_drawing})`);
-check(j.configurator.without_1to1_drawing.ribbons === 10 && j.configurator.without_1to1_drawing.on_frame === 4 && j.configurator.without_1to1_drawing.ready_scenes === 1, '10 ribbons + 4 frames + 1 ready scene');
+check(j.catalogue.compositions === 629, 'brand: 629 compositions');
+check(j.configurator.compositions_with_full_calculation === 384, 'brand: 384 with full calculation');
+check(j.configurator.compositions_with_1to1_ceiling_drawing === 372, 'brand: 372 may support a 1:1 drawing');
+check(j.configurator.without_1to1_drawing.ribbons === 10 && j.configurator.without_1to1_drawing.on_frame === 0 && j.configurator.without_1to1_drawing.ready_scenes === 2, '10 ribbons + 2 ready scenes');
+check(j.configurator.in_configurator === 543 && j.configurator.catalogue_only === 86 && j.configurator.author_layouts_only === 65 && j.configurator.individual_in_configurator === 94, 'brand: configuration routes');
 check(j.awards.count === 27 && j.awards.wording_en === '27 awards from international juries', `brand: 27 awards (got ${j.awards.count})`);
 check(j.awards.wording_ru === '27 достижений на международных премиях', 'brand: Russian awards wording');
-check(j.catalogue.families.lighting.count === 354 && j.catalogue.families.decorative.count === 113 && j.catalogue.families['sculptural-decor'].count === 82 && j.catalogue.families['floor-table-lamps'].count === 56, 'families 354/113/82/56');
+check(j.catalogue.families.lighting.count === 375 && j.catalogue.families.decorative.count === 115 && j.catalogue.families['sculptural-decor'].count === 82 && j.catalogue.families['floor-table-lamps'].count === 57, 'families 375/115/82/57');
 check(j.certification.certified_in_dataset === 310, `certified articles in dataset = 310 (got ${j.certification.certified_in_dataset})`);
 const facts = JSON.stringify(j);
 check(!/[₽$€]\s?\d|\d\s?[₽$€]|руб\.|USD|EUR/.test(facts), 'brand card carries no price figures');
-check(/not published/.test(j.made_to_order), 'brand card says prices, materials and dimensions are not published');
+check(/Prices are not published/.test(j.made_to_order), 'brand card explains the quotation policy');
 check(Array.isArray(j.dealers.regions) && j.dealers.regions.length === 3 && /supply, installation and servicing/.test(j.dealers.who_supplies_and_installs), 'brand card lists the three dealer regions');
 
 // ---- dealer_for_country
@@ -231,7 +255,7 @@ check(uris.includes('llms://vargov') && uris.includes('llms://vargov/ru'), 'llms
 const rr = await client.readResource({ uri: 'llms://vargov' });
 const llms = rr.contents[0]?.text ?? '';
 console.log(`  llms://vargov → ${llms.length} chars, starts: ${JSON.stringify(llms.slice(0, 60))}`);
-check(llms.startsWith('# Vargov®Design') && llms.includes('605 compositions'), 'llms://vargov returns en/llms.txt');
+check(llms.startsWith('# Vargov®Design') && llms.includes('629 compositions'), 'llms://vargov returns en/llms.txt');
 if (uris.includes('llms://vargov/configurator')) {
   const rc = await client.readResource({ uri: 'llms://vargov/configurator' });
   check((rc.contents[0]?.text ?? '').startsWith('# Vargov®Design Configurator'), 'llms://vargov/configurator returns the configurator llms.txt');

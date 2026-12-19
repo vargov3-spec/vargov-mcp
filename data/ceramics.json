@@ -1,6 +1,6 @@
 {
  "source": "https://vargov.ru/en/ceramics",
- "site_commit": "138d468eece0",
+ "site_commit": "720962edad6a",
  "groups": {
   "ceramic": [
    "LC0001",
@@ -127,6 +127,7 @@
    "LC0547",
    "LC0553",
    "LC0562",
+   "LC0572",
    "LC0575",
    "LC0576",
    "LC0577",
@@ -135,7 +136,10 @@
    "LC0585",
    "LC0593",
    "LC0601",
-   "LC0602"
+   "LC0602",
+   "LC0621",
+   "LC0630",
+   "LC0631"
   ],
   "ceramic_mix": [
    "LC0002",
@@ -154,6 +158,7 @@
    "LC0491",
    "LC0493",
    "LC0494",
+   "LC0515",
    "LC0516",
    "LC0548",
    "LC0564",

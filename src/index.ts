@@ -10,7 +10,7 @@ async function main() {
   const server = createServer();
   const transport = new StdioServerTransport();
   await server.connect(transport);
-  process.stderr.write(`${SERVER_NAME} ${SERVER_VERSION}: ${d.products.length} compositions, ${d.openSet.size} open in the configurator; stdio ready\n`);
+  process.stderr.write(`${SERVER_NAME} ${SERVER_VERSION}: ${d.products.length} compositions, ${d.openSet.size} with full calculation, stdio ready\n`);
 }
 
 main().catch((err) => {
