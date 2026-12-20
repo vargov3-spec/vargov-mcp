@@ -10,7 +10,9 @@
   fileIn (VG3DAppDir+"assembly.ms")
   fileIn (VG3DAppDir+"materials.ms")
   fileIn (VG3DAppDir+"live.ms")
+  fileIn (VG3DAppDir+"available.ms")
   fileIn (VG3DAppDir+"authored.ms")
+  fileIn (VG3DAppDir+"ready.ms")
   if not maxOps.isInNonInteractiveMode() do (
     python.executeFile (VG3DAppDir+"VargovLaunch.py")
     if Vargov3D_LaunchOK!=true do throw "Unable to open Vargov 3D."

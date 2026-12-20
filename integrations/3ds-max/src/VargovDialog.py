@@ -17,6 +17,10 @@ QDialog#Vargov3D QWidget {font-family:"Segoe UI";font-size:14px;color:#f4f4f4;}
 QDialog#Vargov3D QLabel {background:transparent;border:0px;}
 QDialog#Vargov3D QFrame#rollout {background:#505050;border:1px solid #393939;border-radius:4px;}
 QDialog#Vargov3D QWidget#body {background:transparent;}
+QDialog#Vargov3D QLabel#readyPhoto {background:#131316;border-radius:3px;}
+QDialog#Vargov3D QToolButton#authorPhoto {background:#444444;border:1px solid #393939;border-radius:3px;padding:2px;font-size:12px;}
+QDialog#Vargov3D QToolButton#authorPhoto:focus, QDialog#Vargov3D QToolButton#authorPhoto:hover {background:#545454;border-color:#D28200;}
+QDialog#Vargov3D QToolButton#authorPhoto:pressed {background:#393939;border-color:#D28200;}
 QDialog#Vargov3D QGroupBox {border:1px solid #383838;border-radius:3px;margin-top:10px;background:transparent;}
 QDialog#Vargov3D QGroupBox::title {subcontrol-origin:margin;subcontrol-position:top left;left:7px;padding:0px 4px;background:#505050;}
 QDialog#Vargov3D QCheckBox, QDialog#Vargov3D QRadioButton {background:transparent;spacing:6px;}
@@ -236,11 +240,16 @@ class Dialog(W.QDialog):
             photos = json.load(src)
         with io.open(os.path.join(folder,'authored.json'),encoding='utf-8') as src:
             self.installations = json.load(src)
+        with io.open(os.path.join(folder,'ready.json'),encoding='utf-8') as src:
+            self.fixedScenes = json.load(src)
         self.authors = {}
         for sku, offsets in self.installations.items():
             variants = [v for v in photos.get(sku,[]) if v['id'] in offsets]
-            if variants and sku in self.articles:
+            if len(variants)!=len(offsets) or not variants:
+                raise ValueError('Incomplete gallery for '+sku)
+            if variants:
                 self.authors[sku] = variants
+        self.available = set(self.articles) | set(self.fixedScenes) | set(self.authors)
         self.forms = self.data['forms']
         self.authorPlaced = None
         self.current = None
@@ -284,7 +293,7 @@ class Dialog(W.QDialog):
         self.sku.setPlaceholderText('LC0631')
         self.sku.installEventFilter(self)
         self.skuLabel.setBuddy(self.sku)
-        hints = W.QCompleter(sorted(self.articles), self)
+        hints = W.QCompleter(sorted(self.available), self)
         hints.setCaseSensitivity(C.Qt.CaseInsensitive)
         hints.setFilterMode(C.Qt.MatchContains)
         hints.setCompletionMode(W.QCompleter.PopupCompletion)
@@ -294,6 +303,26 @@ class Dialog(W.QDialog):
         self.sku.returnPressed.connect(self.resolve)
         skuRow.addWidget(self.sku, 1)
         stack.addLayout(skuRow)
+        self.fixedInfo = label('section')
+        self.fixedInfo.setWordWrap(True)
+        self.fixedInfo.setTextFormat(C.Qt.PlainText)
+        self.fixedInfo.hide()
+        self.fixedPanel = W.QFrame()
+        self.fixedPanel.setObjectName('rollout')
+        self.fixedStack = W.QVBoxLayout(self.fixedPanel)
+        self.fixedStack.addWidget(self.fixedInfo)
+        self.readyPhoto = label('readyPhoto')
+        self.readyPhoto.setAlignment(C.Qt.AlignCenter)
+        self.readyPhoto.setSizePolicy(W.QSizePolicy.Ignored,W.QSizePolicy.Fixed)
+        self.fixedStack.addWidget(self.readyPhoto)
+        self.thumbs = W.QWidget()
+        self.thumbGrid = W.QGridLayout(self.thumbs)
+        self.thumbGrid.setContentsMargins(0,0,0,0)
+        self.fixedStack.addWidget(self.thumbs)
+        self.thumbButtons = []
+        self.previewKey = None
+        self.fixedPanel.hide()
+        stack.addWidget(self.fixedPanel)
         self.paramsHeader,self.paramsBody = rollout(stack)
         params = self.paramsLayout = W.QVBoxLayout(self.paramsBody)
         self.sizeLabel = W.QGroupBox()
@@ -588,6 +617,9 @@ class Dialog(W.QDialog):
             if self.authorPlaced:
                 sku,item = self.authorPlaced
                 q = quoteAuthorVD(sku,item,self.ru)
+            elif self.fixedMode():
+                sku=normalize(self.sku.text())
+                q=quoteAuthorVD(sku,self.fixedItem(sku),self.ru)
             else:
                 s = self.settings()
                 points = self.calculate(s)
@@ -613,6 +645,9 @@ class Dialog(W.QDialog):
             self.failed(exc)
 
     def openAuthors(self,*args):
+        self.authorAt(0)
+
+    def authorAt(self,initial):
         sku = normalize(self.sku.text())
         if self.busy or self.authorPlaced or sku not in self.authors:
             return
@@ -683,8 +718,9 @@ class Dialog(W.QDialog):
                             tr(' мм    ',' mm    ')+str(v['count'])+tr(' шт.',' pcs.'))
             pending.hide()
             use.show()
-            note.setText(tr('Готовая расстановка с отступом 500 мм. Материалы приближённые. Параметры зафиксированы.',
-                            'Fixed layout with a 500 mm ceiling gap. Materials are approximate.'))
+            use.setText(self.pointLabel(v.get('place')))
+            note.setText(tr('Готовая авторская расстановка. Параметры зафиксированы.',
+                            'Original composition with a fixed layout.'))
         def requestPoint():
             if not self.editing:
                 gallery.accept()
@@ -698,8 +734,10 @@ class Dialog(W.QDialog):
         applyEdit.clicked.connect(gallery.accept)
         discard.clicked.connect(lambda: gallery.done(2))
         view.currentRowChanged.connect(select)
-        view.setCurrentRow(0)
+        view.setCurrentRow(initial)
         gallery.resize(self.width(), min(self.height(),px(565)))
+        if initial:
+            view.scrollToItem(view.currentItem(),W.QAbstractItemView.PositionAtCenter)
         self.timer.stop()
         self.busy = True
         result = 0
@@ -725,7 +763,11 @@ class Dialog(W.QDialog):
                     self.editing = False
                 self.actionsText()
             self.hide()
-            if self.session.rt.VG3DInsertAuthored(sku,variant,offsets[variant],self.ru):
+            if item.get('place'):
+                inserted=self.session.rt.VG3DInsertReady(sku,offsets[variant],self.ru,variant=variant,archiveName='authored.bin')
+            else:
+                inserted=self.session.rt.VG3DInsertAuthored(sku,variant,offsets[variant],self.ru)
+            if inserted:
                 self.authorResult((sku,item))
             else:
                 self.status.hide()
@@ -741,12 +783,132 @@ class Dialog(W.QDialog):
             if self.editing or not result:
                 self.changed()
 
+    def pointLabel(self,anchor):
+        if anchor=='wall':
+            return self.langText('Выбрать точку на стене','Pick a point on the wall')
+        if anchor=='floor':
+            return self.langText('Выбрать точку на поверхности','Pick a point on the surface')
+        return self.langText('Выбрать точку на потолке','Pick a point on the ceiling')
+
+    def fixedPreviews(self,sku):
+        self.fixedPanel.setVisible(bool(sku))
+        if not sku:
+            return
+        factor = self.scaleFactor or 1.0
+        def px(v):
+            return int(round(v*factor))
+        isReady = sku in self.fixedScenes
+        self.readyPhoto.setVisible(isReady)
+        self.thumbs.setVisible(not isReady)
+        self.readyPhoto.setAccessibleName(self.langText('Готовая модель ','Ready model ')+sku)
+        key=(sku,factor,self.ru)
+        if key==self.previewKey:
+            return
+        self.previewKey = key
+        self.fixedStack.setContentsMargins(px(12),px(9),px(12),px(12))
+        self.fixedStack.setSpacing(px(8))
+        self.thumbGrid.setSpacing(px(6))
+        for b in self.thumbButtons:
+            self.thumbGrid.removeWidget(b)
+            b.hide()
+            b.deleteLater()
+        self.thumbButtons = []
+        self.readyPhoto.clear()
+        if isReady:
+            # The atlas follows the same sorted catalogue as ready.json.
+            number = sorted(self.fixedScenes).index(sku)
+            sheet = G.QPixmap(os.path.join(self.folder,'ready.jpg'))
+            side = px(222 if sku in self.authors else 256)
+            image = sheet.copy(number%8*256,number//8*256,256,256)
+            self.readyPhoto.setFixedHeight(side)
+            self.readyPhoto.setPixmap(image.scaled(side,side,C.Qt.KeepAspectRatio,C.Qt.SmoothTransformation))
+            return
+        variants = self.authors[sku]
+        total = len(variants)
+        columns = 2 if total==4 else min(total, 5 if total>12 else 4 if total>6 else 3)
+        side = px(186 if columns<3 else 154 if columns==3 else 127 if columns==4 else 100)
+        for i in range(5):
+            self.thumbGrid.setColumnStretch(i,1 if i<columns else 0)
+        atlasNo = -1
+        for i,v in enumerate(variants):
+            tile = v['tile']
+            if atlasNo!=tile//400:
+                atlasNo = tile//400
+                name = 'authors.jpg' if not atlasNo else 'authors-%d.jpg' % (atlasNo+1)
+                sheet = G.QPixmap(os.path.join(self.folder,name))
+            thumb = sheet.copy(tile%20*100,tile%400//20*100,100,100)
+            b = W.QToolButton()
+            b.setObjectName('authorPhoto')
+            b.setToolButtonStyle(C.Qt.ToolButtonTextUnderIcon)
+            b.setCursor(C.Qt.PointingHandCursor)
+            b.setSizePolicy(W.QSizePolicy.Ignored,W.QSizePolicy.Fixed)
+            b.setFixedHeight(side+px(27 if total>12 else 33))
+            caption = v['id']
+            if columns<=2:
+                caption += '    ·    '+' × '.join(str(n) for n in v['dims'])+self.langText(' мм',' mm')
+            b.setText(caption)
+            b.setAccessibleName(self.langText('Открыть в галерее ','Open in gallery ')+sku+' '+v['id'])
+            b.setIcon(G.QIcon(thumb.scaled(side,side,C.Qt.KeepAspectRatio,C.Qt.SmoothTransformation)))
+            b.setIconSize(C.QSize(side,side))
+            b.clicked.connect(lambda checked=False,index=i:self.authorAt(index))
+            self.thumbGrid.addWidget(b,i//columns,i%columns)
+            self.thumbButtons.append(b)
+
+    def fixedMode(self):
+        sku=normalize(self.sku.text())
+        return sku in self.available and sku not in self.articles
+
+    def fixedItem(self,sku):
+        info=self.fixedScenes[sku]
+        return dict(id='ready',code=info['code'],place=info['place'],
+                    dims=[int(round(info[a])) for a in ('lengthMm','widthMm','heightMm')],
+                    count=int(info['elements']))
+
+    def fixedPreview(self,sku):
+        self.status.hide()
+        self.status.setToolTip('')
+        self.draft.clear()
+        for channel in self.channels:
+            channel.setEnabled(sku in self.fixedScenes)
+        if sku in self.fixedScenes:
+            item=self.fixedItem(sku)
+            self.fixedInfo.setText(self.langText('Готовая модель','Ready model')+'   ·   '+
+                ' × '.join(str(v) for v in item['dims'])+self.langText(' мм',' mm'))
+            self.draft.setPlainText(quoteAuthorVD(sku,item,self.ru)['text'])
+        else:
+            self.fixedInfo.setText(self.langText('Авторские композиции','Original compositions')+
+                '   ·   '+str(len(self.authors[sku])))
+        self.actionsText()
+        return True
+
+    def insertReady(self,sku):
+        if self.editing or self.busy:
+            return
+        if sku not in self.fixedScenes:
+            self.openAuthors()
+            return
+        self.busy=True
+        self.timer.stop()
+        try:
+            item=self.fixedItem(sku)
+            self.hide()
+            if self.session.rt.VG3DInsertReady(sku,self.fixedScenes[sku]['offset'],self.ru):
+                self.authorResult((sku,item))
+        except Exception as exc:
+            self.failed(exc)
+        finally:
+            self.busy=False
+            self.show()
+            self.raise_()
+            self.activateWindow()
+
     def authorResult(self,placed):
         self.authorPlaced = placed
         for widget in (self.skuLabel,self.sku,self.paramsHeader.parentWidget(),
                        self.title.parentWidget(),self.poseHead.parentWidget()):
             widget.setVisible(not placed)
         self.authorSummary.setVisible(bool(placed))
+        self.showMode()
         self.status.hide()
         self.status.setToolTip('')
         self.quoteInfo.hide()
@@ -761,7 +923,9 @@ class Dialog(W.QDialog):
     def renderAuthor(self):
         sku,item = self.authorPlaced
         tr = self.langText
-        self.authorSummary.setText(sku+tr(' · Авторская композиция ',' · Author composition ')+item['id']+'\n'+
+        name=(tr(' · Готовая модель',' · Ready model') if item['id']=='ready' else
+              tr(' · Авторская композиция ',' · Author composition ')+item['id'])
+        self.authorSummary.setText(sku+name+'\n'+
             ' × '.join(str(n) for n in item['dims'])+tr(' мм · ',' mm · ')+str(item['count'])+tr(' шт.',' pcs.'))
         self.draft.setPlainText(quoteAuthorVD(sku,item,self.ru)['text'])
         for button in self.channels:
@@ -872,6 +1036,8 @@ class Dialog(W.QDialog):
         self.draft.setFixedHeight(px(112))
         for b in [self.quantity,self.g4Count,self.t0,self.t1]:
             b.setFixedSize(px(72),px(26))
+        if self.fixedMode() and not self.authorPlaced:
+            self.fixedPreviews(normalize(self.sku.text()))
         self.stack.activate()
 
     def eventFilter(self, obj, event):
@@ -889,7 +1055,7 @@ class Dialog(W.QDialog):
 
     def formTitle(self,*args):
         text = self.langText('Форма композиции','Composition shape')
-        if not self.title.isChecked():
+        if not self.title.isChecked() and not self.fixedMode():
             text += '   ·   '+self.buttons[self.shape].text()
         self.title.setText(text)
 
@@ -971,7 +1137,11 @@ class Dialog(W.QDialog):
             self.place.setText(self.langText('Применить','Apply'))
         else:
             self.secondary.setText(self.langText('Изменить выбранную','Edit selected'))
-            self.place.setText(self.langText('Выбрать точку на потолке','Pick a point on the ceiling'))
+            sku=normalize(self.sku.text())
+            if self.fixedMode() and sku not in self.fixedScenes:
+                self.place.setText(self.langText('Выбрать композицию','Choose a composition'))
+            else:
+                self.place.setText(self.pointLabel(self.fixedScenes.get(sku,{}).get('place')))
 
     def choose(self, idx):
         self.shape = idx
@@ -981,7 +1151,9 @@ class Dialog(W.QDialog):
 
     def typed(self, text):
         sku = normalize(text)
+        self.scroll.verticalScrollBar().setValue(0)
         self.showMode()
+        self.actionsText()
         if sku in self.articles and sku != self.current:
             if self.densityGroup.checkedId() in (-1,3):
                 self.densities[1].setChecked(True)
@@ -1006,13 +1178,24 @@ class Dialog(W.QDialog):
 
     def showMode(self):
         sku = normalize(self.sku.text())
+        fixed=self.fixedMode()
+        hidden=bool(self.authorPlaced)
+        fixedOnly=fixed and sku not in self.fixedScenes
+        self.fixedInfo.setVisible(fixed and not hidden)
+        self.fixedPreviews(sku if fixed and not hidden else None)
+        for panel in (self.paramsHeader,self.poseHead):
+            panel.parentWidget().setVisible(not hidden and not fixed)
+        self.title.parentWidget().setVisible(not hidden and (not fixed or (not fixedOnly and sku in self.authors)))
+        self.quoteHead.parentWidget().setVisible(hidden or not fixedOnly)
         show = sku in self.authors
-        if show == self.hasGallery:
+        self.formTitle()
+        if (show,fixed) == self.hasGallery:
             return
-        self.hasGallery = show
+        self.hasGallery = (show,fixed)
         # Keep the 21 form IDs stable. Opening the gallery must not change the current form.
         for b in self.buttons:
             self.tiles.removeWidget(b)
+            b.setVisible(not fixed)
         self.authorButton.setVisible(show)
         columns = 6 if show else 7
         for i in range(7):
@@ -1022,7 +1205,7 @@ class Dialog(W.QDialog):
 
     def resolve(self):
         sku = normalize(self.sku.text())
-        if sku not in self.articles:
+        if sku not in self.available:
             return False
         if self.sku.text()!=sku:
             self.sku.setText(sku)
@@ -1147,6 +1330,11 @@ class Dialog(W.QDialog):
             if self.authorPlaced:
                 self.renderAuthor()
                 return True
+            if self.fixedMode():
+                if self.editing:
+                    raise ValueError(self.langText('Завершите редактирование перед вставкой готовой модели.',
+                                                   'Finish editing before placing a ready model.'))
+                return self.fixedPreview(normalize(self.sku.text()))
             s = self.settings()
             points = self.calculate(s)
             if self.quoteHead.isChecked():
@@ -1210,6 +1398,9 @@ class Dialog(W.QDialog):
             self.preview()
             return
         if not self.preview():
+            return
+        if self.fixedMode():
+            self.insertReady(normalize(self.sku.text()))
             return
         if self.editing:
             # Keep the committed composition ready for Edit selected.

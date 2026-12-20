@@ -380,12 +380,14 @@ def _vdEncode(text):
     raw=escape(text.encode('utf-8'),safe=b"~!*'()-._")
     return raw if isinstance(raw,type('')) else raw.decode('ascii')
 
+_VD_FIXED_SKUS=frozenset(['LC0009', 'LC0014', 'LC0015', 'LC0037', 'LC0052', 'LC0062', 'LC0084', 'LC0101', 'LC0104', 'LC0105', 'LC0106', 'LC0114', 'LC0126', 'LC0127', 'LC0128', 'LC0134', 'LC0136', 'LC0142', 'LC0164', 'LC0172', 'LC0217', 'LC0217-1', 'LC0218', 'LC0228', 'LC0231', 'LC0262', 'LC0264', 'LC0267', 'LC0272', 'LC0273', 'LC0279', 'LC0280', 'LC0282', 'LC0284', 'LC0285', 'LC0286', 'LC0287', 'LC0288', 'LC0289', 'LC0290', 'LC0291', 'LC0295', 'LC0296', 'LC0298', 'LC0302', 'LC0311', 'LC0326', 'LC0327', 'LC0328', 'LC0329', 'LC0343', 'LC0346', 'LC0358', 'LC0359', 'LC0362', 'LC0368', 'LC0369', 'LC0370', 'LC0371', 'LC0372', 'LC0373', 'LC0376', 'LC0377', 'LC0378', 'LC0379', 'LC0380', 'LC0381', 'LC0383', 'LC0384', 'LC0385', 'LC0392', 'LC0393', 'LC0394', 'LC0397', 'LC0401', 'LC0402', 'LC0403', 'LC0406', 'LC0406-1', 'LC0407', 'LC0410', 'LC0412', 'LC0413', 'LC0416', 'LC0417', 'LC0418', 'LC0420', 'LC0421', 'LC0423', 'LC0424', 'LC0427', 'LC0430', 'LC0431', 'LC0432', 'LC0433', 'LC0434', 'LC0438', 'LC0439', 'LC0440', 'LC0441', 'LC0442', 'LC0443', 'LC0444', 'LC0445', 'LC0446', 'LC0451', 'LC0452', 'LC0453', 'LC0454', 'LC0456', 'LC0457', 'LC0460', 'LC0463', 'LC0464', 'LC0465', 'LC0466', 'LC0467', 'LC0468', 'LC0470', 'LC0473', 'LC0475', 'LC0478', 'LC0479', 'LC0481', 'LC0482', 'LC0483', 'LC0484', 'LC0485', 'LC0487', 'LC0488', 'LC0489', 'LC0492', 'LC0494', 'LC0495', 'LC0496', 'LC0497', 'LC0498', 'LC0500', 'LC0501', 'LC0505', 'LC0506', 'LC0507', 'LC0508', 'LC0509', 'LC0510', 'LC0515', 'LC0516', 'LC0522', 'LC0523', 'LC0536', 'LC0537', 'LC0538', 'LC0540', 'LC0541', 'LC0542', 'LC0543', 'LC0543-1', 'LC0543-2', 'LC0544', 'LC0545', 'LC0545-1', 'LC0546', 'LC0547', 'LC0548', 'LC0549', 'LC0550', 'LC0551', 'LC0552', 'LC0553', 'LC0554', 'LC0555', 'LC0556', 'LC0558', 'LC0559', 'LC0560', 'LC0561', 'LC0562', 'LC0563', 'LC0564', 'LC0565', 'LC0566', 'LC0567', 'LC0568', 'LC0569', 'LC0570', 'LC0571', 'LC0572', 'LC0574', 'LC0575', 'LC0576', 'LC0577', 'LC0578', 'LC0579', 'LC0580', 'LC0581', 'LC0582', 'LC0583', 'LC0584', 'LC0585', 'LC0586', 'LC0587', 'LC0588', 'LC0589', 'LC0590', 'LC0591', 'LC0592', 'LC0593', 'LC0593-1', 'LC0593-2', 'LC0594', 'LC0595', 'LC0596', 'LC0597', 'LC0598', 'LC0599', 'LC0600', 'LC0601', 'LC0602', 'LC0603', 'LC0604', 'LC0605', 'LC0606', 'LC0607', 'LC0610', 'LC0611', 'LC0612', 'LC0613', 'LC0617', 'LC0619', 'LC0620', 'LC0621', 'LC0622', 'LC0623', 'LC0624', 'LC0625', 'LC0626', 'LC0627', 'LC0628', 'LC0629', 'LC0630', 'LC0631'])
+
 def quoteAuthorVD(sku, item, ru=True):
     """Fixed authored layouts use the same catalogue entry as the inserted scene."""
     variant=item['id']
     dims=item['dims']
     count=item['count']
-    if (sku not in _VD_QUOTE_MODELS or not 1<=len(variant)<=96 or
+    if (sku not in _VD_FIXED_SKUS or not 1<=len(variant)<=96 or
             any(c not in 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-' for c in variant) or
             len(dims)!=3 or any(type(n) is not int or n<=0 for n in list(dims)+[count])):
         raise ValueError('Проверьте авторскую композицию.' if ru else 'Check the author composition.')
@@ -393,7 +395,11 @@ def quoteAuthorVD(sku, item, ru=True):
            ('Размеры, Д × Ш × В ' if ru else 'Dimensions, L × W × H ')+
            '%d × %d × %d '%tuple(dims)+('мм' if ru else 'mm'),
            ('Элементов — ' if ru else 'Elements — ')+'%d'%count,
-           'Отступ от потолка 500 мм' if ru else 'Ceiling gap 500 mm']
+             ]
+    if variant=='ready':
+        lines[0]=('Готовая модель ' if ru else 'Ready model ')+item['code']
+    elif not item.get('place'):
+        lines.append('Отступ от потолка 500 мм' if ru else 'Ceiling gap 500 mm')
     return _vdDraft(sku,lines,ru)
 
 def quoteVD(s, ru=True):

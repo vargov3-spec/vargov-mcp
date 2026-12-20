@@ -1,6 +1,6 @@
-# Vargov®Design PRO · 3ds Max 2020–2025 · Beta
+# Vargov®Design PRO · 3ds Max 2020–2027 · Beta
 
-[Скачать ZIP · Download ZIP](https://github.com/vargov3-spec/vargov-mcp/releases/download/3ds-max-2020-2025-beta.3/Vargov-3D-Setup.zip) · [English](#english)
+[Скачать · 296 МБ / Download · 296 MB](https://github.com/vargov3-spec/vargov-mcp/releases/download/3ds-max-2020-2027-beta.4/Vargov-3D-Setup.zip) · [English](#english)
 
 ## Установка и обновление
 
@@ -23,61 +23,54 @@
 
 Сохраняйте копию сцены до начала работы. Изменения записываются в историю отмены Max по шагам. При смене состава модули создаются заново, ручная правка отдельных деталей и материалов может потеряться. Сначала закончите настройку в плагине. Если использовали Ctrl+Z, выберите композицию заново.
 
-### Что входит в бета-версию
+### Каталог конфигуратора
 
-В 3ds Max можно настроить 340 артикулов. Количество модулей и расстановка могут отличаться от веб-версии. Один модуль может содержать несколько элементов. Чтобы включить «Изменить выбранную», выделите в сцене один элемент редактируемой композиции.
+- Для 340 артикулов можно изменять размеры, форму и плотность в сцене.
+- Ещё 44 артикула вставляются в готовом виде. Для бра укажите точку на стене, для торшера — на опорной поверхности.
+- В галерее 2 512 авторских композиций для 213 артикулов. Из них 65 артикулов представлены только в галерее. Всего можно разместить 449 разных артикулов.
 
-**Авторские композиции.** У 103 артикулов есть плитка **Авторские** перед «Кубом». Выберите миниатюру, нажмите **Выбрать точку на потолке** и щёлкните по потолку в сцене. Все 474 варианта входят в установщик. Расстановка фиксирована, отступ 500 мм, материалы приближённые. Выйти из выбора точки можно правой кнопкой мыши.
+Выберите **Авторские** или нажмите на миниатюру. Выберите вариант и укажите точку в сцене. Авторская расстановка фиксирована. **К параметрам** возвращает к выбору и сохраняет все размещённые композиции.
 
-После вставки нажмите «Узнать стоимость» для этого варианта. Кнопка «К параметрам» возвращает настройки предыдущей формы. Авторская композиция остаётся в сцене. Для следующей композиции укажите другую точку на потолке.
+Для подвесных композиций выбирайте горизонтальный потолок. На скате крепления остаются на одном уровне даже с 3D-привязкой.
 
-**Диоды и заявка.** У совместимых исполнений под размером элемента включите G4 и укажите количество. Для расчёта откройте «Узнать стоимость». Проверьте черновик, выберите Telegram, WhatsApp, MAX или почту. Для MAX вставьте скопированный текст. Отправку подтверждаете вы.
+В разделе **Узнать стоимость** выберите Telegram, WhatsApp, MAX или почту. Проверьте текст перед отправкой. В MAX вставьте его из буфера обмена.
 
-Для LC0612, LC0622 и LC0624–LC0631 включены авторские материалы Corona. У LC0629 белый корпус без внешней текстуры. У остальных 330 артикулов типовые материалы Corona.
+Для каждого артикула использованы материалы Corona из авторской сцены. Для части поверхностей назначение определено по геометрии и отделке. Внешние файлы текстур и студийное окружение в поставку не входят. Рисунок поверхностей, цвет и блики могут отличаться от исходного рендера. При добавлении деталей, которых нет в исходной модели, используются материалы фурнитуры Vargov®Design.
 
-В 3ds Max 2020.3 в отдельном профиле проверили установку MZP, размещение двух композиций по заданным точкам, изменение размеров, отмену правки, добавление G4 и тестовый рендер Corona. Для версий 2021–2025 проверили интерфейс в отдельных средах Qt. Полный запуск в этих версиях и ручной выбор точки мышью ещё предстоит проверить. Начните с тестовой сцены. Для монтажа используйте утверждённое ТЗ.
+Каталог входит в ZIP и работает локально. Для обновления установите новый выпуск. В архиве есть только установщик и короткая инструкция. Файл MZP в корне этой папки на GitHub относится к предыдущему выпуску.
+
+В 3ds Max 2020.3 в отдельном профиле проверили установку MZP, размещение двух композиций по заданным точкам, изменение размеров, отмену правки, добавление G4 и тестовый рендер Corona. Для версий 2021–2027 проверили интерфейс в отдельных средах Qt. Полный запуск в этих версиях и ручной выбор точки мышью ещё предстоит проверить. Начните с тестовой сцены. Для монтажа используйте утверждённое ТЗ.
 
 ## Удаление из профиля
 
 Откройте плагин, нажмите **F11** для перехода в MAXScript Listener и выполните `Vargov3D_Uninstall()`. Подтвердите удаление и перезапустите Max. Уже размещённые объекты остаются в сценах.
 
+Для 3ds Max 2027 установите сборку Corona для этой версии Max. [Chaos добавила поддержку в Corona 14 Update 1 Hotfix 2](https://forums.chaos.com/t/chaos-corona-14-update-1-hotfix-2-released-for-3ds-max/160584/1).
+
 ## English
 
-**Install or update.** Extract the ZIP and drag **Vargov-3D-Setup.mzp** into a 3ds Max viewport. The plug-in installs automatically.
+Extract the ZIP and drag **Vargov-3D-Setup.mzp** into a 3ds Max viewport. The plug-in opens automatically. Use the three diamonds on the main toolbar to reopen it.
 
-The dialog opens automatically. To reopen it, click the three orange diamonds on black in the main toolbar or press **X** and search for **Vargov 3D**. New installations append the button to the toolbar. Updates keep its position. If the old icon persists, save your scene and restart Max.
+![Vargov 3D settings in 3ds Max](dialog-en.png)
 
-The window opens larger on a large display. Drag the lower right corner to resize the window, text and icons together. Closing the window remembers its size for the rest of the 3ds Max session.
+Choose an article and click **Pick a point on the ceiling**. Adjust the settings in the viewport and click **Apply**. To edit an existing configurable composition, select a component in the scene and click **Edit selected**.
 
-![Vargov 3D window with two independent vertical dimensions](dialog-en.png)
+The offline catalogue includes 340 adjustable articles and 44 ready-made models. The **Originals** gallery contains 2,512 fixed compositions for 213 articles, including 65 articles available only through the gallery. There are 449 distinct articles in total.
 
-1. Enter an article code such as **LC0630** or **630** and press Enter to load the starting dimensions and shape.
-2. Choose one or more element sizes. Enter length, width, element cloud height and ceiling gap in millimetres. Cloud height spans the highest and lowest points of the elements. The gap runs from the ceiling to the top of the highest element. For LC0630, the default 950 mm cloud and 300 mm gap put the lowest point 1,250 mm below the ceiling.
-3. Choose Airy, Medium or Dense. Choose Custom to set a module count. Select one of 21 shapes and adjust orientation and rotation in Element placement.
-4. Click **Pick a point on the ceiling**. Click a horizontal ceiling face or either side of a horizontal Plane. You can also use a 3D object snap. If you miss, click again. Right-click or press Esc to cancel. In a scene with no geometry, the horizontal construction grid acts as the ceiling.
-5. Watch the side view as you adjust the cloud height. For example, set LC0631 to a 600 mm ceiling gap and change the height from 2300 to 1200 mm. The top stays 600 mm below the ceiling and the bottom moves up to 1800 mm below it. Type the values or drag the field labels horizontally. Hold Shift for 1 mm steps.
-6. Click **Apply** to keep the result. **Cancel** or closing the window before applying removes a new preview or restores the initial settings of a selected composition. To edit again, select one part and click **Edit selected**. Only compositions created in this version support editing.
+Select a thumbnail and pick a point on the ceiling, wall or supporting surface. Use a horizontal ceiling for pendants. The fittings remain level even if you snap to a sloping roof. **Back to settings** keeps earlier placements in the scene. **Request a quote** prepares a draft for you to review and send.
 
-Keep a scene backup. Max records edits as individual undo steps. Changes to the set of modules rebuild the geometry and may discard manual part and material edits. Finish the layout before making manual changes. After Ctrl+Z, select the composition again.
+Each article uses Corona materials from its source scene. Some material assignments are inferred from geometry and finishes. External bitmaps and studio lighting are excluded. Surface patterns, colours and reflections may differ from the original render. Additional hardware uses Vargov®Design fittings.
 
-### Beta coverage
+Download the ZIP above for the latest catalogue. The standalone MZP in this GitHub directory is the previous version.
 
-Local editing covers 340 articles. Layouts and counts may differ from the web version. One module may contain several elements. Select one part of an editable composition to enable Edit selected.
-
-**Originals.** For 103 articles, select **Originals** before Cube, choose a thumbnail, click **Pick a point on the ceiling** and click the ceiling in the scene. The installer includes 474 fixed layouts with approximate materials and a 500 mm gap. Right-click to cancel placement.
-
-After placement, open Request a quote for this layout. Back to settings restores the previous shape settings and leaves the original in the scene. To place another composition, choose a different point on the ceiling.
-
-**Lamps and quotes.** For compatible elements, enable extra G4 lamps below the size selector and set the quantity. Open Request a quote to review your draft. Choose Telegram, WhatsApp, MAX or email. Paste the copied text for MAX. You decide when to send.
-
-LC0612, LC0622 and LC0624–LC0631 include original Corona materials. LC0629 uses a white body without an external texture. The other 330 use standard Corona materials.
-
-We tested MZP installation, placement of two compositions at scripted points, resizing, canceling edits, adding G4 lamps and a Corona test render in a separate 3ds Max 2020.3 profile. For 2021–2025 we tested the dialog in separate Qt environments. Native runs in those versions and manual point picking remain unverified. Start with a test scene. Use the approved specification for installation work.
+We tested MZP installation, placement of two compositions at scripted points, resizing, canceling edits, adding G4 lamps and a Corona test render in a separate 3ds Max 2020.3 profile. For 2021–2027 we tested the dialog in separate Qt environments. Native runs in those versions and manual point picking remain unverified. Start with a test scene. Use the approved specification for installation work.
 
 **Uninstall.** Open Vargov 3D, press **F11** for the MAXScript Listener and run `Vargov3D_Uninstall()`. Confirm removal and restart Max. Previously inserted compositions remain in their scenes.
 
 [Portable FBX importer](START.txt) · [MAXScript & Python](src/) · [Montserrat licence](src/fonts/OFL.txt)
 
-MZP SHA-256 `40e68ad6c5078d8418cc12f13a43a3c7013c105870f83084c0de7ce05b948a9a`
+For 3ds Max 2027, use a compatible Corona build. [Support starts with Corona 14 Update 1 Hotfix 2](https://forums.chaos.com/t/chaos-corona-14-update-1-hotfix-2-released-for-3ds-max/160584/1).
 
-ZIP SHA-256 `3d73e9664dc24da6100640ffa192186091035bfb5492017b7c950a855b143c63`
+MZP SHA-256 `20ddb351eb2e53b2e81b45dc00fbce4bd8233f80cc910a330d05614a65fd5e6b`
+
+ZIP SHA-256 `d558284f5bedeb3ec50d29a7f01551ff91218561b13ddf8b44b76175623a92c4`

@@ -1,11 +1,11 @@
 -- Fixed author arrangements in mm, Max row matrices, Z up, ceiling at 0.
 -- No FileIn, callbacks or paths derived from the variant. The scene manifest
 -- points into the single local archive. Neither the archive nor any scene is saved.
-global VG3DAppDir, VG3DArticles, VG3DLoadMaterials, VargovPlace2020
+global VG3DAppDir, VG3DAvailable, VG3DLoadMaterials, VargovPlace2020
 global VG3DAuthoredActive
 
 struct VG3DArchiveJob (
-  sku, variant, ru, fileBytes, groups, meshes, meshIndex,
+  archiveName="authored.bin", sku, variant, ru, fileBytes, groups, meshes, meshIndex,
   totalVerts=0, totalFaces=0, countNodes=0, palette, donor,
   tinted, tintIndex,
 
@@ -71,17 +71,17 @@ struct VG3DArchiveJob (
     local key=(role as string)+"_"+(rgbValue as string)
     local prior=findItem tintIndex key
     if prior!=0 do return tinted[prior]
-    if ((classOf mat) as string)!="CoronaLegacyMtl" do throw "Vargov 3D | Unsupported tint material."
+    if ((classOf mat) as string)!="CoronaLegacyMtl" do return mat
     local r=bit.and (bit.shift rgbValue (-16)) 255
     local g=bit.and (bit.shift rgbValue (-8)) 255
     local b=bit.and rgbValue 255
     local shade=color r g b
     local applied=copy mat
     applied.name=sku+" | "+variant+" | "+key
-    applied.texmapOnDiffuse=false
+    -- Only change the base colour for the selected finish. Retain authored maps.
     applied.colorDiffuse=shade
     if applied.levelRefract>0 do (
-      applied.texmapOnRefract=false
+
       applied.colorRefract=shade
     )
     append tinted applied
@@ -90,8 +90,9 @@ struct VG3DArchiveJob (
   ),
 
   fn loadScene address = (
-    local sourcePath=VG3DAppDir+"authored.bin"
-    if not doesFileExist sourcePath do throw "Vargov 3D | Missing authored.bin."
+    if archiveName!="authored.bin" and archiveName!="scenes.bin" do throw "Unknown Vargov library."
+    local sourcePath=VG3DAppDir+archiveName
+    if not doesFileExist sourcePath do throw "Vargov 3D | Missing composition library."
     fileBytes=getFileSize sourcePath
     checked fileBytes 8 2147483647
     palette=VG3DLoadMaterials sku ru
@@ -100,7 +101,7 @@ struct VG3DArchiveJob (
     meshes=#()
     tinted=#()
     local stream=fopen sourcePath "rb"
-    if stream==undefined do throw "Vargov 3D | Cannot open authored.bin."
+    if stream==undefined do throw "Vargov 3D | Cannot open composition library."
     try (
       atOffset stream address
       if (readLong stream)!=20261221 do throw "Vargov 3D | Invalid author scene."
@@ -111,7 +112,7 @@ struct VG3DArchiveJob (
         local rgbValue=checked (readLong stream) (-1) 16777215
         local num=checked (readLong stream) 1 20000
         countNodes+=num
-        if countNodes>20000 do throw "Vargov 3D | Too many instances."
+        if countNodes>21000 do throw "Vargov 3D | Too many instances."
         if (ftell stream)>fileBytes-48*num do throw "Vargov 3D | Incomplete instances."
         local slot=loadMesh stream meshAddress
         local finish=getFinish role rgbValue
@@ -184,7 +185,7 @@ fn VG3DBuildAuthored = (VG3DAuthoredActive.build())
 
 fn VG3DInsertAuthored sku variant offset russian = (
   if VG3DAuthoredActive!=undefined do throw "Vargov 3D | Author placement already active."
-  if (findItem VG3DArticles sku)==0 do throw "Vargov 3D | Unknown author SKU."
+  if (findItem VG3DAvailable sku)==0 do throw "Vargov 3D | Unknown author SKU."
   if (classOf variant)!=String or variant.count<1 or variant.count>96 do throw "Vargov 3D | Invalid variant."
   local chars="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-"
   for i=1 to variant.count do (
