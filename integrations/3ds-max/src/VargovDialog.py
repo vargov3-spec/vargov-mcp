@@ -5,8 +5,11 @@ import os
 import io
 import json
 import re
-from PySide2 import QtCore as C, QtGui as G, QtWidgets as W
-from PySide2 import QtSvg
+import sys
+if globals().get('_vg_qt6', 'PySide6' in sys.modules):
+    from PySide6 import QtCore as C, QtGui as G, QtWidgets as W, QtSvg
+else:
+    from PySide2 import QtCore as C, QtGui as G, QtWidgets as W, QtSvg
 
 STYLE = """
 QDialog#Vargov3D {background-color:#0c0c0e;}
@@ -141,20 +144,25 @@ def label(style=''):
     obj.setObjectName(style)
     return obj
 
+def _vg_x(event):
+    if hasattr(event, 'globalPosition'):
+        return event.globalPosition().toPoint().x()
+    return event.globalX()
+
 class DragLabel(W.QLabel):
     """Drag a dimension label horizontally. No extra spin arrows in the fields."""
     start = None
 
     def mousePressEvent(self,event):
         if event.button()==C.Qt.LeftButton:
-            self.start = (event.globalX(),self.buddy().value())
+            self.start = (_vg_x(event),self.buddy().value())
             event.accept()
         else:
             W.QLabel.mousePressEvent(self,event)
 
     def mouseMoveEvent(self,event):
         if self.start is not None and event.buttons() & C.Qt.LeftButton:
-            delta = event.globalX()-self.start[0]
+            delta = _vg_x(event)-self.start[0]
             step = 1 if event.modifiers() & C.Qt.ShiftModifier else 10
             self.buddy().setValue(self.start[1]+step*delta)
             event.accept()
@@ -358,7 +366,11 @@ class Dialog(W.QDialog):
         self.stack, self.skuRow, self.grid, self.tiles = stack, skuRow, grid, tiles
         self.grip = W.QSizeGrip(self)
         self.setMinimumSize(BASE,400)
-        screen = W.QApplication.desktop().availableGeometry(parent or self)
+        if hasattr(W.QWidget, 'screen'):
+            monitor = (parent or self).screen() or G.QGuiApplication.primaryScreen()
+            screen = monitor.availableGeometry()
+        else:
+            screen = W.QApplication.desktop().availableGeometry(parent or self)
         self.resize(openingSize(screen, W.QApplication.instance().property(SIZE_KEY)))
         self.applyScale()
         self.ensurePolished()

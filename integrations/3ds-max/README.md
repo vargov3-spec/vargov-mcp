@@ -1,10 +1,10 @@
-# Vargov®Design PRO · 3ds Max 2020 и Corona 15
+# Vargov®Design PRO · 3ds Max 2020–2025 · Beta
 
-[Скачать Vargov 3D для 3ds Max · Download the installer](https://github.com/vargov3-spec/vargov-mcp/raw/main/integrations/3ds-max/Vargov-3D-Setup.mzp) · [English](#english)
+[Скачать ZIP · Download ZIP](https://github.com/vargov3-spec/vargov-mcp/releases/download/3ds-max-2020-2025-beta.1/Vargov-3D-Setup.zip) · [English](#english)
 
 ## Установка и обновление
 
-Сохраните сцену и дождитесь окончания рендера. Перетащите **Vargov-3D-Setup.mzp** из Проводника во вьюпорт 3ds Max. Распаковывать файл не нужно. Можно также выбрать файл через **Scripting → Run Script**. Если у вас первая версия с кнопкой «Удалить», просто перетащите новый файл поверх установленной версии.
+Распакуйте ZIP и перетащите **Vargov-3D-Setup.mzp** во вьюпорт 3ds Max. Плагин установится автоматически.
 
 Окно открывается сразу. В следующий раз нажмите **три оранжевых ромба на чёрном фоне** на главной панели. При первой установке кнопка добавляется в конец панели. При обновлении она остаётся на месте. Если значок сохранил старый вид, после сохранения сцены перезапустите Max. Команду **Vargov 3D** также можно найти через **X**.
 
@@ -29,7 +29,7 @@
 
 Для LC0612, LC0622 и LC0624–LC0631 включены авторские материалы Corona. У LC0629 белый корпус без внешней текстуры. У остальных 330 артикулов типовые материалы Corona. LC0051, LC0156, LC0541, LC0544 и LC0546 собраны без дополнительных G4.
 
-Расчёты и окно проверены отдельно от 3ds Max. Установка, обновление в настоящем вьюпорте и рендер Corona этой сборки требуют проверки. Начните с тестовой сцены. Для монтажа используйте утверждённое ТЗ.
+Целевые версии — 3ds Max 2020–2025. Интерфейс проверен на Qt 5 и Qt 6 вне 3ds Max. Установка, обновление в настоящем вьюпорте и рендер Corona этой сборки требуют проверки. Начните с тестовой сцены. Для монтажа используйте утверждённое ТЗ.
 
 ## Удаление из профиля
 
@@ -37,7 +37,7 @@
 
 ## English
 
-**Install or update.** Save the scene and wait for any render to finish. Drop **Vargov-3D-Setup.mzp** into a 3ds Max viewport, or use **Scripting → Run Script**. Keep the file intact. To update the original beta, drop the new package into the viewport. The installer recognises the earlier version.
+**Install or update.** Extract the ZIP and drag **Vargov-3D-Setup.mzp** into a 3ds Max viewport. The plug-in installs automatically.
 
 The dialog opens automatically. To reopen it, click the three orange diamonds on black in the main toolbar or press **X** and search for **Vargov 3D**. New installations append the button to the toolbar. Updates keep its position. If the old icon persists, save your scene and restart Max.
 
@@ -60,10 +60,12 @@ Local editing covers 340 articles. Other catalogue codes open the [3D library](h
 
 LC0612, LC0622 and LC0624–LC0631 include original Corona materials. LC0629 uses a white body without an external texture. The other 330 use standard Corona materials. LC0051, LC0156, LC0541, LC0544 and LC0546 omit the extra G4 lamps.
 
-The layout engine and dialog have been tested outside Max. Installation, live viewport editing and a Corona render still need verification in Max. Start with a test scene. Use the approved specification for installation work.
+The beta targets 3ds Max 2020–2025. The dialog was tested with Qt 5 and Qt 6 outside Max. Installation, live viewport editing and a Corona render still need verification in Max. Start with a test scene. Use the approved specification for installation work.
 
 **Uninstall.** Open Vargov 3D, press **F11** for the MAXScript Listener and run `Vargov3D_Uninstall()`. Confirm removal and restart Max. Previously inserted compositions remain in their scenes.
 
 [Portable FBX importer](START.txt) · [MAXScript & Python](src/) · [Montserrat licence](src/fonts/OFL.txt)
 
-SHA-256 `695f35cbe48c1ace96c84ea1b66fbbfb3e4ef3fcc2c2e6dd784904679ef949ef`
+MZP SHA-256 `8054a908689b58292443ef4eda1c02b5c3afdac85a1c53080051b86938740873`
+
+ZIP SHA-256 `cfa2eb022e7265be60bb86e00207e2511f3afd5953662e1a8bfb4b5078c62ea8`

@@ -1,11 +1,20 @@
-"""Vargov 3D toolbar binding for 3ds Max 2020 / PySide2.
+"""Vargov 3D toolbar binding for 3ds Max 2020+ with its own Qt binding.
 One registration per application, no writes to the user's CUIX.
 """
 from __future__ import print_function
 import os, sys, types
 from pymxs import runtime as rt
-from PySide2 import QtCore, QtGui, QtWidgets, QtSvg
-import shiboken2
+# Never load a second Qt major into the host process.
+try:
+    qt6 = int(rt.maxVersion()[0]) >= 27000
+except (AttributeError, TypeError, IndexError, RuntimeError):
+    qt6 = 'PySide6' in sys.modules
+if qt6:
+    from PySide6 import QtCore, QtGui, QtWidgets, QtSvg
+    import shiboken6 as shiboken
+else:
+    from PySide2 import QtCore, QtGui, QtWidgets, QtSvg
+    import shiboken2 as shiboken
 
 def _vg_icon():
     source=os.path.join(rt.getDir(rt.Name('userScripts')), 'Vargov3D')
@@ -23,6 +32,31 @@ def _vg_icon():
         icon.addPixmap(pix)
     return icon
 
+def _vg_main_toolbar(frame):
+    toolbar=frame.findChild(QtWidgets.QToolBar,'Main Toolbar')
+    if not hasattr(frame,'findChildren'):
+        return toolbar
+    bars=frame.findChildren(QtWidgets.QToolBar)
+    if toolbar is not None:
+        identical=[bar for bar in bars if bar.objectName()=='Main Toolbar']
+        return toolbar if len(identical)==1 else None
+    # Resolve only unambiguous main-toolbar identifiers. Never fall back to
+    # the first, largest or topmost user toolbar.
+    named=[bar for bar in bars if bar.objectName().strip().lower()=='maintoolbar']
+    if named:
+        return named[0] if len(named)==1 else None
+    titles=(u'main toolbar',u'\u0433\u043b\u0430\u0432\u043d\u0430\u044f \u043f\u0430\u043d\u0435\u043b\u044c \u0438\u043d\u0441\u0442\u0440\u0443\u043c\u0435\u043d\u0442\u043e\u0432',u'\u043e\u0441\u043d\u043e\u0432\u043d\u0430\u044f \u043f\u0430\u043d\u0435\u043b\u044c \u0438\u043d\u0441\u0442\u0440\u0443\u043c\u0435\u043d\u0442\u043e\u0432')
+    titled=[bar for bar in bars if bar.windowTitle().replace('&','').strip().lower() in titles]
+    return titled[0] if len(titled)==1 else None
+
+def _vg_native_add():
+    try:
+        result=rt.Vargov3D_Native.run(rt.Name('add'))
+        return result is not None and (int(result[1])>=0 or len(result)>4 and int(result[4])!=0)
+    except Exception as exc:
+        print('Vargov 3D: native toolbar unavailable. '+str(exc))
+        return False
+
 def _vg_attach():
     key='Vargov3D_Toolbar'
     try:
@@ -36,12 +70,12 @@ def _vg_attach():
         icon=mod.icon
         icon.swap(_vg_icon())
         action=getattr(prior,'action',None)
-        if action is not None and shiboken2.isValid(action):
+        if action is not None and shiboken.isValid(action):
             action.setIcon(icon)
         if getattr(prior,'appends_only',False) or not hasattr(prior,'parent'):
             return
         frame=prior.parent()
-        if not frame or not shiboken2.isValid(frame):
+        if not frame or not shiboken.isValid(frame):
             return
     else:
         if only_icons:
@@ -49,9 +83,12 @@ def _vg_attach():
         try:
             import qtmax
             frame=qtmax.GetQMaxMainWindow()
-        except ImportError:
-            import MaxPlus
-            frame=MaxPlus.GetQMaxMainWindow()
+        except (ImportError, AttributeError):
+            if qt6 or sys.version_info[0]>=3:
+                frame=QtWidgets.QWidget.find(int(rt.windows.getMAXHWND()))
+            else:
+                import MaxPlus
+                frame=MaxPlus.GetQMaxMainWindow()
         if not frame:
             raise RuntimeError('3ds Max window unavailable')
         icon=_vg_icon()
@@ -81,19 +118,29 @@ def _vg_attach():
             return False
 
         def refresh(self):
-            if not self.active or not shiboken2.isValid(frame):return
-            tb=frame.findChild(QtWidgets.QToolBar,'Main Toolbar')
+            if not self.active or not shiboken.isValid(frame):return
+            tb=_vg_main_toolbar(frame)
             if not tb:
                 self.failures+=1
-                if self.failures<8:self.timer.start(1200)
+                if self.failures<8:
+                    self.timer.start(1200)
+                elif self.failures==8:
+                    if self.action is not None and shiboken.isValid(self.action):
+                        return
+                    if _vg_native_add():
+                        self.status='native'
+                    else:
+                        self.status='unavailable'
+                        print('Vargov 3D: Main Toolbar not found. Use the Vargov 3D macro.')
                 return
+            self.failures=0
             if self.toolbar is not tb:
-                if self.toolbar is not None and shiboken2.isValid(self.toolbar):
+                if self.toolbar is not None and shiboken.isValid(self.toolbar):
                     self.toolbar.removeEventFilter(self)
                 self.toolbar=tb
                 tb.installEventFilter(self)
             actions=tb.actions()
-            if self.action is not None and shiboken2.isValid(self.action) and self.action in actions:return
+            if self.action is not None and shiboken.isValid(self.action) and self.action in actions:return
             for current in actions:
                 if current.objectName()=='VargovDesign_3D_Action':
                     self.action=current
@@ -101,15 +148,12 @@ def _vg_attach():
                     current.setIcon(icon)
                     return
             self.status='pending'
-            try:
-                result=rt.Vargov3D_Native.run(rt.Name('add'))
-                if result is not None and (int(result[1])>=0 or len(result)>4 and int(result[4])!=0):
-                    self.status='native'
-                    return
-            except Exception as exc:
-                print('Vargov 3D: using Qt toolbar. '+str(exc))
+            if _vg_native_add():
+                self.status='native'
+                return
             # Fallback for nonstandard workspaces and SDK revisions.
-            action=QtWidgets.QAction(icon,'Vargov 3D',tb)
+            actionClass=QtGui.QAction if qt6 else QtWidgets.QAction
+            action=actionClass(icon,'Vargov 3D',tb)
             action.setObjectName('VargovDesign_3D_Action')
             action.setToolTip('Vargov 3D')
             action.triggered.connect(invoke)
@@ -121,9 +165,9 @@ def _vg_attach():
             self.active=False
             self.timer.stop()
             frame.removeEventFilter(self)
-            if self.toolbar is not None and shiboken2.isValid(self.toolbar):
+            if self.toolbar is not None and shiboken.isValid(self.toolbar):
                 self.toolbar.removeEventFilter(self)
-                if self.action is not None and shiboken2.isValid(self.action):
+                if self.action is not None and shiboken.isValid(self.action):
                     self.toolbar.removeAction(self.action)
                     self.action.deleteLater()
             self.deleteLater()
@@ -137,7 +181,7 @@ def _vg_attach():
         replacement.status=prior.status
         prior.action=None
         prior.stop()
-        if replacement.toolbar is not None and shiboken2.isValid(replacement.toolbar):
+        if replacement.toolbar is not None and shiboken.isValid(replacement.toolbar):
             replacement.toolbar.installEventFilter(replacement)
         mod.binding=replacement
         return
