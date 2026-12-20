@@ -1,6 +1,6 @@
 # Vargov®Design PRO · 3ds Max 2020–2025 · Beta
 
-[Скачать ZIP · Download ZIP](https://github.com/vargov3-spec/vargov-mcp/releases/download/3ds-max-2020-2025-beta.1/Vargov-3D-Setup.zip) · [English](#english)
+[Скачать ZIP · Download ZIP](https://github.com/vargov3-spec/vargov-mcp/releases/download/3ds-max-2020-2025-beta.2/Vargov-3D-Setup.zip) · [English](#english)
 
 ## Установка и обновление
 
@@ -66,6 +66,6 @@ The beta targets 3ds Max 2020–2025. The dialog was tested with Qt 5 and Qt 6 o
 
 [Portable FBX importer](START.txt) · [MAXScript & Python](src/) · [Montserrat licence](src/fonts/OFL.txt)
 
-MZP SHA-256 `8054a908689b58292443ef4eda1c02b5c3afdac85a1c53080051b86938740873`
+MZP SHA-256 `a4f16bb2b00d806215f7f78705d6c0a4c09f4c6d969b8a36f3faa180a881a0e5`
 
-ZIP SHA-256 `cfa2eb022e7265be60bb86e00207e2511f3afd5953662e1a8bfb4b5078c62ea8`
+ZIP SHA-256 `01725678b97e7d0619c620c2f99ed5db0d2596e727ee91b2d0049779c6dec5c1`

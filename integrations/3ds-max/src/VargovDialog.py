@@ -12,28 +12,31 @@ else:
     from PySide2 import QtCore as C, QtGui as G, QtWidgets as W, QtSvg
 
 STYLE = """
-QDialog#Vargov3D {background-color:#0c0c0e;}
-QDialog#Vargov3D QWidget {font-family:"Montserrat VD";font-size:13px;color:#f2efe9;}
-QDialog#Vargov3D QLabel {background:transparent;border:none;}
-QDialog#Vargov3D QLabel#section {font-size:13px;color:#D28200;font-weight:400;}
-QDialog#Vargov3D QLabel#dimension {font-size:12px;color:#a6a19a;}
-QDialog#Vargov3D QLabel#status {font-size:12px;color:#f2efe9;}
-QDialog#Vargov3D QPushButton#option {background:#131316;color:#c9c5c0;border:1px solid #303032;border-radius:14px;font-size:12px;padding:0px 9px;}
-QDialog#Vargov3D QPushButton#option:checked {background:#201b14;color:#f2efe9;border-color:#D28200;}
-QDialog#Vargov3D QPushButton#option:hover, QDialog#Vargov3D QPushButton#option:focus {border-color:#D28200;color:#f2efe9;}
-QDialog#Vargov3D QPushButton#option:disabled {color:#646467;}
+QDialog#Vargov3D {background:#101012;}
+QDialog#Vargov3D QWidget {font-family:"Montserrat VD";font-size:13px;color:#F0EFEC;}
+QDialog#Vargov3D QLabel {background:transparent;border:0px;}
+QDialog#Vargov3D QLabel#section {font-size:11px;color:#c5c4c2;font-weight:600;}
+QDialog#Vargov3D QLabel#dimension, QDialog#Vargov3D QLabel#status {font-size:12px;color:#b7b7ba;}
+QDialog#Vargov3D QPushButton {font-size:12px;background:transparent;color:#d0cfd1;border:0px;padding:0px 5px;}
+QDialog#Vargov3D QPushButton#option {border-bottom:2px solid #303033;}
+QDialog#Vargov3D QPushButton#option:checked {background:#1b1916;color:#faf8f4;border-bottom:2px solid #D28200;}
+QDialog#Vargov3D QPushButton#option:hover, QDialog#Vargov3D QPushButton#option:focus {background:#262629;color:#ffffff;}
+QDialog#Vargov3D QPushButton#option:disabled {color:#77777a;}
 QDialog#Vargov3D QLineEdit#sku, QDialog#Vargov3D QSpinBox {
-  background:#131316;border:1px solid #303032;padding:1px 14px;
-  font-size:14px;border-radius:14px;selection-background-color:#D28200;selection-color:#0c0c0e;}
-QDialog#Vargov3D QSpinBox QLineEdit {border:none;background:transparent;font-size:14px;selection-background-color:#D28200;selection-color:#0c0c0e;}
+  background:#1b1b1e;border:1px solid #29292d;padding:0px 11px;
+  font-size:14px;border-radius:3px;selection-background-color:#D28200;selection-color:#101012;}
+QDialog#Vargov3D QSpinBox QLineEdit {border:none;background:transparent;font-size:14px;selection-background-color:#D28200;selection-color:#101012;}
 QDialog#Vargov3D QLineEdit#sku:hover, QDialog#Vargov3D QSpinBox:hover {border-color:#555458;}
 QDialog#Vargov3D QLineEdit#sku:focus, QDialog#Vargov3D QSpinBox:focus {border-color:#D28200;}
-QDialog#Vargov3D QToolButton {background:#131316;border:1px solid #29292a;border-radius:15px;color:#a6a19a;font-size:@caption;padding:1px;}
-QDialog#Vargov3D QToolButton:hover, QDialog#Vargov3D QToolButton:focus {background:#1a1a1f;border-color:#59585a;color:#f2efe9;}
-QDialog#Vargov3D QToolButton:checked {background:#201b14;border:1px solid #D28200;color:#f2efe9;}
-QDialog#Vargov3D QPushButton#language {font-size:12px;background:transparent;color:#a6a19a;border:none;}
-QDialog#Vargov3D QPushButton#language:hover, QDialog#Vargov3D QPushButton#language:focus {color:#D28200;}
-QDialog#Vargov3D QPushButton#place {font-size:13px;font-weight:600;background:#D28200;color:#0c0c0e;border:1px solid #D28200;border-radius:22px;}
+QDialog#Vargov3D QToolButton {background:transparent;border:1px solid transparent;font-size:@caption;padding:0px;}
+QDialog#Vargov3D QToolButton:hover, QDialog#Vargov3D QToolButton:focus {background:#1d1d20;border-color:#39393d;}
+QDialog#Vargov3D QToolButton:checked {background:#211c15;border:1px solid #D28200;}
+QDialog#Vargov3D QPushButton#language {font-size:12px;color:#c2c2c5;}
+QDialog#Vargov3D QPushButton#language:hover, QDialog#Vargov3D QPushButton#language:focus,
+QDialog#Vargov3D QPushButton#shuffle:hover, QDialog#Vargov3D QPushButton#shuffle:focus {color:#D28200;}
+QDialog#Vargov3D QPushButton#secondary {font-size:13px;border:1px solid #404044;border-radius:3px;}
+QDialog#Vargov3D QPushButton#secondary:hover, QDialog#Vargov3D QPushButton#secondary:focus {background:#212124;border-color:#77777A;}
+QDialog#Vargov3D QPushButton#place {font-size:13px;font-weight:600;background:#D28200;color:#0c0c0e;border:1px solid #D28200;border-radius:3px;}
 QDialog#Vargov3D QPushButton#place:hover, QDialog#Vargov3D QPushButton#place:focus {border-color:#f2efe9;}
 QDialog#Vargov3D QPushButton#place:pressed {border:2px solid #0c0c0e;}
 QDialog#Vargov3D QScrollArea, QDialog#Vargov3D QWidget#contents {background:transparent;border:0px;}
@@ -54,7 +57,7 @@ def openingSize(area, previous=None):
     if isinstance(previous, C.QSize) and previous.isValid():
         return C.QSize(min(previous.width(),width), min(previous.height(),height))
     side = max(BASE, min(1020, int(area.width()*0.47), height))
-    return C.QSize(side, min(int(side*1.21),height))
+    return C.QSize(side, min(int(side*1.075),height))
 
 def scaledStyle(css, scale):
     def sub(match):
@@ -112,6 +115,13 @@ class ShapeButton(W.QToolButton):
         W.QToolButton.__init__(self)
         self.picture = image
         self.setIcon(G.QIcon(image))
+        # Tint only the unselected state. The original artwork retains its
+        # transparent wireframe and brass highlights on hover and selection.
+        self.muted = image.copy()
+        brush = G.QPainter(self.muted)
+        brush.setCompositionMode(G.QPainter.CompositionMode_SourceIn)
+        brush.fillRect(self.muted.rect(), G.QColor('#c4c4c6'))
+        brush.end()
 
     def paintEvent(self, event):
         opts = W.QStyleOptionToolButton()
@@ -121,11 +131,11 @@ class ShapeButton(W.QToolButton):
         painter = W.QStylePainter(self)
         painter.drawComplexControl(W.QStyle.CC_ToolButton,opts)
         painter.setRenderHint(G.QPainter.SmoothPixmapTransform)
-        scale = self.height()/74.0
+        scale = self.height()/72.0
         imageBox = C.QRectF((self.width()-62*scale)/2,3*scale,62*scale,44*scale)
-        painter.drawPixmap(imageBox,self.picture,C.QRectF(self.picture.rect()))
         bright = self.isChecked() or self.underMouse() or self.hasFocus()
-        painter.setPen(G.QColor('#f2efe9' if bright else '#a6a19a'))
+        painter.drawPixmap(imageBox,self.picture if bright else self.muted,C.QRectF(self.picture.rect()))
+        painter.setPen(G.QColor('#f2efe9' if bright else '#bbbabe'))
         painter.drawText(C.QRect(0,int(47*scale),self.width(),int(21*scale)),C.Qt.AlignCenter,self.text())
         painter.end()
 
@@ -256,8 +266,8 @@ class Dialog(W.QDialog):
         skuRow.addWidget(self.sku, 1)
         stack.addLayout(skuRow)
         self.dimTitle = label('section')
-        stack.addSpacing(3)
-        stack.addWidget(self.dimTitle)
+        skuRow.insertWidget(0,self.dimTitle,1)
+        skuRow.setStretch(2,0)
         grid = W.QGridLayout()
         self.dimLabels = []
         self.spins = []
@@ -293,6 +303,7 @@ class Dialog(W.QDialog):
             self.sizes.append(btn)
         stack.addLayout(self.sizeRow)
         row = W.QHBoxLayout()
+        self.densityRow = row
         self.densityLabel = label('section')
         row.addWidget(self.densityLabel)
         self.modes = ('airy','medium','dense','custom')
@@ -313,6 +324,7 @@ class Dialog(W.QDialog):
         self.count.lineEdit().installEventFilter(self)
         self.count.valueChanged.connect(self.changed)
         self.count.lineEdit().textEdited.connect(self.changed)
+        self.count.setAlignment(C.Qt.AlignCenter)
         row.addWidget(self.count)
         stack.addLayout(row)
         self.title = label('section')
@@ -320,6 +332,7 @@ class Dialog(W.QDialog):
         shapeLine = W.QHBoxLayout()
         shapeLine.addWidget(self.title,1)
         self.shuffle = self.option(self.vary)
+        self.shuffle.setObjectName('shuffle')
         shapeLine.addWidget(self.shuffle)
         stack.addLayout(shapeLine)
         tiles = W.QGridLayout()
@@ -346,6 +359,7 @@ class Dialog(W.QDialog):
         box.addWidget(self.scroll,1)
         self.status = label('status')
         self.status.setWordWrap(True)
+        self.status.setVisible(False)
         self.status.setTextFormat(C.Qt.PlainText)
         box.addWidget(self.status)
         self.catalogue = self.option(self.openCatalogue)
@@ -353,6 +367,7 @@ class Dialog(W.QDialog):
         box.addWidget(self.catalogue)
         actions = W.QHBoxLayout()
         self.secondary = self.option(self.secondaryAction)
+        self.secondary.setObjectName('secondary')
         actions.addWidget(self.secondary,2)
         self.place = W.QPushButton()
         self.place.setObjectName('place')
@@ -419,29 +434,32 @@ class Dialog(W.QDialog):
         # Qt 5.12 can retain the initial stylesheet on the scroll viewport.
         self.scroll.widget().setStyleSheet(style)
         self.sku.completer().popup().setStyleSheet(scaledStyle(SUGGESTIONS,factor))
-        self.layout().setContentsMargins(px(22),px(14),px(22),px(20))
-        self.layout().setSpacing(px(12))
-        self.brand.setFixedSize(px(206),px(26))
-        self.lang.setFixedSize(px(38),px(32))
-        spaced(self.lang,2.2*factor)
-        self.stack.setSpacing(px(10))
-        self.skuRow.setSpacing(px(15))
-        self.grid.setHorizontalSpacing(px(14))
+        self.layout().setContentsMargins(px(22),px(13),px(22),px(20))
+        self.layout().setSpacing(px(11))
+        self.brand.setFixedSize(px(175),px(22))
+        self.lang.setFixedSize(px(38),px(30))
+        spaced(self.lang,1.1*factor)
+        self.stack.setSpacing(px(12))
+        self.skuRow.setSpacing(px(12))
+        self.sku.setFixedWidth(px(118))
+        self.grid.setHorizontalSpacing(px(16))
         self.grid.setVerticalSpacing(px(6))
-        self.tiles.setSpacing(px(7))
-        self.count.setFixedWidth(px(76))
+        self.tiles.setSpacing(px(3))
+        self.count.setFixedWidth(px(60))
+        self.sizeRow.setSpacing(px(5))
+        self.densityRow.setSpacing(px(5))
         for b in self.options+[self.count]:
-            b.setFixedHeight(px(34))
-        self.secondary.setFixedHeight(2*px(22))
+            b.setFixedHeight(px(32))
         for title in (self.skuLabel,self.dimTitle,self.title,self.sizeLabel,self.densityLabel):
-            spaced(title,1.9*factor)
+            spaced(title,1.0*factor)
+        for t in (self.sizeLabel, self.densityLabel):
+            t.setFixedWidth(px(152))
         for field in [self.sku]+self.spins:
-            field.setFixedHeight(px(36))
+            field.setFixedHeight(px(32))
         for button in self.buttons:
-            button.setFixedHeight(px(74))
-        # Qt 5 draws square corners if the rounded radius exceeds half the height.
-        self.place.setFixedHeight(2*px(22))
-        spaced(self.place,0.8*factor)
+            button.setFixedHeight(px(72))
+        self.secondary.setFixedHeight(px(40))
+        self.place.setFixedHeight(px(40))
         self.stack.activate()
 
     def eventFilter(self, obj, event):
@@ -490,10 +508,10 @@ class Dialog(W.QDialog):
     def actionsText(self):
         if self.editing:
             self.secondary.setText(self.langText('Отменить','Cancel'))
-            self.place.setText(self.langText('ПРИМЕНИТЬ','APPLY'))
+            self.place.setText(self.langText('Применить','Apply'))
         else:
             self.secondary.setText(self.langText('Изменить выбранную','Edit selected'))
-            self.place.setText(self.langText('ВЫБРАТЬ ТОЧКУ НА ПОТОЛКЕ','PICK A POINT ON THE CEILING'))
+            self.place.setText(self.langText('Выбрать точку на потолке','Pick a point on the ceiling'))
 
     def choose(self, idx):
         self.shape = idx
@@ -593,14 +611,16 @@ class Dialog(W.QDialog):
         n = len(points)
         if not self.count.isEnabled():
             self.count.setValue(n)
-        msg = self.langText('Подвесных модулей — ','Suspended modules — ')+str(n)
+        self.count.setToolTip(self.langText('Количество подвесных модулей','Suspended module count'))
+        messages = []
         if self.editing:
-            msg = self.langText('Во вьюпорте   ·   ','Live in viewport   ·   ')+msg
+            messages.append(self.langText('Обновление во вьюпорте','Live in viewport'))
         if self.articles[self.current].get('finish')=='standard':
-            msg += self.langText('   ·   Типовые материалы Corona','   ·   Standard Corona materials')
+            messages.append(self.langText('Типовые материалы Corona','Standard Corona materials'))
         if self.current in ('LC0051','LC0156','LC0541','LC0544','LC0546'):
-            msg += self.langText('   ·   Без дополнительных G4','   ·   Without extra G4 lamps')
-        self.status.setText(msg)
+            messages.append(self.langText('Без дополнительных G4','Without extra G4 lamps'))
+        self.status.setText('   ·   '.join(messages))
+        self.status.setVisible(bool(messages))
 
     def failed(self,error):
         if self.editing and self.session.root is None:
@@ -612,6 +632,7 @@ class Dialog(W.QDialog):
             msg = ''
         self.status.setText(msg[:240] or self.langText('Проверьте параметры.','Check settings.'))
         self.status.setToolTip(msg)
+        self.status.show()
 
     def preview(self):
         if self.busy:
