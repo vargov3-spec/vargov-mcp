@@ -1,6 +1,6 @@
 # Vargov®Design PRO · 3ds Max 2020–2027 · Beta
 
-[Скачать · 296 МБ / Download · 296 MB](https://github.com/vargov3-spec/vargov-mcp/releases/download/3ds-max-2020-2027-beta.4/Vargov-3D-Setup.zip) · [English](#english)
+[Скачать · 296 МБ / Download · 296 MB](https://github.com/vargov3-spec/vargov-mcp/releases/download/3ds-max-2020-2027-beta.5/Vargov-3D-Setup.zip) · [English](#english)
 
 ## Установка и обновление
 
@@ -31,7 +31,7 @@
 
 Выберите **Авторские** или нажмите на миниатюру. Выберите вариант и укажите точку в сцене. Авторская расстановка фиксирована. **К параметрам** возвращает к выбору и сохраняет все размещённые композиции.
 
-Для подвесных композиций выбирайте горизонтальный потолок. На скате крепления остаются на одном уровне даже с 3D-привязкой.
+Для подвесных композиций выбирайте горизонтальный потолок. Плагин отклоняет наклонные поверхности, в том числе при 3D-привязке.
 
 В разделе **Узнать стоимость** выберите Telegram, WhatsApp, MAX или почту. Проверьте текст перед отправкой. В MAX вставьте его из буфера обмена.
 
@@ -45,7 +45,7 @@
 
 Откройте плагин, нажмите **F11** для перехода в MAXScript Listener и выполните `Vargov3D_Uninstall()`. Подтвердите удаление и перезапустите Max. Уже размещённые объекты остаются в сценах.
 
-Для 3ds Max 2027 установите сборку Corona для этой версии Max. [Chaos добавила поддержку в Corona 14 Update 1 Hotfix 2](https://forums.chaos.com/t/chaos-corona-14-update-1-hotfix-2-released-for-3ds-max/160584/1).
+Поддержка 3ds Max 2026 и 2027 экспериментальная. Для 3ds Max 2027 установите сборку Corona для этой версии Max. [Chaos добавила поддержку в Corona 14 Update 1 Hotfix 2](https://forums.chaos.com/t/chaos-corona-14-update-1-hotfix-2-released-for-3ds-max/160584/1).
 
 ## English
 
@@ -57,7 +57,7 @@ Choose an article and click **Pick a point on the ceiling**. Adjust the settings
 
 The offline catalogue includes 340 adjustable articles and 44 ready-made models. The **Originals** gallery contains 2,512 fixed compositions for 213 articles, including 65 articles available only through the gallery. There are 449 distinct articles in total.
 
-Select a thumbnail and pick a point on the ceiling, wall or supporting surface. Use a horizontal ceiling for pendants. The fittings remain level even if you snap to a sloping roof. **Back to settings** keeps earlier placements in the scene. **Request a quote** prepares a draft for you to review and send.
+Select a thumbnail and pick a point on the ceiling, wall or supporting surface. Use a horizontal ceiling for pendants. The plug-in rejects sloped ceilings, including when using 3D object snaps. **Back to settings** keeps earlier placements in the scene. **Request a quote** prepares a draft for you to review and send.
 
 Each article uses Corona materials from its source scene. Some material assignments are inferred from geometry and finishes. External bitmaps and studio lighting are excluded. Surface patterns, colours and reflections may differ from the original render. Additional hardware uses Vargov®Design fittings.
 
@@ -69,8 +69,8 @@ We tested MZP installation, placement of two compositions at scripted points, re
 
 [Portable FBX importer](START.txt) · [MAXScript & Python](src/) · [Montserrat licence](src/fonts/OFL.txt)
 
-For 3ds Max 2027, use a compatible Corona build. [Support starts with Corona 14 Update 1 Hotfix 2](https://forums.chaos.com/t/chaos-corona-14-update-1-hotfix-2-released-for-3ds-max/160584/1).
+Support for 3ds Max 2026 and 2027 is experimental. For 3ds Max 2027, use a compatible Corona build. [Support starts with Corona 14 Update 1 Hotfix 2](https://forums.chaos.com/t/chaos-corona-14-update-1-hotfix-2-released-for-3ds-max/160584/1).
 
-MZP SHA-256 `20ddb351eb2e53b2e81b45dc00fbce4bd8233f80cc910a330d05614a65fd5e6b`
+MZP SHA-256 `7b6f72c2838ecb31c08066b68b06f677c2bcc272e96a95407a0ee57122e15398`
 
-ZIP SHA-256 `d558284f5bedeb3ec50d29a7f01551ff91218561b13ddf8b44b76175623a92c4`
+ZIP SHA-256 `08536273e448762c026788dfb72be8540f4ec416a528bcbc753ca5a83b993188`

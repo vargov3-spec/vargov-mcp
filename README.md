@@ -6,7 +6,7 @@
 
 ## Русский
 
-**3ds Max 2020–2027 и Corona.** [Скачать плагин · 296 МБ](https://github.com/vargov3-spec/vargov-mcp/releases/download/3ds-max-2020-2027-beta.4/Vargov-3D-Setup.zip) · [Инструкция](integrations/3ds-max/). Распакуйте ZIP и перетащите MZP во вьюпорт 3ds Max.
+**3ds Max 2020–2027 и Corona.** Поддержка версий 2026 и 2027 экспериментальная. [Скачать плагин · 296 МБ](https://github.com/vargov3-spec/vargov-mcp/releases/download/3ds-max-2020-2027-beta.5/Vargov-3D-Setup.zip) · [Инструкция](integrations/3ds-max/). Распакуйте ZIP и перетащите MZP во вьюпорт 3ds Max.
 
 **Импорт FBX в 3ds Max 2020.** [Скачать переносимый MAXScript](https://github.com/vargov3-spec/vargov-mcp/raw/main/integrations/3ds-max/Vargov-3D-Max-2020-Portable.zip) · [Инструкция](integrations/3ds-max/START.txt) · [Исходный код](integrations/3ds-max/Vargov-3D.ms). Выгрузите FBX из конфигуратора, откройте пустую сцену и запустите Vargov-3D.ms через Scripting → Run Script. Выберите свой FBX. Плагин работает локально. В архив входят скрипт и инструкция.
 
@@ -76,7 +76,7 @@
 
 ## English
 
-**3ds Max 2020–2027 and Corona.** [Download the plug-in · 296 MB](https://github.com/vargov3-spec/vargov-mcp/releases/download/3ds-max-2020-2027-beta.4/Vargov-3D-Setup.zip) · [Installation guide](integrations/3ds-max/#english). Extract the ZIP and drag the MZP into a 3ds Max viewport.
+**3ds Max 2020–2027 and Corona.** Support for 2026 and 2027 is experimental. [Download the plug-in · 296 MB](https://github.com/vargov3-spec/vargov-mcp/releases/download/3ds-max-2020-2027-beta.5/Vargov-3D-Setup.zip) · [Installation guide](integrations/3ds-max/#english). Extract the ZIP and drag the MZP into a 3ds Max viewport.
 
 **FBX import for 3ds Max 2020.** [Download portable MAXScript](https://github.com/vargov3-spec/vargov-mcp/raw/main/integrations/3ds-max/Vargov-3D-Max-2020-Portable.zip) · [Instructions](integrations/3ds-max/START.txt) · [Source](integrations/3ds-max/Vargov-3D.ms). Export your FBX from the configurator. In an empty scene, choose Scripting → Run Script, open Vargov-3D.ms and select your FBX. The script runs locally. The ZIP includes the script and instructions.
 

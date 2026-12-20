@@ -4,6 +4,27 @@
 -- Model coordinates: millimetres, Z up. Supplied target: world coordinates in scene units.
 global VargovPlace2020
 struct VargovPlacement2020 (
+  -- World-space normals only. Allow numerical noise (0.01 mm per metre).
+  -- Testing Z alone loses small slopes when a float rounds Z to 1.
+  fn levelNormal n = (
+    local v = normalize n
+    (abs v.z)>0.9999 and (v.x*v.x + v.y*v.y)<1.0e-10
+  ),
+  fn snappedCeiling obj p = (
+    if obj==undefined or not (isValidNode obj) do return undefined
+    if obj.isHidden or (superClassOf obj)!=GeometryClass do return undefined
+    local eps = units.decodeValue "0.1mm"
+    local delta = units.decodeValue "2mm"
+    -- Verify the actual snapped object, including single-sided planes.
+    for axis in #([0,0,1],[0,0,-1]) do (
+      local hit = try(intersectRay obj (ray (p-axis*delta) axis))catch(undefined)
+      if hit!=undefined and (distance hit.pos p)<=eps do (
+        if not (levelNormal hit.dir) do return undefined
+        return hit.pos
+      )
+    )
+    undefined
+  ),
   fn surfacePoint worldRay ortho:false = (
     if geometry.count==0 do return undefined
     -- A single-sided Plane can face either way. Trace both directions across
@@ -24,28 +45,31 @@ struct VargovPlacement2020 (
       )
     )
     if best==undefined do return undefined
-    if (abs best.dir.z)<0.999 then undefined else best.pos
+    if (levelNormal best.dir) then best.pos else undefined
   ),
   fn pickCeiling russian:false = (
     if maxOps.isInNonInteractiveMode() do throw "A world point is required in batch mode."
-    local hint = if russian then "Укажите точку на потолке. ПКМ или Esc для отмены." else "Pick a point on the ceiling. Right-click or Esc to cancel."
-    local retry = if russian then "Выберите горизонтальную грань или точку с 3D-привязкой. ПКМ или Esc для отмены." else "Pick a horizontal face or use a 3D object snap. Right-click or Esc to cancel."
+    local hint = if russian then "Укажите точку на горизонтальном потолке. ПКМ или Esc для отмены." else "Pick a point on a horizontal ceiling. Right-click or Esc to cancel."
+    local retry = if russian then "Нужен горизонтальный потолок. Наклонные поверхности не поддерживаются. Укажите другую точку или нажмите Esc." else "A horizontal ceiling is required. Sloped surfaces are not supported. Pick another point or press Esc."
     while true do (
       displayTempPrompt hint 5000
       local p = pickPoint snap:#3D prompt:("Vargov 3D | "+hint)
       if (classOf p)!=Point3 do return undefined
-      if snapMode.active and snapMode.hit==true and snapMode.node!=undefined do (
-        if (distance snapMode.worldHitPoint p) < (units.decodeValue "0.1mm") do return p
+      if snapMode.active and snapMode.hit==true and snapMode.node!=undefined then (
+        -- Never fall through to geometry behind a rejected snap.
+        local pt = in coordsys world (snappedCeiling snapMode.node snapMode.worldHitPoint)
+        if pt!=undefined and (distance pt p)<(units.decodeValue "0.1mm") do return pt
+      ) else if geometry.count==0 then (
+        if (levelNormal (getCPTM()).row3) do return p
+      ) else (
+        -- Use the accepted click, not the cursor position after pickPoint returns.
+        -- Keep both transforms in device pixels, also on high-DPI displays.
+        gw.setTransform (matrix3 1)
+        local px = gw.wTransPoint p applyUIScaling:false
+        local viewRay = mapScreenToWorldRay [px.x,px.y] applyUIScaling:false
+        local target = in coordsys world (surfacePoint viewRay ortho:(viewport.IsPerspView()==false))
+        if target!=undefined do return target
       )
-      -- In an empty scene the horizontal construction grid is the only plane.
-      if geometry.count==0 and (abs (getCPTM()).row3.z)>=0.999 do return p
-      -- Use the accepted click, not the cursor position after pickPoint returns.
-      -- Keep both transforms in device pixels, also on high-DPI displays.
-      gw.setTransform (matrix3 1)
-      local px = gw.wTransPoint p applyUIScaling:false
-      local viewRay = mapScreenToWorldRay [px.x,px.y] applyUIScaling:false
-      local target = in coordsys world (surfacePoint viewRay ortho:(viewport.IsPerspView()==false))
-      if target!=undefined do return target
       hint = retry
     )
   ),
