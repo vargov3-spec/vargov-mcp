@@ -1,31 +1,56 @@
--- Vargov Design | local 3ds Max 2020 positioning module
+﻿-- Vargov Design | local 3ds Max 2020 positioning module
 -- buildFn creates scene-local nodes only. It must not import/merge/reset the scene.
 -- Return every new root in an array. Nested nodes need not be listed.
 -- Model coordinates: millimetres, Z up. Supplied target: world coordinates in scene units.
 global VargovPlace2020
 struct VargovPlacement2020 (
-  fn surfacePoint worldRay = (
+  fn surfacePoint worldRay ortho:false = (
+    if geometry.count==0 do return undefined
+    -- A single-sided Plane can face either way. Trace both directions across
+    -- the world bounds, then order all hits from the original view, not the
+    -- back of the scene. Never look through a closer wall for a ceiling.
+    local axis = normalize worldRay.dir
+    local lo = geometry.min, hi = geometry.max
+    local radius = (distance lo hi)*0.501 + (units.decodeValue "1mm")
+    local along = dot (((lo+hi)*0.5)-worldRay.pos) axis
+    local nearPos = if ortho then (worldRay.pos + axis*(along-radius)) else worldRay.pos
+    local farPos = worldRay.pos + axis*(along+radius)
     local best = undefined
     local limit = 1.0e30
-    for h in (intersectRayScene worldRay) where not h[1].isHidden do (
-      local d = distance worldRay.pos h[2].pos
-      if d < limit do (best=h[2]; limit=d)
+    for probe in #((ray nearPos axis),(ray farPos (-axis))) do (
+      for h in (intersectRayScene probe) where (isValidNode h[1] and not h[1].isHidden) do (
+        local d = dot (h[2].pos-nearPos) axis
+        if d>=0 and d<limit do (best=h[2]; limit=d)
+      )
     )
-    if best == undefined or (abs best.dir.z) < 0.999 then undefined else best.pos
+    if best==undefined do return undefined
+    if (abs best.dir.z)<0.999 then undefined else best.pos
   ),
-  fn pickCeiling = (
+  fn pickCeiling russian:false = (
     if maxOps.isInNonInteractiveMode() do throw "A world point is required in batch mode."
-    local p = pickPoint snap:#3D prompt:"Vargov 3D | Pick a point on the ceiling. Right-click to cancel."
-    if classOf p != Point3 do return undefined
-    if snapMode.active and snapMode.hit==true and snapMode.node!=undefined do (
-      if (distance snapMode.worldHitPoint p) < (units.decodeValue "0.1mm") do return p
+    local hint = if russian then "Укажите точку на потолке. ПКМ или Esc для отмены." else "Pick a point on the ceiling. Right-click or Esc to cancel."
+    local retry = if russian then "Выберите горизонтальную грань или точку с 3D-привязкой. ПКМ или Esc для отмены." else "Pick a horizontal face or use a 3D object snap. Right-click or Esc to cancel."
+    while true do (
+      displayTempPrompt hint 5000
+      local p = pickPoint snap:#3D prompt:("Vargov 3D | "+hint)
+      if (classOf p)!=Point3 do return undefined
+      if snapMode.active and snapMode.hit==true and snapMode.node!=undefined do (
+        if (distance snapMode.worldHitPoint p) < (units.decodeValue "0.1mm") do return p
+      )
+      -- In an empty scene the horizontal construction grid is the only plane.
+      if geometry.count==0 and (abs (getCPTM()).row3.z)>=0.999 do return p
+      -- Use the accepted click, not the cursor position after pickPoint returns.
+      -- Keep both transforms in device pixels, also on high-DPI displays.
+      gw.setTransform (matrix3 1)
+      local px = gw.wTransPoint p applyUIScaling:false
+      local viewRay = mapScreenToWorldRay [px.x,px.y] applyUIScaling:false
+      local target = in coordsys world (surfacePoint viewRay ortho:(viewport.IsPerspView()==false))
+      if target!=undefined do return target
+      hint = retry
     )
-    local target = surfacePoint (mapScreenToWorldRay mouse.pos)
-    if target == undefined do throw "Pick a visible horizontal ceiling face or use a 3D object snap."
-    target
   ),
-  fn insert buildFn anchorMM:[0,0,0] point:undefined label:"Vargov 3D" = (
-    local target = if point==undefined then pickCeiling() else point
+  fn insert buildFn anchorMM:[0,0,0] point:undefined label:"Vargov 3D" russian:false = (
+    local target = if point==undefined then (pickCeiling russian:russian) else point
     if target==undefined or target==#rightClick or target==#escape do return undefined
     if (classOf anchorMM)!=Point3 or (classOf target)!=Point3 do throw "Invalid anchor or target."
     local scaleMM = units.decodeValue "1mm"

@@ -4,6 +4,7 @@ from __future__ import division, unicode_literals
 import os
 import io
 import json
+import re
 from PySide2 import QtCore as C, QtGui as G, QtWidgets as W
 from PySide2 import QtSvg
 
@@ -11,7 +12,7 @@ STYLE = """
 QDialog#Vargov3D {background-color:#0c0c0e;}
 QDialog#Vargov3D QWidget {font-family:"Montserrat VD";font-size:13px;color:#f2efe9;}
 QDialog#Vargov3D QLabel {background:transparent;border:none;}
-QDialog#Vargov3D QLabel#section {font-size:13px;color:#D28200;font-weight:300;}
+QDialog#Vargov3D QLabel#section {font-size:13px;color:#D28200;font-weight:400;}
 QDialog#Vargov3D QLabel#dimension {font-size:12px;color:#a6a19a;}
 QDialog#Vargov3D QLineEdit#sku, QDialog#Vargov3D QSpinBox {
   background:#131316;border:1px solid #303032;padding:1px 14px;
@@ -19,7 +20,7 @@ QDialog#Vargov3D QLineEdit#sku, QDialog#Vargov3D QSpinBox {
 QDialog#Vargov3D QSpinBox QLineEdit {border:none;background:transparent;font-size:14px;selection-background-color:#D28200;selection-color:#0c0c0e;}
 QDialog#Vargov3D QLineEdit#sku:hover, QDialog#Vargov3D QSpinBox:hover {border-color:#555458;}
 QDialog#Vargov3D QLineEdit#sku:focus, QDialog#Vargov3D QSpinBox:focus {border-color:#D28200;}
-QDialog#Vargov3D QToolButton {background:#131316;border:1px solid #29292a;border-radius:15px;color:#a6a19a;font-size:6px;padding:1px;}
+QDialog#Vargov3D QToolButton {background:#131316;border:1px solid #29292a;border-radius:15px;color:#a6a19a;font-size:@caption;padding:1px;}
 QDialog#Vargov3D QToolButton:hover, QDialog#Vargov3D QToolButton:focus {background:#1a1a1f;border-color:#59585a;color:#f2efe9;}
 QDialog#Vargov3D QToolButton:checked {background:#201b14;border:1px solid #D28200;color:#f2efe9;}
 QDialog#Vargov3D QPushButton#language {font-size:12px;background:transparent;color:#a6a19a;border:none;}
@@ -31,8 +32,30 @@ QDialog#Vargov3D QScrollArea, QDialog#Vargov3D QWidget#contents {background:tran
 QDialog#Vargov3D QScrollBar:vertical {background:#131316;width:6px;margin:0;}
 QDialog#Vargov3D QScrollBar::handle:vertical {background:#555458;border-radius:3px;min-height:24px;}
 QDialog#Vargov3D QScrollBar::add-line:vertical, QDialog#Vargov3D QScrollBar::sub-line:vertical {height:0px;}
+QDialog#Vargov3D QScrollBar::add-page:vertical, QDialog#Vargov3D QScrollBar::sub-page:vertical {background:transparent;}
 QDialog#Vargov3D QFrame#divider {background:#222224;max-height:1px;}
 """
+SUGGESTIONS = "QListView {font-family:'Montserrat VD'; font-size:13px;background:#131316;color:#f2efe9;border:1px solid #303032;outline:0px;padding:4px;selection-background-color:#201b14;selection-color:#D28200;} QListView::item {padding:6px 10px;}"
+BASE = 638
+SIZE_KEY = 'vargov3D_client_size_v1'
+
+def openingSize(area, previous=None):
+    # Qt gives us logical pixels. Windows display scaling is applied by Qt.
+    width = max(BASE, area.width()-40)
+    height = max(400, area.height()-80)
+    if isinstance(previous, C.QSize) and previous.isValid():
+        return C.QSize(min(previous.width(),width), min(previous.height(),height))
+    side = max(BASE, min(1020, int(area.width()*0.47), height))
+    return C.QSize(side, min(side,height))
+
+def scaledStyle(css, scale):
+    def sub(match):
+        value = int(match.group(1))
+        return '%dpx' % (round(value*scale) if value>1 else value)
+    # Retain the compact 6 px caption at the original window size. Give
+    # captions a little more of the free space as each tile grows.
+    caption = min(9*scale, 6+14*(scale-1))
+    return re.sub(r'(\d+)px',sub,css).replace('@caption','%dpx' % round(caption))
 
 def loadFonts(folder):
     # Private to this process. Never change the Max application font.
@@ -66,7 +89,6 @@ class Wordmark(W.QWidget):
         self.svg = QtSvg.QSvgRenderer(os.path.join(folder,'Brand.svg'),self)
         if not self.svg.isValid():
             raise RuntimeError('Missing brand artwork')
-        self.setFixedSize(206,26)
         self.setAccessibleName('Vargov®Design PRO')
 
     def paintEvent(self,event):
@@ -91,10 +113,12 @@ class ShapeButton(W.QToolButton):
         painter = W.QStylePainter(self)
         painter.drawComplexControl(W.QStyle.CC_ToolButton,opts)
         painter.setRenderHint(G.QPainter.SmoothPixmapTransform)
-        painter.drawPixmap(C.QRectF((self.width()-62)/2,3,62,44),self.picture,C.QRectF(self.picture.rect()))
+        scale = self.height()/74.0
+        imageBox = C.QRectF((self.width()-62*scale)/2,3*scale,62*scale,44*scale)
+        painter.drawPixmap(imageBox,self.picture,C.QRectF(self.picture.rect()))
         bright = self.isChecked() or self.underMouse() or self.hasFocus()
         painter.setPen(G.QColor('#f2efe9' if bright else '#a6a19a'))
-        painter.drawText(C.QRect(0,47,self.width(),21),C.Qt.AlignCenter,self.text())
+        painter.drawText(C.QRect(0,int(47*scale),self.width(),int(21*scale)),C.Qt.AlignCenter,self.text())
         painter.end()
 
 def normalize(text):
@@ -108,8 +132,6 @@ def normalize(text):
 def label(style=''):
     obj = W.QLabel()
     obj.setObjectName(style)
-    if style=='section':
-        spaced(obj, 1.9)
     return obj
 
 class Dialog(W.QDialog):
@@ -120,7 +142,7 @@ class Dialog(W.QDialog):
         self.setWindowFlags(C.Qt.Dialog | C.Qt.WindowTitleHint | C.Qt.WindowCloseButtonHint)
         self.setAttribute(C.Qt.WA_DeleteOnClose)
         loadFonts(folder)
-        self.setStyleSheet(STYLE)
+        self.scaleFactor = None
         self.folder = folder
         self.insert = insert
         self.ru, self.busy = True, False
@@ -131,8 +153,6 @@ class Dialog(W.QDialog):
         self.current = None
         self.shape = 0
         box = W.QVBoxLayout(self)
-        box.setContentsMargins(22,14,22,20)
-        box.setSpacing(12)
         head = W.QHBoxLayout()
         head.setSpacing(9)
         svg = os.path.join(folder,'VargovDesign3D.svg')
@@ -144,12 +164,11 @@ class Dialog(W.QDialog):
             renderer.render(painter)
             painter.end()
             self.setWindowIcon(G.QIcon(pix))
-        head.addWidget(Wordmark(folder))
+        self.brand = Wordmark(folder)
+        head.addWidget(self.brand)
         head.addStretch(1)
         self.lang = W.QPushButton()
         self.lang.setObjectName('language')
-        self.lang.setFixedSize(38,32)
-        spaced(self.lang,2.2)
         self.lang.setCursor(C.Qt.PointingHandCursor)
         self.lang.setAutoDefault(False)
         self.lang.clicked.connect(self.switch)
@@ -167,14 +186,12 @@ class Dialog(W.QDialog):
         content.setObjectName('contents')
         stack = W.QVBoxLayout(content)
         stack.setContentsMargins(0,0,0,0)
-        stack.setSpacing(10)
+        stack.setSizeConstraint(W.QLayout.SetMinAndMaxSize)
         skuRow = W.QHBoxLayout()
-        skuRow.setSpacing(15)
         self.skuLabel = label('section')
         skuRow.addWidget(self.skuLabel)
         self.sku = W.QLineEdit()
         self.sku.setObjectName('sku')
-        self.sku.setMinimumHeight(36)
         self.sku.setPlaceholderText('LC0631')
         self.sku.installEventFilter(self)
         self.skuLabel.setBuddy(self.sku)
@@ -182,7 +199,6 @@ class Dialog(W.QDialog):
         hints.setCaseSensitivity(C.Qt.CaseInsensitive)
         hints.setFilterMode(C.Qt.MatchContains)
         hints.setCompletionMode(W.QCompleter.PopupCompletion)
-        hints.popup().setStyleSheet("QListView {font-family:'Montserrat VD'; font-size:13px;background:#131316;color:#f2efe9;border:1px solid #303032;outline:0px;padding:4px;selection-background-color:#201b14;selection-color:#D28200;} QListView::item {padding:6px 10px;}")
         self.sku.setCompleter(hints)
         self.sku.textChanged.connect(self.typed)
         self.sku.editingFinished.connect(self.resolve)
@@ -193,8 +209,6 @@ class Dialog(W.QDialog):
         stack.addSpacing(3)
         stack.addWidget(self.dimTitle)
         grid = W.QGridLayout()
-        grid.setHorizontalSpacing(14)
-        grid.setVerticalSpacing(6)
         self.dimLabels = []
         self.spins = []
         for i,limit in enumerate((15000,15000,20000,20000)):
@@ -204,7 +218,6 @@ class Dialog(W.QDialog):
             value.setButtonSymbols(W.QAbstractSpinBox.NoButtons)
             value.setRange(0,limit)
             value.setSingleStep(10)
-            value.setMinimumHeight(36)
             value.setKeyboardTracking(False)
             value.setAccelerated(True)
             value.installEventFilter(self)
@@ -220,7 +233,6 @@ class Dialog(W.QDialog):
         stack.addSpacing(4)
         stack.addWidget(self.title)
         tiles = W.QGridLayout()
-        tiles.setSpacing(7)
         self.buttons = []
         self.group = W.QButtonGroup(self)
         self.group.setExclusive(True)
@@ -232,8 +244,6 @@ class Dialog(W.QDialog):
             button.setCheckable(True)
             button.setCursor(C.Qt.PointingHandCursor)
             button.setSizePolicy(W.QSizePolicy.Ignored, W.QSizePolicy.Fixed)
-            button.setMinimumWidth(78)
-            button.setFixedHeight(74)
             self.group.addButton(button,i)
             self.buttons.append(button)
             button.clicked.connect(lambda checked=False, idx=i: self.choose(idx))
@@ -246,25 +256,66 @@ class Dialog(W.QDialog):
         box.addWidget(self.scroll,1)
         self.place = W.QPushButton()
         self.place.setObjectName('place')
-        self.place.setFixedHeight(44)
         self.place.setCursor(C.Qt.PointingHandCursor)
-        spaced(self.place,1.4)
         self.place.setAutoDefault(False)
         self.place.clicked.connect(self.pick)
         box.addWidget(self.place)
         self.sku.setText(self.data['articles'][0]['sku'])
         self.translate()
-        self.ensurePolished()
-        stack.activate()
-        ideal = content.sizeHint().height()+2
+        self.stack, self.skuRow, self.grid, self.tiles = stack, skuRow, grid, tiles
+        self.grip = W.QSizeGrip(self)
+        self.setMinimumSize(BASE,400)
         screen = W.QApplication.desktop().availableGeometry(parent or self)
-        usable = max(200,screen.height()-182)
-        self.scroll.setFixedHeight(min(ideal,usable))
-        bar = self.scroll.verticalScrollBar().sizeHint().width() if ideal>usable else 0
-        self.setFixedWidth(max(638,stack.minimumSize().width()+48)+bar)
-        self.setFixedHeight(box.sizeHint().height())
+        self.resize(openingSize(screen, W.QApplication.instance().property(SIZE_KEY)))
+        self.applyScale()
+        self.ensurePolished()
         self.sku.setFocus()
         self.sku.selectAll()
+
+    def resizeEvent(self, event):
+        W.QDialog.resizeEvent(self,event)
+        if hasattr(self,'grip'):
+            self.applyScale()
+
+    def done(self, result):
+        W.QApplication.instance().setProperty(SIZE_KEY,self.size())
+        W.QDialog.done(self,result)
+
+    def applyScale(self):
+        # Width drives text and control size. Short windows scroll only the
+        # form, leaving the language and placement controls within reach.
+        self.grip.setGeometry(self.width()-17,self.height()-17,17,17)
+        factor = max(1.0, min(2.5, int(40*self.width()/BASE)/40))
+        if factor == self.scaleFactor:
+            return
+        self.scaleFactor = factor
+        def px(n):
+            return int(round(n*factor))
+        style = scaledStyle(STYLE,factor)
+        self.setStyleSheet(style)
+        # Qt 5.12 can retain the initial stylesheet on the scroll viewport.
+        self.scroll.widget().setStyleSheet(style)
+        self.sku.completer().popup().setStyleSheet(scaledStyle(SUGGESTIONS,factor))
+        self.layout().setContentsMargins(px(22),px(14),px(22),px(20))
+        self.layout().setSpacing(px(12))
+        self.brand.setFixedSize(px(206),px(26))
+        self.lang.setFixedSize(px(38),px(32))
+        spaced(self.lang,2.2*factor)
+        self.stack.setSpacing(px(10))
+        self.skuRow.setSpacing(px(15))
+        self.grid.setHorizontalSpacing(px(14))
+        self.grid.setVerticalSpacing(px(6))
+        self.tiles.setSpacing(px(7))
+        for title in (self.skuLabel,self.dimTitle,self.title):
+            spaced(title,1.9*factor)
+        for field in [self.sku]+self.spins:
+            field.setFixedHeight(px(36))
+        for button in self.buttons:
+            button.setFixedHeight(px(74))
+        # Qt 5 draws square corners if the rounded radius exceeds half the height.
+        self.place.setFixedHeight(2*px(22))
+        spaced(self.place,1.4*factor)
+        self.stack.activate()
 
     def eventFilter(self, obj, event):
         if event.type()==C.QEvent.ShortcutOverride:

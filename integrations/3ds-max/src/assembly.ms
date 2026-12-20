@@ -119,7 +119,7 @@ fn VG3DPlace job point:undefined = (
   local root=undefined
   VG3DActive=job
   try (
-    root=VargovPlace2020.insert VG3DBuildActive point:point label:("Vargov "+job.sku)
+    root=VargovPlace2020.insert VG3DBuildActive point:point label:("Vargov "+job.sku) russian:job.ru
   ) catch (
     local reason=getCurrentException()
     VG3DActive=undefined
