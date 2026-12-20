@@ -1,48 +1,45 @@
-# Vargov®Design 3D · 3ds Max 2020 / Corona
+# Vargov®Design PRO · 3ds Max 2020 и Corona 15
 
-## Русский
+[Скачать Vargov 3D для 3ds Max · Download the installer](https://github.com/vargov3-spec/vargov-mcp/raw/main/integrations/3ds-max/Vargov-3D-Setup.mzp) · [English](#english)
 
-**Тестовая версия для 3ds Max 2020 и Corona 15.** Первую установку проверьте в пустой сцене после завершения рендера. На стандартной верхней панели значок размещается справа от XSMP, если эта команда есть. В нестандартных рабочих пространствах значок может появиться в конце панели. Повторный запуск Max с окончательной сборкой пока требует проверки.
+## Установка и обновление
 
-**Установка.** Скачайте один файл [Vargov-3D-Setup.mzp](https://github.com/vargov3-spec/vargov-mcp/raw/main/integrations/3ds-max/Vargov-3D-Setup.mzp) и перетащите его из Проводника во вьюпорт 3ds Max 2020. Распаковывать его не нужно. Альтернативный способ — выбрать файл в **Scripting → Run Script**. Для материалов требуется установленный Corona Renderer.
+Сохраните сцену и дождитесь окончания рендера. Перетащите **Vargov-3D-Setup.mzp** из Проводника во вьюпорт 3ds Max. Распаковывать файл не нужно. Можно также выбрать файл через **Scripting → Run Script**. Если у вас первая версия с кнопкой «Удалить», просто перетащите новый файл поверх установленной версии.
 
-Окно открывается сразу. В следующий раз нажмите фирменный значок на главной панели или нажмите **X** и найдите **Vargov 3D**. Если используете свою панель, команда доступна в **Customize → Customize User Interface → Toolbars** в категории **Vargov Design**.
+Окно открывается сразу. В следующий раз нажмите **три оранжевых ромба на чёрном фоне** на главной панели. При первой установке кнопка добавляется в конец панели. При обновлении она остаётся на месте. Если значок сохранил старый вид, после сохранения сцены перезапустите Max. Команду **Vargov 3D** также можно найти через **X**.
 
-### Как добавить композицию
+![Окно Vargov 3D с размерами и 21 формой](dialog-ru.png)
 
-1. Выберите артикул из списка или введите код, например **LC0631**, и нажмите Enter.
-2. Укажите длину, ширину и высоту в миллиметрах. Высота измеряется от потолка до нижнего края композиции.
-3. Выберите форму. Если для неё мало места, инструмент подскажет минимальные размеры.
-4. Нажмите **Выбрать точку на потолке**. Укажите на видимой горизонтальной грани потолка центр композиции. Для точной привязки можно использовать объектную 3D-привязку Max. Правая кнопка мыши отменяет выбор.
+## Как поставить композицию в сцене
 
-**Ctrl+Z** отменяет вставку целиком. Единицы сцены и настройки рендера сохраняются. Пилот включает LC0612, LC0622 и LC0624–LC0631. У LC0629 использован белый корпус без внешней текстуры. Расстановка рассчитывается локально для визуализации и может отличаться от конфигуратора. Для монтажа используйте согласованное ТЗ.
+1. Введите артикул, например **LC0630** или **630**, и нажмите Enter. Загрузятся исходные размеры и форма.
+2. Введите длину, ширину, высоту облака элементов и отступ от потолка в миллиметрах. Высота облака измеряется от верхней до нижней точки самих элементов. Отступ измеряется от плоскости потолка до самого верхнего элемента. Для LC0630 по умолчанию высота облака равна 950 мм, отступ равен 300 мм. Нижняя точка окажется в 1 250 мм от потолка.
+3. Выберите одну из 21 формы по иконке. Переключение языка и выбор формы сохраняют введённые размеры.
+4. Нажмите **Выбрать точку на потолке**. Укажите центр композиции на видимой горизонтальной грани потолка или используйте трёхмерную привязку к объекту. Правая кнопка мыши отменяет выбор. **Ctrl+Z** отменяет вставку целиком.
 
-### Удаление
+Бета-версия включает LC0612, LC0622 и LC0624–LC0631. Геометрия, крепления и материалы Corona входят в пакет. У LC0629 белый корпус без внешней текстуры. Для первого запуска рекомендуем тестовую сцену. Плагин рассчитывает расстановку локально по формам конфигуратора. Количество и расположение элементов могут отличаться от веб-версии. Для монтажа используйте утверждённое ТЗ.
 
-Откройте окно инструмента, нажмите **Удалить**, подтвердите и перезапустите Max. Уже вставленные композиции сохранятся в сценах. Установка выполняется в пользовательский профиль. Повторное перетаскивание того же файла открывает инструмент. Перед установкой другой версии удалите прежнюю. Если после изменения раскладки остался значок, удалите его вручную через **Customize**.
+## Удаление из профиля
+
+Откройте плагин, нажмите **F11** для перехода в MAXScript Listener и выполните `Vargov3D_Uninstall()`. Подтвердите удаление и перезапустите Max. Уже размещённые объекты остаются в сценах.
 
 ## English
 
-**Beta for 3ds Max 2020 and Corona 15.** Test the first installation in an empty scene after rendering. On the main toolbar, look for the logo to the right of XSMP if present. Custom workspaces may show the button at the end of the toolbar. A full Max restart with the final build still needs verification.
+**Install or update.** Save the scene and wait for any render to finish. Drop **Vargov-3D-Setup.mzp** into a 3ds Max viewport, or use **Scripting → Run Script**. Keep the file intact. To update the original beta, drop the new package into the viewport. The installer recognises the earlier version.
 
-**Installation.** Download [Vargov-3D-Setup.mzp](https://github.com/vargov3-spec/vargov-mcp/raw/main/integrations/3ds-max/Vargov-3D-Setup.mzp) and drag it from File Explorer into a 3ds Max 2020 viewport. Keep the file packed. You can also select it through **Scripting → Run Script**. The materials require Corona Renderer.
+The dialog opens automatically. To reopen it, click the three orange diamonds on black in the main toolbar or press **X** and search for **Vargov 3D**. New installations append the button to the toolbar. Updates keep its position. If the old icon persists, save your scene and restart Max.
 
-The tool opens immediately. To reopen it, click the Vargov icon on the main toolbar or press **X** and search for **Vargov 3D**. For custom layouts, the action is also available in **Customize → Customize User Interface → Toolbars** under **Vargov Design**.
+![Vargov 3D window with two independent vertical dimensions](dialog-en.png)
 
-### Place a composition
+1. Enter an article code such as **LC0630** or **630** and press Enter to load the starting dimensions and shape.
+2. Enter length, width, element cloud height and ceiling gap in millimetres. Cloud height spans the highest and lowest points of the elements. The gap runs from the ceiling to the top of the highest element. For LC0630, the default 950 mm cloud and 300 mm gap put the lowest point 1,250 mm below the ceiling.
+3. Pick one of the 21 shape icons. Changing the language or shape preserves the dimensions.
+4. Click **Pick a point on the ceiling**. Pick the centre on a visible horizontal ceiling face or use a 3D object snap. Right-click to cancel. **Ctrl+Z** undoes the entire insertion.
 
-1. Click **EN**. Choose an article from the list or type a code such as **LC0631** and press Enter.
-2. Specify length, width and drop in millimetres. Drop is measured from the ceiling to the lowest point of the composition.
-3. Select a shape. The tool reports the minimum dimensions if the composition is too small.
-4. Click **Pick a ceiling point**. Choose the centre on a visible horizontal ceiling face. You can also use a 3D object snap. Right-click to cancel.
+This beta covers LC0612, LC0622 and LC0624–LC0631. Geometry, ceiling mounts and Corona materials are included. LC0629 uses a white body without an external bitmap. Try a test scene first. The local layout uses the configurator’s shape profiles. Element counts and positions can differ from the web version. Use the approved project brief for installation.
 
-**Ctrl+Z** undoes the entire insertion. The tool respects the current scene units and render settings. The pilot includes LC0612, LC0622 and LC0624–LC0631. LC0629 uses a white body without an external texture. The layout is generated locally for visualisation and may differ from the configurator. Use the approved project brief for installation.
+**Uninstall.** Open Vargov 3D, press **F11** for the MAXScript Listener and run `Vargov3D_Uninstall()`. Confirm removal and restart Max. Previously inserted compositions remain in their scenes.
 
-### Uninstall
+[Portable FBX importer](START.txt) · [MAXScript & Python](src/) · [Montserrat licence](src/fonts/OFL.txt)
 
-Open the tool, click **Uninstall**, confirm and restart Max. Compositions already placed in scenes remain intact. The tool installs in your user profile. Dropping the same package again reopens it. Uninstall the previous version before installing a different build. If the icon remains after a layout change, remove it manually through **Customize**.
-
-
-[Portable FBX import · инструкция / instructions](START.txt) · [MAXScript & Python](src/)
-
-SHA-256 `7a56fa50dad91dfad4e8a332f0c72b6a8df7dea5f26521357cf6edbaf9a870a7`
+SHA-256 `17862f9c6d2525aa89b105702745c6225bd3fdd96c2451d2d7cad6cce8e8476f`

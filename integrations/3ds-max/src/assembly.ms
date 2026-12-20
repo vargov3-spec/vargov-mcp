@@ -1,19 +1,8 @@
 ﻿-- Vargov Design | 3ds Max 2020 | offline geometry in mm
 global VargovPlace2020, VG3DAppDir, VG3DLoadMaterials
-global VG3DArticles = #(
-  #("LC0631","Скаты","Rays",2800,1600,2900,1),
-  #("LC0630","Дельфины","Dolphins",2000,1300,1250,2),
-  #("LC0629","Водопад","Waterfall",1700,950,1150,3),
-  #("LC0628","Стрекозы","Dragonflies",1900,1200,2300,1),
-  #("LC0627","Гнёзда","Nests",1800,1800,1350,5),
-  #("LC0626","Ниши","Niches",2400,1300,1400,2),
-  #("LC0625","Минералы","Minerals",1100,1000,1000,4),
-  #("LC0624","Воздушные змеи","Kites",1000,900,2200,1),
-  #("LC0622","Листья","Leaves",1700,800,1150,3),
-  #("LC0612","Рамы","Frames",1400,1300,1200,4)
-)
+global VG3DArticles = #("LC0631","LC0630","LC0629","LC0628","LC0627","LC0626","LC0625","LC0624","LC0622","LC0612")
 struct VG3DJob (
-  sku, spanX, spanY, dropH, formID, ru=true,
+  sku, spanX, spanY, cloudH, topOffset, ru=true,
   models, hardware, finish, positions, labels=#("Body","Inlay","Socket","LED","Cable","Mount","Wire"),
   fn tr a b = (if ru then a else b),
   fn checked n lo hi = (
@@ -38,7 +27,7 @@ struct VG3DJob (
     #(vv,ff,undefined)
   ),
   fn loadGeometry = (
-    if (findItem (for row in VG3DArticles collect row[1]) sku)==0 do throw "Unknown Vargov article"
+    if (findItem VG3DArticles sku)==0 do throw "Unknown Vargov article"
     local bin=fopen (VG3DAppDir+"data\\"+sku+".bin") "rb"
     if bin==undefined do throw "Missing geometry. Reinstall Vargov 3D."
     try (
@@ -71,71 +60,17 @@ struct VG3DJob (
     fclose bin
     true
   ),
-  fn plan = (
-    if formID<1 or formID>5 or spanX>15000 or spanY>15000 or dropH>20000 do throw (tr "Проверьте форму и размеры." "Check shape and dimensions.")
-    local widest=0.0, deepest=0.0, tallest=0.0
-    for m in models do (
-      widest=amax widest m[1].x
-      deepest=amax deepest m[1].y
-      tallest=amax tallest m[1].z
+  fn addPart idx x y z = (
+    if positions.count>=144 or idx<1 or idx>models.count do throw "Invalid element"
+    local m=models[idx], location=[x,y,z], dims=m[1]
+    if (abs x)+dims.x*0.5>spanX*0.5+0.025 or (abs y)+dims.y*0.5>spanY*0.5+0.025 do throw "Invalid footprint"
+    if (z+dims.z)>(-topOffset+0.025) or z<(-topOffset-cloudH-0.025) do throw "Invalid cloud bounds"
+    for other in positions do (
+      local delta=location-other[2], limit=(dims+other[1][1])*0.5
+      if (abs delta.x)<limit.x+4 and (abs delta.y)<limit.y+4 do throw (tr "Крепления слишком близко. Увеличьте размер." "Mounts are too close. Increase the footprint.")
     )
-    local stepX=widest+24, stepY=deepest+24
-    local isRound=(formID==4 or formID==5)
-    local minX=if isRound then 3*stepX else 2*stepX
-    local minY=if isRound then 3*stepY else 2*stepY
-    local top=tallest+120
-    if spanX<minX or spanY<minY or dropH<top do (
-      local limits=for v in #(minX,minY,top) collect ((ceil v) as integer) as string
-      throw ((tr "Минимум для этой формы, мм   " "Minimum for this shape, mm   ")+limits[1]+" × "+limits[2]+" × "+limits[3])
-    )
-    local pts=#()
-    if formID==5 then (
-      -- The diagonal of the envelope must fit the chord between adjacent centres.
-      local ratio=sqrt ((stepX/(spanX-widest))^2+(stepY/(spanY-deepest))^2)
-      local n=4*((floor (180.0/(asin ratio)/4)) as integer)
-      n=amin 120 (amax 4 n)
-      for i=0 to (n-1) do (
-        local theta=360.0*i/n
-        append pts [(cos theta),(sin theta),(0.5+0.5*(sin (theta*2+35)))]
-      )
-    ) else (
-      local nx=amin 100 (floor (spanX/stepX) as integer)
-      local ny=amin 100 (floor (spanY/stepY) as integer)
-      while nx*ny>144 do (if nx>=ny then nx-=1 else ny-=1)
-      if formID==4 do (
-        if mod nx 2==0 do nx-=1
-        if mod ny 2==0 do ny-=1
-      )
-      for iy=1 to ny do for ix=1 to nx do (
-        local u=(ix-1)*2.0/(nx-1)-1.0, v=(iy-1)*2.0/(ny-1)-1.0
-        local r2=u*u+v*v
-        if formID!=4 or r2<=1.00001 do (
-          local noise=0.5+0.5*(sin (ix*139.51+iy*71.7))
-          local t=case formID of (
-            1: (0.84*(1-u)*0.5 + 0.16*noise)
-            2: (0.5+0.46*(sin (u*155+v*50))+0.04*noise)
-            3: noise
-            4: (sqrt (amax 0.0 (1.0-r2)))
-          )
-          append pts [u,v,t]
-        )
-      )
-    )
-    local zMin=amin (for p in pts collect p.z), zMax=amax (for p in pts collect p.z)
-    positions=for i=1 to pts.count collect (
-      local p=pts[i]
-      local m=models[1+(mod (i-1) models.count)]
-      local z=if (zMax-zMin)<0.0001 then 1.0 else (p.z-zMin)/(zMax-zMin)
-      local center=[p.x*(spanX-m[1].x)*0.5,p.y*(spanY-m[1].y)*0.5,-top-(dropH-top)*z]
-      #(m,center)
-    )
-    -- Each gap is checked against both actual plan envelopes, including mounts.
-    for i=1 to positions.count do for j=1 to (i-1) do (
-      local a=positions[i], b=positions[j]
-      local delta=a[2]-b[2], sum=(a[1][1]+b[1][1])*0.5
-      if (abs delta.x)<sum.x+4 and (abs delta.y)<sum.y+4 do throw (tr "Крепления слишком близко. Увеличьте размер." "Mounts are too close. Increase the footprint.")
-    )
-    positions.count
+    append positions #(m,location)
+    true
   ),
   fn putMesh rec kind xyz = (
     local obj
@@ -170,8 +105,10 @@ struct VG3DJob (
     added
   ),
   fn prepare = (
-    loadGeometry()
-    plan()
+    if positions.count<2 do throw "Not enough elements"
+    local lowZ=amin (for item in positions collect item[2].z)
+    local highZ=amax (for item in positions collect (item[2].z+item[1][1].z))
+    if (abs (highZ+topOffset))>0.025 or (abs (lowZ+topOffset+cloudH))>0.025 do throw "Cloud height mismatch"
     finish=VG3DLoadMaterials sku ru
     true
   )
@@ -191,3 +128,22 @@ fn VG3DPlace job point:undefined = (
   VG3DActive=undefined
   root
 )
+
+
+
+
+-- Receive numbers only, never execute text entered in the dialog.
+global VG3DPrepared
+fn VG3DStart skuCode xSize ySize zSize topGap russian = (
+  if xSize<=0 or xSize>15000 or ySize<=0 or ySize>15000 or zSize<=0 or zSize>20000 or topGap<100 or topGap>20000 do throw "Invalid size"
+  VG3DPrepared=VG3DJob sku:skuCode spanX:xSize spanY:ySize cloudH:zSize topOffset:topGap ru:russian positions:#()
+  VG3DPrepared.loadGeometry()
+  true
+)
+fn VG3DPush idx x y z = (VG3DPrepared.addPart idx x y z)
+fn VG3DCommit = (
+  VG3DPrepared.prepare()
+  local head=VG3DPlace VG3DPrepared
+  head!=undefined
+)
+fn VG3DClear = (VG3DPrepared=undefined; true)

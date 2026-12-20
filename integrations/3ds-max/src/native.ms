@@ -2,21 +2,6 @@
 global Vargov3D_Native
 global Vargov3D_LastButton
 struct Vargov3D_NativeAccess (
-  fn fromUI num = (
-    local pos = #(-1,-1)
-    local xml = dotNetObject "System.Xml.XmlDocument"
-    try (xml.XmlResolver = undefined) catch ()
-    local config = cui.getConfigFile()
-    if not doesFileExist config do return pos
-    xml.Load config
-    local rows = xml.SelectNodes "//Window[@objectName='Main Toolbar']/Items/Item"
-    if rows.count != num do return pos
-    local x = xml.SelectSingleNode "//Window[@objectName='Main Toolbar']/Items/Item[@actionTableID='52510' and @actionID='49093']"
-    local v = xml.SelectSingleNode "//Window[@objectName='Main Toolbar']/Items/Item[@actionID='Vargov3D`Vargov Design' or (@tip='Vargov 3D' and @imageName='VargovDesign3D')]"
-    if x!=undefined do pos[1]=(x.SelectNodes "preceding-sibling::Item").count
-    if v!=undefined do pos[2]=(v.SelectNodes "preceding-sibling::Item").count
-    pos
-  ),
   fn byX a b = (a[1]-b[1]),
   fn isControl obj kind = (
     if obj==undefined then false else try ((obj.GetType()).Name==kind) catch (false)
@@ -37,7 +22,6 @@ struct Vargov3D_NativeAccess (
   -- Macro buttons all report control ID zero. Verify the live child and
   -- the layout of its row before using a slot. Never remove by cached position.
   fn inspectBar sdk bar = (
-    local xs = -1
     local owned = -1
     local marker = 0
     local live = 0
@@ -72,7 +56,6 @@ struct Vargov3D_NativeAccess (
             try (
               local md=btn.MacroButtonData
               if md!=undefined do (
-                if md.Tip=="XSMP" and md.Label=="XSMP" and anchored do xs=ix
                 if md.Tip=="Vargov 3D" and md.Label=="Vargov 3D" and md.ImageName=="VargovDesign3D" do (
                   live=item[2]
                   if anchored and ix>=0 and (bar.GetItemID ix)==0 and macroEntry!=undefined and md.MacroScriptID==(macroEntry.Id as integer) do owned=ix
@@ -85,7 +68,8 @@ struct Vargov3D_NativeAccess (
         )
       )
     )
-    #(xs,owned,marker,bar.NumItems,live,buttonH,children.count)
+    -- Preserve the existing result tuple used by cleanup.ms.
+    #(-1,owned,marker,bar.NumItems,live,buttonH,children.count)
   ),
   fn processBar sdk bar mode state = (
     if mode==#inspect do return state
@@ -98,14 +82,14 @@ struct Vargov3D_NativeAccess (
       Vargov3D_LastButton=#(bar.Hwnd,bar.NumItems,state[1],state[2],cui.getConfigFile(),state[5])
       return state
     )
-    if state[1]<0 and state[3]<3 do return state
+    if state[3]<3 do return state
     local entry = macroFor sdk
     if entry==undefined do throw "Vargov 3D macro not loaded."
     local data = sdk.MacroButtonData.Create (entry.Id as integer) "Vargov 3D" "Vargov 3D" 0 "VargovDesign3D"
     local item = sdk.ToolMacroItem.Create (state[6]+1) state[6] data 31
-    local slot = if state[1]>=0 then (state[1]+1) else state[4]
+    local slot = state[4]
     local before=for c in windows.getChildrenHWND bar.Hwnd parent:bar.Hwnd collect c[1]
-    bar.AddTool item slot
+    bar.AddTool item (-1)
     if bar.NumItems!=state[4]+1 do return undefined
     local created=for c in windows.getChildrenHWND bar.Hwnd parent:bar.Hwnd where (toLower c[4])=="custbutton" and (findItem before c[1])==0 collect c[1]
     local live=if created.count==1 then created[1] else 0
@@ -127,7 +111,7 @@ struct Vargov3D_NativeAccess (
         try (
           if bar.NumItems>8 do (
             local state = inspectBar sdk bar
-            if state[1]>=0 or state[3]>=3 do (
+            if state[3]>=3 do (
               best=processBar sdk bar mode state
             )
           )
