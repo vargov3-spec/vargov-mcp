@@ -6,6 +6,8 @@
 
 ## Русский
 
+**3ds Max 2020 и Corona.** [Скачать Vargov 3D](https://github.com/vargov3-spec/vargov-mcp/raw/main/integrations/3ds-max/Vargov-3D-Setup.mzp) · [Инструкция](integrations/3ds-max/). Перетащите MZP во вьюпорт. Выберите артикул, размеры, форму и точку на потолке. В стартовый набор входят LC0612, LC0622 и LC0624–LC0631.
+
 **Импорт FBX в 3ds Max 2020.** [Скачать переносимый MAXScript](https://github.com/vargov3-spec/vargov-mcp/raw/main/integrations/3ds-max/Vargov-3D-Max-2020-Portable.zip) · [Инструкция](integrations/3ds-max/START.txt) · [Исходный код](integrations/3ds-max/Vargov-3D.ms). Выгрузите FBX из конфигуратора, откройте пустую сцену и запустите Vargov-3D.ms через Scripting → Run Script. Выберите свой FBX. Плагин работает локально. В архив входят скрипт и инструкция.
 
 **«Хочу композицию со скатами над лестницей. С чего начать?»**
@@ -49,6 +51,8 @@
 Пакет выдаёт публичные инструкции и ссылки. Заявку отправляет сам заказчик на сайте. Цена определяется по запросу. Портал PRO предназначен для специалистов. Не передавайте в запросах персональные данные и ссылки на частные заказы.
 
 ## English
+
+**3ds Max 2020 and Corona.** [Download Vargov 3D](https://github.com/vargov3-spec/vargov-mcp/raw/main/integrations/3ds-max/Vargov-3D-Setup.mzp) · [Guide](integrations/3ds-max/). Drop the MZP into a viewport, choose a design, dimensions and shape, then pick a ceiling point. The initial set includes LC0612, LC0622 and LC0624–LC0631.
 
 **FBX import for 3ds Max 2020.** [Download portable MAXScript](https://github.com/vargov3-spec/vargov-mcp/raw/main/integrations/3ds-max/Vargov-3D-Max-2020-Portable.zip) · [Instructions](integrations/3ds-max/START.txt) · [Source](integrations/3ds-max/Vargov-3D.ms). Export your FBX from the configurator. In an empty scene, choose Scripting → Run Script, open Vargov-3D.ms and select your FBX. The script runs locally. The ZIP includes the script and instructions.
 

@@ -1,0 +1,4 @@
+name "Vargov 3D"
+version 1
+drop "Install.ms"
+run "Install.ms"
