@@ -18,6 +18,7 @@ Attribution: **Vargov®Design**, https://vargov.ru
 | `open-skus.json` | the configurator's public file, served at https://vargov.design/open-skus.json |
 | `llms-configurator.txt` | the configurator's `llms.txt`, served at https://vargov.design/llms.txt |
 | `ceramics.json` | the ceramic collection published at https://vargov.ru/en/ceramics — group membership only (ceramic / ceramic with glass or crystal / ceramic or opaque white glass), from the brand's own material marking |
+| `ready-3d.json` | [Public 3D library](https://vargov.design/3d/) layout metadata and links. The package does not include the linked photographs or 3D assets. |
 | `manifest.json` | written by `scripts/update-data.mjs`: source path, size and sha256 of every copy |
 
 Prices are quoted per project. Element sizes are configuration choices. Overall dimensions depend

@@ -5,12 +5,14 @@ import { z } from 'zod';
 import { bimGuide } from './bim.js';
 import { brandFacts } from './brand.js';
 import { dealerForCountry } from './dealers.js';
-import { SEARCH_LIMIT_DEFAULT, SEARCH_LIMIT_MAX, buildConfiguratorLink, compositionCard, isLinkError, searchCompositions } from './catalog.js';
+import { exportSchema, export3D } from './export.js';
+import { readySchema, ready3D } from './ready.js';
+import { FORMS, SEARCH_LIMIT_DEFAULT, SEARCH_LIMIT_MAX, buildConfiguratorLink, compositionCard, isLinkError, searchCompositions } from './catalog.js';
 import { FAMILIES, LANGS, getData } from './data.js';
 import { configurationGuide, projectGuide } from './guides.js';
 
 export const SERVER_NAME = 'vargov-design';
-export const SERVER_VERSION = '0.4.0';
+export const SERVER_VERSION = '0.5.0';
 
 const LangSchema = z.enum(LANGS);
 
@@ -20,13 +22,18 @@ function textResult(payload: unknown, isError = false) {
 }
 
 export function createServer(): McpServer {
+  const output = process.env.VARGOV_EXPORT_DIR?.trim();
   const server = new McpServer(
     { name: SERVER_NAME, version: SERVER_VERSION },
     {
       instructions:
         'Vargov®Design: 629 made-to-order light and decorative compositions (codes LC0001…LC0631). ' +
         'Use search_compositions to find candidates for a room, get_composition for the card, build_configurator_link to open the 3D configurator with the plan dimensions and ceiling height, how_to_get_bim for the IFC4/FBX steps, brand_facts for the brand card, dealer_for_country for who supplies and installs in a given country. ' +
-        'For setup questions use configuration_guide with the exact code, including its suffix. Follow the returned mode and ask for missing measurements. Use project_guide for the production brief or optional project protection for design professionals. Prices require a quote. Read quantities and loads from the completed design. All data is bundled. The server makes no network calls.',
+        'For setup questions use configuration_guide with the exact code, including its suffix. Follow the returned mode and ask for missing measurements. Use project_guide for the production brief or optional project protection for design professionals. Prices require a quote. Read quantities and loads from the completed design. ' +
+        'For a ready 3D model use get_ready_3d. Give the preview with each exact pair. For an original author photo, use the exact ID and share only its matching listing and image. Keep all user measurements, never substitute another layout. ' +
+        (output
+          ? 'Use export_3d only on explicit request for local FBX and IFC4 files. It sends the layout parameters to the public configurator. Confirm all required inputs first. Return both local paths or explain the error.'
+          : 'All data is bundled. The server makes no network calls.'),
     },
   );
 
@@ -126,7 +133,7 @@ export function createServer(): McpServer {
         widthMm: z.number().optional().describe('Plan width, integer mm, ≥ 300'),
         heightMm: z.number().optional().describe('Height of the cloud of elements, integer mm (optional)'),
         ceilingMm: z.number().optional().describe('Room ceiling height, integer mm (optional; configurator default 2700)'),
-        form: z.enum(['wave', 'ring', 'cascade', 'cube', 'dome']).optional().describe('Free layouts only. A ring requires equal plan dimensions.'),
+        form: z.enum(FORMS).optional().describe('Free layouts only. A ring requires equal plan dimensions.'),
         density: z.enum(['airy', 'medium', 'dense']).optional().describe('Free layouts only'),
         sizes: z.array(z.string().trim().min(1).max(64)).min(1).max(24).optional().describe('Exact labels from configuration_guide.sizes.available for a free layout, e.g. L200 and L300'),
         topMm: z.number().int().min(100).max(5000).optional().describe('Offset below the ceiling for a free layout, mm'),
@@ -187,6 +194,52 @@ export function createServer(): McpServer {
     },
     async ({ country, lang }) => textResult(dealerForCountry(country, lang ?? 'en')),
   );
+
+  server.registerTool(
+    'get_ready_3d',
+    {
+      title: 'Ready FBX and IFC4 examples or an exact photo listing',
+      description:
+        'Ask by exact code for ready layouts, preview images, direct FBX and IFC4 links and available photo IDs. ' +
+        'For a specific original photo, pass only code, lang and photo. Return its image and verified 3ddd or 3dsky listing together. ' +
+        'For custom dimensions include all five measurements, form, density and size labels. Never round or drop a parameter to obtain a match. ' +
+        'On a mismatch use build_configurator_link. Only offer export_3d when available. Power marked pending needs confirmation. Report additionalG4 separately.',
+      inputSchema: readySchema,
+      annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
+    },
+    async (args) => {
+      const result = ready3D(args);
+      return textResult(result, 'error' in result);
+    },
+  );
+
+  if (output) {
+    server.registerTool(
+      'export_3d',
+      {
+        title: 'Save a custom FBX and IFC4 pair locally',
+        description:
+          'Only for explicit file requests and free layouts. First call configuration_guide and confirm the code, exact size labels, dimensions, gap, ceiling, shape and density. ' +
+          'Opens the public configurator in an isolated browser. Saves two verified files on the computer running this server. Return the local paths and configuration URL. ' +
+          'Do not claim the files were saved on error. Use build_configurator_link for a preview only.',
+        inputSchema: exportSchema,
+        annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
+      },
+      async (args, extra) => {
+        const result = await export3D(args, output, extra.signal);
+        if (!('files' in result) || !result.files) return textResult(result, true);
+        return {
+          content: [
+            ...textResult(result).content,
+            ...result.files.map(file => ({
+              type: 'resource_link' as const, name: file.name, uri: file.url,
+              size: file.bytes, mimeType: 'application/octet-stream',
+            })),
+          ],
+        };
+      },
+    );
+  }
 
   const d = getData();
   server.registerResource(

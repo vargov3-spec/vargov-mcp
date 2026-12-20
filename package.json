@@ -1,8 +1,8 @@
 {
   "name": "@vargov/mcp",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "mcpName": "io.github.vargov3-spec/vargov-mcp",
-  "description": "Offline Vargov®Design MCP server with 629 catalogue entries, multilingual configurator guides, production briefs, PRO project protection, BIM and FBX guidance.",
+  "description": "Vargov®Design MCP server with 629 catalogue entries, multilingual configurator guides, production briefs, PRO project protection, optional local FBX and IFC4 export.",
   "type": "module",
   "license": "MIT",
   "author": "Vargov®Design (https://vargov.ru)",
@@ -23,7 +23,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "start": "node dist/index.js",
-    "test": "node test/smoke.mjs && node test/guides.mjs && node test/catalog-coverage.mjs",
+    "test": "node test/smoke.mjs && node test/guides.mjs && node test/catalog-coverage.mjs && node test/models.mjs",
     "update-data": "node scripts/update-data.mjs",
     "prepack": "npm run build"
   },
@@ -45,6 +45,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
+    "playwright-core": "1.57.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {

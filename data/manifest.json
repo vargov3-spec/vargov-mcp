@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T21:47:14.027Z",
+  "updated_at": "2026-12-20T15:56:20.105Z",
   "sources": {
     "vargov-ai-kb": "219e40964075",
     "configurator": "350f35502380"
@@ -106,6 +106,12 @@
       "from": "https://vargov.ru/en/ceramics (owner material marking of the site)",
       "bytes": 2582,
       "sha256": "f2e59e6abfee1ac70dad785c5f648869fd5d2a25955145a11801706c88be6761"
+    },
+    {
+      "file": "ready-3d.json",
+      "from": "https://vargov.design/3d/",
+      "bytes": 380182,
+      "sha256": "607089fff17cd27003affb2d982a7cad8e3ffe8e4231683f4fed245e4f785320"
     }
   ],
   "counts": {

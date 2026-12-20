@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Copies the public source files into ./data so the server never touches the network.
+// Copies the public source files into ./data for offline lookups.
 //
 // Sources (override with environment variables):
 //   VARGOV_KB_DIR      — root of the vargov-ai-kb repository (default: ../../.. from this script,
@@ -29,6 +29,8 @@ const cfgDir = resolve(process.env.CONFIGURATOR_DIR);
 
 const languages = ['ru', 'en', 'de', 'fr', 'it', 'vi', 'es', 'ar'];
 const SOURCES = [
+  // Ready links are released as a checked snapshot together with the public library.
+  { to: 'ready-3d.json', src: 'https://vargov.design/3d/', from: join(dataDir, 'ready-3d.json'), required: true, kind: 'json' },
   ...languages.map(lang => ({
     to: 'guides-' + lang + '.json', src: 'vargov-ai-kb/datasets/configurator-guides/' + lang + '.json',
     from: join(kbDir, 'datasets', 'configurator-guides', lang + '.json'), required: true, kind: 'json',

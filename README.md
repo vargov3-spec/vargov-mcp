@@ -1,4 +1,4 @@
-# Vargov®Design MCP · 0.4.0
+# Vargov®Design MCP · 0.5.0
 
 [![vargov3-spec/vargov-mcp MCP server](https://glama.ai/mcp/servers/vargov3-spec/vargov-mcp/badges/score.svg)](https://glama.ai/mcp/servers/vargov3-spec/vargov-mcp)
 
@@ -6,7 +6,7 @@
 
 ## Русский
 
-**3ds Max 2020 и Corona.** [Скачать Vargov 3D](https://github.com/vargov3-spec/vargov-mcp/raw/main/integrations/3ds-max/Vargov-3D-Setup.mzp) · [Инструкция](integrations/3ds-max/). Перетащите MZP во вьюпорт. Выберите артикул, размеры, форму и точку на потолке. В стартовый набор входят LC0612, LC0622 и LC0624–LC0631.
+**3ds Max 2020 и Corona.** [Скачать Vargov 3D](https://github.com/vargov3-spec/vargov-mcp/raw/main/integrations/3ds-max/Vargov-3D-Setup.mzp) · [Инструкция](integrations/3ds-max/). Перетащите MZP во вьюпорт. Выберите артикул, размеры, форму и точку на потолке. Список поддерживаемых артикулов смотрите в инструкции расширения.
 
 **Импорт FBX в 3ds Max 2020.** [Скачать переносимый MAXScript](https://github.com/vargov3-spec/vargov-mcp/raw/main/integrations/3ds-max/Vargov-3D-Max-2020-Portable.zip) · [Инструкция](integrations/3ds-max/START.txt) · [Исходный код](integrations/3ds-max/Vargov-3D.ms). Выгрузите FBX из конфигуратора, откройте пустую сцену и запустите Vargov-3D.ms через Scripting → Run Script. Выберите свой FBX. Плагин работает локально. В архив входят скрипт и инструкция.
 
@@ -19,6 +19,8 @@
 | Инструмент | Когда использовать |
 |---|---|
 | `search_compositions` | Подбор по коду, типу и описаниям. Есть фильтры по семейству, свету, наградам, расчёту и керамике. |
+| `get_ready_3d` | Превью, FBX и IFC4 готовой расстановки. По артикулу и точному номеру фото можно получить оригинал и ссылку на 3ddd или 3dsky. |
+| `export_3d` | По вашему запросу сохраняет индивидуальную пару FBX и IFC4 на компьютере. Эту команду нужно отдельно включить. |
 | `get_composition` | Карточка с описанием, фото, моделями 3D, ссылками и инструкцией в поле `guide`. |
 | `configuration_guide` | Настройки по артикулу, доступные размеры, вопросы об интерьере, варианты по ситуации и следующий шаг. |
 | `build_configurator_link` | Ссылка в 3D на модель с расчётом. Размеры зоны задайте в миллиметрах. Для LC0106 укажите количество медуз и расстояние между ними. |
@@ -44,6 +46,28 @@
 
 **Cursor** использует тот же блок в `.cursor/mcp.json`. Для Claude Code выполните `claude mcp add vargov-design -- npx -y @vargov/mcp`.
 
+### Как получить модель
+
+Спросите «Покажи готовые варианты LC0631 с превью, FBX и IFC». Библиотека содержит 394 примера для 384 артикулов. У каждого примера свои размеры и расстановка. Для модели с фотографии уточните номер, например «Покажи LC0631, фото 10003, и ссылку на 3ddd». Сохраняйте буквы, дефисы и начальные нули. Пара для примерки и авторская сцена с фотографии могут отличаться.
+
+Для индивидуальной пары на своём компьютере добавьте поле `env` рядом с `command` в конфигурации локального сервера и перезапустите клиент. Укажите собственную папку абсолютным путём.
+
+```json
+{
+  "mcpServers": {
+    "vargov-design": {
+      "command": "npx",
+      "args": ["-y", "@vargov/mcp"],
+      "env": { "VARGOV_EXPORT_DIR": "C:/Vargov/Models" }
+    }
+  }
+}
+```
+
+Пример запроса — «Сохрани FBX и IFC для LC0631. Зона 2840 × 1670 мм, высота композиции 2301 мм, потолок 6200 мм, отступ 621 мм. Каскад, воздушная плотность, L200 и L300».
+
+Инструмент открывает публичный конфигуратор в отдельном скрытом браузере, передаёт параметры расстановки и сохраняет проверенную пару в новой подпапке. По умолчанию достаточно установленного Chrome или Edge. Если нужно, задайте `VARGOV_BROWSER` со значением `chrome`, `msedge` или `chromium` для установленной версии Playwright Chromium. Сервер возвращает локальные пути и ссылку на расчёт. Доступно для свободных расстановок. При изменениях выполните выгрузку заново. Без `VARGOV_EXPORT_DIR` работают только девять справочных команд.
+
 ### Охват
 
 В каталоге 629 карточек. В конфигураторе доступны 543 артикула. У 384 есть расчёт, 65 открываются в авторских вариантах, 94 ведут к индивидуальному подбору. Для остальных 86 начните с карточки и ручного заполнения ТЗ. Из 384 расчётных моделей у 372 по типу расстановки возможна схема 1:1. Доступность зависит от подвесов, способа монтажа и этапа заказа.
@@ -52,7 +76,7 @@
 
 ## English
 
-**3ds Max 2020 and Corona.** [Download Vargov 3D](https://github.com/vargov3-spec/vargov-mcp/raw/main/integrations/3ds-max/Vargov-3D-Setup.mzp) · [Guide](integrations/3ds-max/). Drop the MZP into a viewport, choose a design, dimensions and shape, then pick a ceiling point. The initial set includes LC0612, LC0622 and LC0624–LC0631.
+**3ds Max 2020 and Corona.** [Download Vargov 3D](https://github.com/vargov3-spec/vargov-mcp/raw/main/integrations/3ds-max/Vargov-3D-Setup.mzp) · [Guide](integrations/3ds-max/). Drop the MZP into a viewport, choose a design, dimensions and shape, then pick a ceiling point. See the extension guide for supported codes.
 
 **FBX import for 3ds Max 2020.** [Download portable MAXScript](https://github.com/vargov3-spec/vargov-mcp/raw/main/integrations/3ds-max/Vargov-3D-Max-2020-Portable.zip) · [Instructions](integrations/3ds-max/START.txt) · [Source](integrations/3ds-max/Vargov-3D.ms). Export your FBX from the configurator. In an empty scene, choose Scripting → Run Script, open Vargov-3D.ms and select your FBX. The script runs locally. The ZIP includes the script and instructions.
 
@@ -61,6 +85,8 @@
 | Tool | Use |
 |---|---|
 | `search_compositions` | Search by code or text. Filter by family, lighting hint, award, calculation support or ceramic collection. |
+| `get_ready_3d` | Get a matching preview, FBX and IFC4, or the original image and verified 3ddd or 3dsky listing by exact photo ID. |
+| `export_3d` | Opt in to save a custom FBX and IFC4 pair on the computer running the server. |
 | `get_composition` | Get product details, images, 3D links and the matching `guide`. |
 | `configuration_guide` | Get code-specific steps, element options, relevant questions, example links and handoff. Keep suffixes such as `-1`. |
 | `build_configurator_link` | Open a supported design with dimensions in mm. Free layouts accept shape and density. LC0106 uses `jellyCount` and `jellyGapMm`. |
@@ -74,6 +100,8 @@
 ```json
 [
   {"name":"configuration_guide","arguments":{"code":"LC0631","lang":"en"}},
+  {"name":"get_ready_3d","arguments":{"code":"LC0631","density":"airy","lang":"en"}},
+  {"name":"get_ready_3d","arguments":{"code":"LC0631","photo":"10003","lang":"ru"}},
   {"name":"build_configurator_link","arguments":{"code":"LC0631","lengthMm":2800,"widthMm":1600,"heightMm":2300,"ceilingMm":6200,"form":"cascade","density":"airy","sizes":["L200","L300"],"topMm":600}},
   {"name":"project_guide","arguments":{"topic":"specifications","lang":"en"}},
   {"name":"project_guide","arguments":{"topic":"pro","lang":"ru"}}
@@ -84,7 +112,7 @@ Use the plan of the installation zone. Set all three zone dimensions when choosi
 
 ### Install and connect
 
-Use [the hosted MCP endpoint](https://vargov.ru/api/mcp) in compatible clients for the online service. The local stdio package runs offline after installation, with its own tools and data snapshot. Requires Node.js 20+. The following configuration uses the [latest published npm version](https://www.npmjs.com/package/@vargov/mcp). To run this checkout, build it and use `node` with the absolute path to `dist/index.js`.
+Use [the hosted MCP endpoint](https://vargov.ru/api/mcp) in compatible clients for the online service. By default the local stdio package runs offline after installation, with its own tools and data snapshot. Requires Node.js 20+. The following configuration uses the [latest published npm version](https://www.npmjs.com/package/@vargov/mcp). To run this checkout, build it and use `node` with the absolute path to `dist/index.js`.
 
 **Claude Desktop** — `claude_desktop_config.json`
 (Windows: `%APPDATA%\Claude\claude_desktop_config.json`, macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`):
@@ -99,6 +127,14 @@ Use [the hosted MCP endpoint](https://vargov.ru/api/mcp) in compatible clients f
 
 **Cursor** uses the same block in `.cursor/mcp.json`. For Claude Code use `claude mcp add vargov-design -- npx -y @vargov/mcp`.
 
+### Ready models and custom files
+
+Ask for “LC0631 ready previews with FBX and IFC4” or “LC0631, photo 10003 and its 3dsky listing”. The library contains 394 layouts for 384 codes. Preserve the exact photo ID, including leading zeros and suffixes. The marketplace listing belongs to the original image. The preview belongs to the downloadable example.
+
+For custom free layouts, add `"env": { "VARGOV_EXPORT_DIR": "/absolute/path/to/Models" }` alongside `command` in the local server configuration. Choose your own absolute folder path and restart the client. Without this setting, only the nine offline lookup tools are available.
+
+Ask for “Save FBX and IFC for LC0631, 2840 × 1670 mm plan, composition height 2301 mm, ceiling 6200 mm, top gap 621 mm, cascade, airy, L200 and L300.” The optional tool sends the layout parameters to the public configurator using a temporary headless browser. It checks the pair and saves it in a new subfolder. The result includes local paths and a configurator link. Export again after any change. Install Chrome or Edge, or use a compatible Playwright Chromium installation. To select a browser set `VARGOV_BROWSER` to `chrome`, `msedge` or `chromium`.
+
 ### Build and verify
 
 ```sh
@@ -107,8 +143,8 @@ npm run build
 npm test
 ```
 
-The tests check exact codes, locale links, nine configuration modes and the tool responses over stdio. The bundled guides cover ru, en, de, fr, it, es, vi and ar. Production brief and PRO instructions are in Russian and English, with English as fallback. The local server sends no requests, registers no projects and has no access to private orders. Customers submit their own information on the website.
+The tests check exact codes, locale links, nine configuration modes and the tool responses over stdio. The bundled guides cover ru, en, de, fr, it, es, vi and ar. Production brief and PRO instructions are in Russian and English, with English as fallback. The nine lookup tools work offline. Only the optional local export contacts the public configurator. Customers enter their details and register projects on the website.
 
-[Bundled manifest](data/manifest.json) records sources, generation time and checksums. Resources include `llms://vargov`, `llms://vargov/ru` and `llms://vargov/configurator`. To refresh a snapshot, point `VARGOV_KB_DIR` at a current [public knowledge base](https://github.com/vargov3-spec/vargov-ai-kb) checkout with validated guides, set `CONFIGURATOR_DIR` to the matching configurator checkout and use `npm run update-data`. Maintainers can supply `SITE_REPO` for ceramic collection updates. Rebuild and verify before release.
+[Bundled manifest](data/manifest.json) records sources, generation time and checksums. Resources include `llms://vargov`, `llms://vargov/ru` and `llms://vargov/configurator`. To refresh a snapshot, point `VARGOV_KB_DIR` at a current [public knowledge base](https://github.com/vargov3-spec/vargov-ai-kb) checkout with validated guides, set `CONFIGURATOR_DIR` to the matching configurator checkout and use `npm run update-data`. Maintainers can supply `SITE_REPO` for ceramic collection updates. The 3D library snapshot in `data/ready-3d.json` is maintained separately. Verify its links against the live library before releasing the package. Rebuild and run the tests after updates.
 
 Code — [MIT](LICENSE). Data — [CC BY 4.0](DATA-LICENSE.md), attribution [Vargov®Design](https://vargov.ru/en).

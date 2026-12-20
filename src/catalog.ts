@@ -298,6 +298,12 @@ export function compositionCard(codeInput: string, lang: Lang = 'en') {
 // ---------------------------------------------------------------------------------------------
 // build_configurator_link
 
+export const FORMS = [
+  'cube', 'sphere', 'dome', 'cone', 'cylinder', 'pyramid', 'cascade',
+  'ring', 'wave', 'spiral', 'drop', 'lens', 'vortex', 'frame', 'arc',
+  'ribbon', 'helix', 'tiers', 'bowl', 'wedge', 'bio',
+] as const;
+
 export interface LinkParams {
   code: string;
   lengthMm?: number;
@@ -308,7 +314,7 @@ export interface LinkParams {
   openOnFormStep?: boolean;
   jellyCount?: number;
   jellyGapMm?: number;
-  form?: 'wave' | 'ring' | 'cascade' | 'cube' | 'dome';
+  form?: (typeof FORMS)[number];
   density?: 'airy' | 'medium' | 'dense';
   sizes?: string[];
   topMm?: number;
@@ -403,6 +409,7 @@ export function buildConfiguratorLink(params: LinkParams): { url: string; code: 
     if (guide.mode !== 'free') return { code, error: 'Use the article-specific layout settings from configuration_guide.' };
     if (typeof w !== 'number' || typeof l !== 'number' || typeof h !== 'number')
       return { code, error: 'Provide the length, width and height of the composition zone in mm.' };
+    if (params.form !== undefined && !FORMS.includes(params.form)) return { code, error: 'Unknown layout shape.' };
     if (params.form === 'ring' && w !== l) return { code, error: 'A ring requires equal plan dimensions.' };
     if (params.sizes) {
       // Use the index of the display label. A label such as L200 can map to sh, not sd.

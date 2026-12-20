@@ -42,8 +42,8 @@ const tools = await client.listTools();
 const names = tools.tools.map((t) => t.name).sort();
 console.log(`tools: ${names.join(', ')}`);
 check(
-  ['brand_facts', 'build_configurator_link', 'get_composition', 'how_to_get_bim', 'search_compositions', 'dealer_for_country', 'configuration_guide', 'project_guide'].every((n) => names.includes(n)),
-  'all eight tools are registered',
+  ['brand_facts', 'build_configurator_link', 'get_composition', 'how_to_get_bim', 'search_compositions', 'dealer_for_country', 'configuration_guide', 'project_guide', 'get_ready_3d'].every((n) => names.includes(n)),
+  'all nine lookup tools are registered',
 );
 for (const t of tools.tools) check(t.inputSchema && t.inputSchema.type === 'object', `${t.name} has an input schema`);
 

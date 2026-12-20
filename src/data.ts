@@ -1,5 +1,5 @@
 // Loads the bundled data (./data) once and builds the indexes the tools use.
-// The server never reads the network: every fact comes from these files.
+// Catalogue lookups use these files. The optional export tool runs separately.
 
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
