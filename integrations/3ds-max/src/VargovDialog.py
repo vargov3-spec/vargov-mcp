@@ -14,6 +14,11 @@ QDialog#Vargov3D QWidget {font-family:"Montserrat VD";font-size:13px;color:#f2ef
 QDialog#Vargov3D QLabel {background:transparent;border:none;}
 QDialog#Vargov3D QLabel#section {font-size:13px;color:#D28200;font-weight:400;}
 QDialog#Vargov3D QLabel#dimension {font-size:12px;color:#a6a19a;}
+QDialog#Vargov3D QLabel#status {font-size:12px;color:#f2efe9;}
+QDialog#Vargov3D QPushButton#option {background:#131316;color:#c9c5c0;border:1px solid #303032;border-radius:14px;font-size:12px;padding:0px 9px;}
+QDialog#Vargov3D QPushButton#option:checked {background:#201b14;color:#f2efe9;border-color:#D28200;}
+QDialog#Vargov3D QPushButton#option:hover, QDialog#Vargov3D QPushButton#option:focus {border-color:#D28200;color:#f2efe9;}
+QDialog#Vargov3D QPushButton#option:disabled {color:#646467;}
 QDialog#Vargov3D QLineEdit#sku, QDialog#Vargov3D QSpinBox {
   background:#131316;border:1px solid #303032;padding:1px 14px;
   font-size:14px;border-radius:14px;selection-background-color:#D28200;selection-color:#0c0c0e;}
@@ -37,7 +42,7 @@ QDialog#Vargov3D QFrame#divider {background:#222224;max-height:1px;}
 """
 SUGGESTIONS = "QListView {font-family:'Montserrat VD'; font-size:13px;background:#131316;color:#f2efe9;border:1px solid #303032;outline:0px;padding:4px;selection-background-color:#201b14;selection-color:#D28200;} QListView::item {padding:6px 10px;}"
 BASE = 638
-SIZE_KEY = 'vargov3D_client_size_v1'
+SIZE_KEY = 'vargov3D_client_size_v2'
 
 def openingSize(area, previous=None):
     # Qt gives us logical pixels. Windows display scaling is applied by Qt.
@@ -46,7 +51,7 @@ def openingSize(area, previous=None):
     if isinstance(previous, C.QSize) and previous.isValid():
         return C.QSize(min(previous.width(),width), min(previous.height(),height))
     side = max(BASE, min(1020, int(area.width()*0.47), height))
-    return C.QSize(side, min(side,height))
+    return C.QSize(side, min(int(side*1.21),height))
 
 def scaledStyle(css, scale):
     def sub(match):
@@ -125,6 +130,8 @@ def normalize(text):
     t = text.strip().upper()
     if t.startswith('LC'):
         t = t[2:]
+    if re.match(r'^[0-9]{4}-[0-9]{1,3}$',t):
+        return 'LC'+t
     if 1 <= len(t) <= 4 and all(c in '0123456789' for c in t):
         return 'LC' + t.zfill(4)
     return ''
@@ -134,20 +141,55 @@ def label(style=''):
     obj.setObjectName(style)
     return obj
 
+class DragLabel(W.QLabel):
+    """Drag a dimension label horizontally. No extra spin arrows in the fields."""
+    start = None
+
+    def mousePressEvent(self,event):
+        if event.button()==C.Qt.LeftButton:
+            self.start = (event.globalX(),self.buddy().value())
+            event.accept()
+        else:
+            W.QLabel.mousePressEvent(self,event)
+
+    def mouseMoveEvent(self,event):
+        if self.start is not None and event.buttons() & C.Qt.LeftButton:
+            delta = event.globalX()-self.start[0]
+            step = 1 if event.modifiers() & C.Qt.ShiftModifier else 10
+            self.buddy().setValue(self.start[1]+step*delta)
+            event.accept()
+        else:
+            W.QLabel.mouseMoveEvent(self,event)
+
+    def mouseReleaseEvent(self,event):
+        if self.start is not None:
+            self.start = None
+            self.window().preview()
+        event.accept()
+
 class Dialog(W.QDialog):
     def __init__(self, folder, insert, parent=None):
         W.QDialog.__init__(self, parent)
         self.setObjectName('Vargov3D')
-        self.setWindowTitle('Vargov®Design  |  3D')
+        self.setWindowTitle('Vargov®Design Configurator')
         self.setWindowFlags(C.Qt.Dialog | C.Qt.WindowTitleHint | C.Qt.WindowCloseButtonHint)
         self.setAttribute(C.Qt.WA_DeleteOnClose)
         loadFonts(folder)
         self.scaleFactor = None
         self.folder = folder
-        self.insert = insert
+        self.session = insert
+        self.editing = False
+        self.seed = 0
+        self.timer = C.QTimer(self)
+        self.timer.setSingleShot(True)
+        self.timer.setInterval(220)
+        self.timer.timeout.connect(self.preview)
+        self.options = []
         self.ru, self.busy = True, False
         with io.open(os.path.join(folder,'catalog.json'), encoding='utf-8') as src:
             self.data = json.load(src)
+        with io.open(os.path.join(folder,'library.json'), encoding='utf-8') as ref:
+            self.data['library'] = json.load(ref)
         self.articles = {a['sku']:a for a in self.data['articles']}
         self.forms = self.data['forms']
         self.current = None
@@ -213,12 +255,16 @@ class Dialog(W.QDialog):
         self.spins = []
         for i,limit in enumerate((15000,15000,20000,20000)):
             row, col = divmod(i,2)
-            cap = label('dimension')
+            cap = DragLabel()
+            cap.setObjectName('dimension')
+            cap.setCursor(C.Qt.SizeHorCursor)
             value = W.QSpinBox()
             value.setButtonSymbols(W.QAbstractSpinBox.NoButtons)
             value.setRange(0,limit)
             value.setSingleStep(10)
-            value.setKeyboardTracking(False)
+            value.setKeyboardTracking(True)
+            value.valueChanged.connect(self.changed)
+            value.lineEdit().textEdited.connect(self.changed)
             value.setAccelerated(True)
             value.installEventFilter(self)
             value.lineEdit().installEventFilter(self)
@@ -229,9 +275,45 @@ class Dialog(W.QDialog):
             grid.addWidget(value,2*row+1,col)
             grid.setColumnStretch(col,1)
         stack.addLayout(grid)
+        self.sizeLabel = label('section')
+        self.sizeRow = W.QGridLayout()
+        self.sizeRow.addWidget(self.sizeLabel,0,0)
+        self.sizes = []
+        for i in range(max(len(set(a['sizes'])) for a in self.articles.values())):
+            btn = self.option(self.toggleSize, True)
+            self.sizeRow.addWidget(btn,i//3,1+i%3)
+            self.sizes.append(btn)
+        stack.addLayout(self.sizeRow)
+        row = W.QHBoxLayout()
+        self.densityLabel = label('section')
+        row.addWidget(self.densityLabel)
+        self.modes = ('airy','medium','dense','custom')
+        self.densities = []
+        self.densityGroup = W.QButtonGroup(self)
+        for i in range(4):
+            btn = self.option(self.modeChanged, True)
+            self.densityGroup.addButton(btn,i)
+            self.densities.append(btn)
+            row.addWidget(btn,1)
+        self.densities[1].setChecked(True)
+        self.count = W.QSpinBox()
+        self.count.setButtonSymbols(W.QAbstractSpinBox.NoButtons)
+        self.count.setRange(2,144)
+        self.count.setValue(20)
+        self.count.setEnabled(False)
+        self.count.installEventFilter(self)
+        self.count.lineEdit().installEventFilter(self)
+        self.count.valueChanged.connect(self.changed)
+        self.count.lineEdit().textEdited.connect(self.changed)
+        row.addWidget(self.count)
+        stack.addLayout(row)
         self.title = label('section')
         stack.addSpacing(4)
-        stack.addWidget(self.title)
+        shapeLine = W.QHBoxLayout()
+        shapeLine.addWidget(self.title,1)
+        self.shuffle = self.option(self.vary)
+        shapeLine.addWidget(self.shuffle)
+        stack.addLayout(shapeLine)
         tiles = W.QGridLayout()
         self.buttons = []
         self.group = W.QButtonGroup(self)
@@ -254,12 +336,23 @@ class Dialog(W.QDialog):
         stack.addStretch(1)
         self.scroll.setWidget(content)
         box.addWidget(self.scroll,1)
+        self.status = label('status')
+        self.status.setWordWrap(True)
+        self.status.setTextFormat(C.Qt.PlainText)
+        box.addWidget(self.status)
+        self.catalogue = self.option(self.openCatalogue)
+        self.catalogue.hide()
+        box.addWidget(self.catalogue)
+        actions = W.QHBoxLayout()
+        self.secondary = self.option(self.secondaryAction)
+        actions.addWidget(self.secondary,2)
         self.place = W.QPushButton()
         self.place.setObjectName('place')
         self.place.setCursor(C.Qt.PointingHandCursor)
         self.place.setAutoDefault(False)
         self.place.clicked.connect(self.pick)
-        box.addWidget(self.place)
+        actions.addWidget(self.place,3)
+        box.addLayout(actions)
         self.sku.setText(self.data['articles'][0]['sku'])
         self.translate()
         self.stack, self.skuRow, self.grid, self.tiles = stack, skuRow, grid, tiles
@@ -271,6 +364,17 @@ class Dialog(W.QDialog):
         self.ensurePolished()
         self.sku.setFocus()
         self.sku.selectAll()
+        self.preview()
+
+    def option(self,callback,check=False):
+        b = W.QPushButton()
+        b.setObjectName('option')
+        b.setCursor(C.Qt.PointingHandCursor)
+        b.setAutoDefault(False)
+        b.setCheckable(check)
+        b.clicked.connect(callback)
+        self.options.append(b)
+        return b
 
     def resizeEvent(self, event):
         W.QDialog.resizeEvent(self,event)
@@ -278,6 +382,13 @@ class Dialog(W.QDialog):
             self.applyScale()
 
     def done(self, result):
+        if self.busy:
+            return
+        self.timer.stop()
+        if self.editing:
+            self.secondaryAction()
+            if self.editing:
+                return
         W.QApplication.instance().setProperty(SIZE_KEY,self.size())
         W.QDialog.done(self,result)
 
@@ -306,7 +417,11 @@ class Dialog(W.QDialog):
         self.grid.setHorizontalSpacing(px(14))
         self.grid.setVerticalSpacing(px(6))
         self.tiles.setSpacing(px(7))
-        for title in (self.skuLabel,self.dimTitle,self.title):
+        self.count.setFixedWidth(px(76))
+        for b in self.options+[self.count]:
+            b.setFixedHeight(px(34))
+        self.secondary.setFixedHeight(2*px(22))
+        for title in (self.skuLabel,self.dimTitle,self.title,self.sizeLabel,self.densityLabel):
             spaced(title,1.9*factor)
         for field in [self.sku]+self.spins:
             field.setFixedHeight(px(36))
@@ -314,7 +429,7 @@ class Dialog(W.QDialog):
             button.setFixedHeight(px(74))
         # Qt 5 draws square corners if the rounded radius exceeds half the height.
         self.place.setFixedHeight(2*px(22))
-        spaced(self.place,1.4*factor)
+        spaced(self.place,0.8*factor)
         self.stack.activate()
 
     def eventFilter(self, obj, event):
@@ -331,6 +446,7 @@ class Dialog(W.QDialog):
         self.translate()
 
     def translate(self):
+        self.catalogue.setText(self.langText('Открыть в библиотеке 3D','Open in the 3D library'))
         self.lang.setText(self.langText('EN','RU'))
         self.skuLabel.setText(self.langText('АРТИКУЛ','ARTICLE'))
         self.sku.setAccessibleName(self.skuLabel.text())
@@ -339,6 +455,9 @@ class Dialog(W.QDialog):
             ['Длина','Ширина','Высота облака элементов','От потолка до верхнего элемента'],
             ['Length','Width','Element cloud height','Ceiling to topmost element'])):
             self.dimLabels[i].setText(text)
+            self.dimLabels[i].setToolTip(self.langText(
+                'Потяните влево или вправо. С Shift шаг 1 мм.',
+                'Drag left or right. Hold Shift for 1 mm steps.'))
             self.spins[i].setAccessibleName(text)
         self.title.setText(self.langText('ФОРМА КОМПОЗИЦИИ','COMPOSITION SHAPE'))
         for b, f in zip(self.buttons, self.forms):
@@ -346,22 +465,51 @@ class Dialog(W.QDialog):
             b.setText(name.split(' / ')[0])
             b.setToolTip(name)
             b.setAccessibleName(name)
-        self.choose(self.shape)
-        self.place.setText(self.langText('ВЫБРАТЬ ТОЧКУ НА ПОТОЛКЕ','PICK A POINT ON THE CEILING'))
+        self.sizeLabel.setText(self.langText('РАЗМЕР ЭЛЕМЕНТА','ELEMENT SIZE'))
+        self.densityLabel.setText(self.langText('ПЛОТНОСТЬ','DENSITY'))
+        self.count.setAccessibleName(self.langText('Количество позиций','Number of positions'))
+        for b,text in zip(self.densities,self.langText(
+                ['Легко','Средне','Плотно','Вручную'],['Airy','Medium','Dense','Custom'])):
+            b.setText(text)
+        self.shuffle.setText(self.langText('Ещё вариант','Another layout'))
+        self.actionsText()
+        self.changed()
+
+    def actionsText(self):
+        if self.editing:
+            self.secondary.setText(self.langText('Отменить','Cancel'))
+            self.place.setText(self.langText('ПРИМЕНИТЬ','APPLY'))
+        else:
+            self.secondary.setText(self.langText('Изменить выбранную','Edit selected'))
+            self.place.setText(self.langText('ВЫБРАТЬ ТОЧКУ НА ПОТОЛКЕ','PICK A POINT ON THE CEILING'))
 
     def choose(self, idx):
         self.shape = idx
         self.buttons[idx].setChecked(True)
+        self.changed()
 
     def typed(self, text):
         sku = normalize(text)
+        self.catalogue.setVisible(bool(sku and sku not in self.articles and sku in self.data.get('library',[])))
         if sku in self.articles and sku != self.current:
             self.current = sku
             a = self.articles[sku]
+            self.seed = 0
+            labels = []
+            for tag in a['sizes']:
+                if tag not in labels:
+                    labels.append(tag)
+            for i,b in enumerate(self.sizes):
+                b.setText(labels[i] if i<len(labels) else '')
+                b.setChecked(i<len(labels))
+                b.setVisible(i<len(labels))
+            for col in range(1,4):
+                self.sizeRow.setColumnStretch(col,int(col<=len(labels)))
             for b,v in zip(self.spins,a['dims']):
                 b.setValue(v)
             self.choose(next(i for i,f in enumerate(self.forms) if f['key']==a['shape']))
         self.sku.setToolTip('')
+        self.changed()
 
     def resolve(self):
         sku = normalize(self.sku.text())
@@ -371,38 +519,168 @@ class Dialog(W.QDialog):
             self.sku.setText(sku)
         return True
 
+    def openCatalogue(self):
+        sku = normalize(self.sku.text())
+        if sku and sku in self.data.get('library',[]):
+            home = 'https://configurator.vargov.ru/3d/' if self.ru else 'https://vargov.design/3d/en.html'
+            G.QDesktopServices.openUrl(C.QUrl(home+'#'+sku))
+
+    def toggleSize(self,*args):
+        if not any(b.isChecked() for b in self.sizes):
+            self.sender().setChecked(True)
+        self.changed()
+
+    def modeChanged(self,*args):
+        self.count.setEnabled(self.densities[3].isChecked())
+        self.changed()
+
+    def vary(self):
+        self.seed = (self.seed+1)%1000000
+        self.changed()
+
+    def changed(self,*args):
+        if not self.busy:
+            if any(cap.start is not None for cap in self.dimLabels):
+                if not self.timer.isActive():
+                    self.timer.start(80)
+            else:
+                self.timer.start(220)
+
+    def settings(self):
+        sku = normalize(self.sku.text())
+        if sku not in self.articles:
+            if sku in self.data.get('library',[]):
+                raise ValueError(self.langText('Для этого артикула доступен каталог без живой правки.',
+                                               'This article is available in the library without live editing.'))
+            raise ValueError(self.langText('Выберите доступный артикул.','Choose an available article.'))
+        if not all(b.hasAcceptableInput() for b in self.spins+[self.count] if b.isEnabled()):
+            raise ValueError(self.langText('Проверьте введённые значения.','Check the values entered.'))
+        return dict(sku=sku, dims=[b.value() for b in self.spins], seed=self.seed,
+                    sizes=[b.text() for b in self.sizes if b.isChecked()],
+                    density=self.modes[self.densityGroup.checkedId()], count=self.count.value(),
+                    shape=self.forms[self.shape]['key'])
+
+    def calculate(self,s):
+        form = next(f for f in self.forms if f['key']==s['shape'])
+        return plan(self.folder,self.articles[s['sku']],form,s['dims'],self.ru,
+                    s['sizes'],s['density'],s['count'],s['seed'])
+
+    def restore(self,s):
+        self.sku.setText(s['sku'])
+        for field,v in zip(self.spins,s['dims']):
+            field.setValue(v)
+        for b in self.sizes:
+            b.setChecked(b.text() in s['sizes'])
+        self.densities[self.modes.index(s['density'])].setChecked(True)
+        self.count.setValue(s['count'])
+        self.modeChanged()
+        self.seed = s['seed']
+        self.choose(next(i for i,f in enumerate(self.forms) if f['key']==s['shape']))
+
+    def report(self,points):
+        n = len(points)
+        if not self.count.isEnabled():
+            self.count.setValue(n)
+        msg = self.langText('Подвесных модулей — ','Suspended modules — ')+str(n)
+        if self.editing:
+            msg = self.langText('Во вьюпорте   ·   ','Live in viewport   ·   ')+msg
+        if self.articles[self.current].get('finish')=='standard':
+            msg += self.langText('   ·   Типовые материалы Corona','   ·   Standard Corona materials')
+        if self.current in ('LC0051','LC0156','LC0541','LC0544','LC0546'):
+            msg += self.langText('   ·   Без дополнительных G4','   ·   Without extra G4 lamps')
+        self.status.setText(msg)
+
+    def failed(self,error):
+        if self.editing and self.session.root is None:
+            self.editing = False
+            self.actionsText()
+        try:
+            msg = type('')(error)
+        except Exception:
+            msg = ''
+        self.status.setText(msg[:240] or self.langText('Проверьте параметры.','Check settings.'))
+        self.status.setToolTip(msg)
+
+    def preview(self):
+        if self.busy:
+            return
+        self.timer.stop()
+        self.busy = True
+        try:
+            s = self.settings()
+            points = self.calculate(s)
+            if self.editing:
+                self.session.write(s,points,self.ru)
+            self.report(points)
+            self.status.setToolTip('')
+            return True
+        except Exception as exc:
+            self.failed(exc)
+            return False
+        finally:
+            self.busy = False
+
+    def secondaryAction(self):
+        if self.busy:
+            return
+        self.busy = True
+        self.timer.stop()
+        try:
+            if self.editing:
+                saved = self.session.original
+                self.session.cancel(self.calculate,self.ru)
+                self.editing = False
+                if saved is not None:
+                    self.restore(saved)
+            else:
+                s = self.session.selected(self.ru)
+                try:
+                    self.calculate(s)
+                    self.restore(s)
+                    self.editing = True
+                except Exception:
+                    self.session.finish()
+                    raise
+            self.actionsText()
+        except Exception as exc:
+            self.failed(exc)
+            return
+        finally:
+            self.busy = False
+        self.preview()
+
     def pick(self):
         if self.busy:
             return
         if not self.resolve():
             self.sku.setFocus()
             self.sku.selectAll()
-            tips = self.langText('Доступные артикулы','Available articles')+'\n'+', '.join(sorted(self.articles))
-            self.sku.setToolTip(tips)
-            if self.isVisible():
-                W.QToolTip.showText(self.sku.mapToGlobal(self.sku.rect().bottomLeft()),tips,self.sku)
+            self.sku.setToolTip(self.langText('Начните вводить артикул для поиска.','Start typing an article code to search.'))
+            self.preview()
+            return
+        if not self.preview():
+            return
+        if self.editing:
+            self.session.finish()
+            self.editing = False
+            self.actionsText()
+            self.preview()
             return
         self.busy = True
         self.place.setEnabled(False)
-        error = None
         try:
-            for s in self.spins:
-                s.interpretText()
-            dims = [v.value() for v in self.spins]
-            points = plan(self.folder,self.articles[self.current],self.forms[self.shape],dims,self.ru)
+            s = self.settings()
+            points = self.calculate(s)
             self.hide()
-            self.insert(self.current,dims,self.ru,points)
+            if self.session.write(s,points,self.ru):
+                self.editing = True
+                self.actionsText()
+                self.report(points)
         except Exception as exc:
-            error = exc
+            self.failed(exc)
         finally:
             self.busy = False
             self.place.setEnabled(True)
             self.show()
             self.raise_()
             self.activateWindow()
-        if error is not None:
-            try:
-                msg = type('')(error)
-            except Exception:
-                msg = self.langText('Проверьте параметры и точку на потолке.','Check the settings and the ceiling point.')
-            W.QMessageBox.warning(self,'Vargov 3D',msg)

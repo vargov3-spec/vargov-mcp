@@ -1,6 +1,45 @@
 ﻿-- Vargov Design | 3ds Max 2020 | offline geometry in mm
 global VargovPlace2020, VG3DAppDir, VG3DLoadMaterials
-global VG3DArticles = #("LC0631","LC0630","LC0629","LC0628","LC0627","LC0626","LC0625","LC0624","LC0622","LC0612")
+global VG3DArticles = #(
+  "LC0631","LC0630","LC0629","LC0628","LC0627","LC0626","LC0625","LC0624","LC0622",
+  "LC0612","LC0001","LC0002","LC0003","LC0004","LC0006","LC0007","LC0008","LC0010",
+  "LC0012","LC0013","LC0016","LC0017","LC0018","LC0021","LC0024","LC0025","LC0026",
+  "LC0027","LC0028","LC0029","LC0030","LC0031","LC0032","LC0033","LC0034","LC0036",
+  "LC0037","LC0038","LC0043","LC0044","LC0046","LC0047","LC0049","LC0050","LC0051",
+  "LC0054","LC0055","LC0056","LC0057","LC0058","LC0059","LC0060","LC0063","LC0064",
+  "LC0065","LC0084","LC0085","LC0086","LC0087","LC0093","LC0094","LC0095","LC0096",
+  "LC0099","LC0100","LC0101","LC0102","LC0103","LC0107","LC0108","LC0109","LC0113",
+  "LC0114","LC0117","LC0118","LC0119","LC0124","LC0125","LC0128","LC0129","LC0130",
+  "LC0131","LC0132","LC0133","LC0134","LC0135","LC0136","LC0137","LC0138","LC0139",
+  "LC0141","LC0143","LC0144","LC0145","LC0146","LC0152","LC0153","LC0154","LC0155",
+  "LC0156","LC0166","LC0166-1","LC0167","LC0169","LC0172","LC0173","LC0174","LC0175",
+  "LC0176","LC0177","LC0178","LC0179","LC0183","LC0184","LC0189","LC0190","LC0202",
+  "LC0203","LC0204","LC0216","LC0218","LC0220","LC0221","LC0224","LC0226","LC0227",
+  "LC0229","LC0232","LC0235","LC0236","LC0254","LC0256","LC0260","LC0262","LC0263",
+  "LC0264","LC0265","LC0267","LC0270","LC0271","LC0272","LC0274","LC0275","LC0276",
+  "LC0277","LC0278","LC0281","LC0282","LC0283","LC0285","LC0286","LC0288","LC0289",
+  "LC0290","LC0291","LC0293","LC0294","LC0295","LC0296","LC0297","LC0298","LC0299",
+  "LC0300","LC0302","LC0307","LC0308","LC0310","LC0311","LC0319","LC0320","LC0332",
+  "LC0333","LC0334","LC0335","LC0338","LC0342","LC0343","LC0346","LC0347","LC0348",
+  "LC0349","LC0355","LC0359","LC0362","LC0365","LC0367","LC0368","LC0369","LC0371",
+  "LC0372","LC0376","LC0381","LC0382","LC0383","LC0384","LC0385","LC0386","LC0387",
+  "LC0395","LC0396","LC0398","LC0399","LC0400","LC0401","LC0404","LC0405","LC0408",
+  "LC0411","LC0414","LC0415","LC0417","LC0421","LC0423","LC0425","LC0426","LC0428",
+  "LC0429","LC0432","LC0435","LC0436","LC0438","LC0439","LC0440","LC0448","LC0449",
+  "LC0450","LC0451","LC0452","LC0453","LC0454","LC0455","LC0456","LC0457","LC0458",
+  "LC0460","LC0461","LC0462","LC0466","LC0467","LC0469","LC0470","LC0471","LC0472",
+  "LC0473","LC0474","LC0475","LC0476","LC0477","LC0478","LC0479","LC0480","LC0481",
+  "LC0482","LC0483","LC0486","LC0488","LC0489","LC0490","LC0491","LC0493","LC0494",
+  "LC0496","LC0499","LC0501","LC0502","LC0503","LC0504","LC0505","LC0507","LC0508",
+  "LC0509","LC0510","LC0511","LC0512","LC0513","LC0514","LC0519","LC0520","LC0521",
+  "LC0522","LC0523","LC0524","LC0525","LC0526","LC0527","LC0528","LC0529","LC0530",
+  "LC0531","LC0532","LC0533","LC0534","LC0535","LC0536","LC0538","LC0540","LC0541",
+  "LC0542","LC0543-2","LC0544","LC0545","LC0545-1","LC0546","LC0547","LC0548","LC0549",
+  "LC0550","LC0551","LC0552","LC0553","LC0554","LC0555","LC0566","LC0568","LC0570",
+  "LC0571","LC0574","LC0576","LC0577","LC0578","LC0580","LC0581","LC0584","LC0585",
+  "LC0587","LC0588","LC0590","LC0592","LC0596","LC0599","LC0601","LC0603","LC0604",
+  "LC0605","LC0607","LC0610","LC0611","LC0613","LC0617","LC0621"
+)
 struct VG3DJob (
   sku, spanX, spanY, cloudH, topOffset, ru=true,
   models, hardware, finish, positions, labels=#("Body","Inlay","Socket","LED","Cable","Mount","Wire"),
@@ -104,12 +143,12 @@ struct VG3DJob (
     )
     added
   ),
-  fn prepare = (
+  fn prepare loadFinish:true = (
     if positions.count<2 do throw "Not enough elements"
     local lowZ=amin (for item in positions collect item[2].z)
     local highZ=amax (for item in positions collect (item[2].z+item[1][1].z))
     if (abs (highZ+topOffset))>0.025 or (abs (lowZ+topOffset+cloudH))>0.025 do throw "Cloud height mismatch"
-    finish=VG3DLoadMaterials sku ru
+    if loadFinish do finish=VG3DLoadMaterials sku ru
     true
   )
 )
@@ -134,10 +173,18 @@ fn VG3DPlace job point:undefined = (
 
 -- Receive numbers only, never execute text entered in the dialog.
 global VG3DPrepared
+-- Only plain vertex / face arrays are cached between edit ticks.
+global VG3DSourceCache=undefined
 fn VG3DStart skuCode xSize ySize zSize topGap russian = (
   if xSize<=0 or xSize>15000 or ySize<=0 or ySize>15000 or zSize<=0 or zSize>20000 or topGap<100 or topGap>20000 do throw "Invalid size"
   VG3DPrepared=VG3DJob sku:skuCode spanX:xSize spanY:ySize cloudH:zSize topOffset:topGap ru:russian positions:#()
-  VG3DPrepared.loadGeometry()
+  if VG3DSourceCache==undefined or VG3DSourceCache[1]!=skuCode then (
+    VG3DPrepared.loadGeometry()
+    VG3DSourceCache=#(skuCode,VG3DPrepared.models,VG3DPrepared.hardware)
+  ) else (
+    VG3DPrepared.models=VG3DSourceCache[2]
+    VG3DPrepared.hardware=VG3DSourceCache[3]
+  )
   true
 )
 fn VG3DPush idx x y z = (VG3DPrepared.addPart idx x y z)
@@ -146,4 +193,11 @@ fn VG3DCommit = (
   local head=VG3DPlace VG3DPrepared
   head!=undefined
 )
-fn VG3DClear = (VG3DPrepared=undefined; true)
+fn VG3DClear = (
+  if VG3DSourceCache!=undefined do (
+    for m in VG3DSourceCache[2] do for piece in m[2] do piece[2][3]=undefined
+    for cap in VG3DSourceCache[3] do cap[2][3]=undefined
+  )
+  VG3DPrepared=undefined
+  true
+)

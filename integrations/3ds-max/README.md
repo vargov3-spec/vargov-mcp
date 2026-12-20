@@ -16,11 +16,20 @@
 
 1. Введите артикул, например **LC0630** или **630**, и нажмите Enter. Загрузятся исходные размеры и форма.
 2. Введите длину, ширину, высоту облака элементов и отступ от потолка в миллиметрах. Высота облака измеряется от верхней до нижней точки самих элементов. Отступ измеряется от плоскости потолка до самого верхнего элемента. Для LC0630 по умолчанию высота облака равна 950 мм, отступ равен 300 мм. Нижняя точка окажется в 1 250 мм от потолка.
-3. Выберите одну из 21 формы по иконке. Переключение языка и выбор формы сохраняют введённые размеры.
+3. Выберите размер элемента или сочетание доступных размеров, одну из 21 формы и плотность. Для точного количества модулей включите **Вручную**. **Ещё вариант** меняет расстановку.
 4. Нажмите **Выбрать точку на потолке**. Щёлкните по горизонтальной грани потолка или плоскости Plane сверху или снизу. Можно использовать 3D-привязку к объекту. Если промахнулись, укажите точку ещё раз. Правая кнопка мыши или Esc отменяет выбор. В сцене без геометрии потолком служит горизонтальная рабочая сетка.
-5. **Ctrl+Z** отменяет вставку целиком. Изменение параметров в окне задаёт следующую вставку. Уже созданные объекты остаются на месте.
+5. Теперь разверните вид сбоку и измените высоту облака. Например, для LC0631 с отступом 600 мм уменьшите высоту с 2300 до 1200 мм. Верх останется на 600 мм ниже потолка, низ поднимется до 1800 мм от потолка. Меняйте числа с клавиатуры или тяните за подписи полей по горизонтали. С Shift шаг составляет 1 мм.
+6. Нажмите **Применить**, чтобы оставить результат в сцене. **Отменить** или закрытие окна до применения убирает новую композицию либо возвращает исходные параметры выбранной. Для повторного редактирования выделите одну деталь и нажмите **Изменить выбранную**. Поддерживаются композиции, созданные этой версией.
 
-Бета-версия включает LC0612, LC0622 и LC0624–LC0631. Геометрия, крепления и материалы Corona входят в пакет. У LC0629 белый корпус без внешней текстуры. Для первого запуска рекомендуем тестовую сцену. Плагин рассчитывает расстановку локально по формам конфигуратора. Количество и расположение элементов могут отличаться от веб-версии. Для монтажа используйте утверждённое ТЗ.
+Сохраняйте копию сцены до начала работы. Изменения записываются в историю отмены Max по шагам. При смене состава модули создаются заново, ручная правка отдельных деталей и материалов может потеряться. Сначала закончите настройку в плагине. Если использовали Ctrl+Z, выберите композицию заново.
+
+### Что входит в бета-версию
+
+Доступна локальная настройка 340 артикулов. Коды остальных позиций открывают [библиотеку](https://vargov.design/3d/), где состав файлов зависит от артикула. У 44 артикулов есть готовые FBX и IFC без настройки в Max. Количество модулей и расстановка могут отличаться от веб-версии. Модуль может содержать несколько элементов.
+
+Для LC0612, LC0622 и LC0624–LC0631 включены авторские материалы Corona. У LC0629 белый корпус без внешней текстуры. У остальных 330 артикулов типовые материалы Corona. LC0051, LC0156, LC0541, LC0544 и LC0546 собраны без дополнительных G4.
+
+Расчёты и окно проверены отдельно от 3ds Max. Установка, обновление в настоящем вьюпорте и рендер Corona этой сборки требуют проверки. Начните с тестовой сцены. Для монтажа используйте утверждённое ТЗ.
 
 ## Удаление из профиля
 
@@ -38,14 +47,23 @@ The window opens larger on a large display. Drag the lower right corner to resiz
 
 1. Enter an article code such as **LC0630** or **630** and press Enter to load the starting dimensions and shape.
 2. Enter length, width, element cloud height and ceiling gap in millimetres. Cloud height spans the highest and lowest points of the elements. The gap runs from the ceiling to the top of the highest element. For LC0630, the default 950 mm cloud and 300 mm gap put the lowest point 1,250 mm below the ceiling.
-3. Pick one of the 21 shape icons. Changing the language or shape preserves the dimensions.
+3. Choose the element sizes, one of 21 shapes and a density. Switch to **Custom** to enter a module count. Use **Another layout** to rearrange the modules.
 4. Click **Pick a point on the ceiling**. Click a horizontal ceiling face or either side of a horizontal Plane. You can also use a 3D object snap. If you miss, click again. Right-click or press Esc to cancel. In a scene with no geometry, the horizontal construction grid acts as the ceiling.
-5. **Ctrl+Z** undoes the entire insertion. Changes to the settings apply to the next insertion. Existing objects stay in place.
+5. Watch the side view as you adjust the cloud height. For example, set LC0631 to a 600 mm ceiling gap and change the height from 2300 to 1200 mm. The top stays 600 mm below the ceiling and the bottom moves up to 1800 mm below it. Type the values or drag the field labels horizontally. Hold Shift for 1 mm steps.
+6. Click **Apply** to keep the result. **Cancel** or closing the window before applying removes a new preview or restores the initial settings of a selected composition. To edit again, select one part and click **Edit selected**. Only compositions created in this version support editing.
 
-This beta covers LC0612, LC0622 and LC0624–LC0631. Geometry, ceiling mounts and Corona materials are included. LC0629 uses a white body without an external bitmap. Try a test scene first. The local layout uses the configurator’s shape profiles. Element counts and positions can differ from the web version. Use the approved project brief for installation.
+Keep a scene backup. Max records edits as individual undo steps. Changes to the set of modules rebuild the geometry and may discard manual part and material edits. Finish the layout before making manual changes. After Ctrl+Z, select the composition again.
+
+### Beta coverage
+
+Local editing covers 340 articles. Other catalogue codes open the [3D library](https://vargov.design/3d/en.html). File availability varies. Another 44 designs have ready FBX and IFC files without live editing. Module counts and layouts can differ from the web version. One module can contain several elements.
+
+LC0612, LC0622 and LC0624–LC0631 include original Corona materials. LC0629 uses a white body without an external texture. The other 330 use standard Corona materials. LC0051, LC0156, LC0541, LC0544 and LC0546 omit the extra G4 lamps.
+
+The layout engine and dialog have been tested outside Max. Installation, live viewport editing and a Corona render still need verification in Max. Start with a test scene. Use the approved specification for installation work.
 
 **Uninstall.** Open Vargov 3D, press **F11** for the MAXScript Listener and run `Vargov3D_Uninstall()`. Confirm removal and restart Max. Previously inserted compositions remain in their scenes.
 
 [Portable FBX importer](START.txt) · [MAXScript & Python](src/) · [Montserrat licence](src/fonts/OFL.txt)
 
-SHA-256 `088807be2a447d4077ce7be9e418e4494e8f6e587c8d427a3158010ef4e7c348`
+SHA-256 `695f35cbe48c1ace96c84ea1b66fbbfb3e4ef3fcc2c2e6dd784904679ef949ef`
