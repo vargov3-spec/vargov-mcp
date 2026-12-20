@@ -2,7 +2,7 @@
 
 [![vargov3-spec/vargov-mcp MCP server](https://glama.ai/mcp/servers/vargov3-spec/vargov-mcp/badges/score.svg)](https://glama.ai/mcp/servers/vargov3-spec/vargov-mcp)
 
-[Русский](#русский) · [English](#english) · [Data](https://github.com/vargov3-spec/vargov-ai-kb/tree/main/datasets/configurator-guides)
+[Русский](#русский) · [English](#english) · [3D · FBX / IFC4](3D.md) · [Data](https://github.com/vargov3-spec/vargov-ai-kb/tree/main/datasets/configurator-guides)
 
 ## Русский
 
