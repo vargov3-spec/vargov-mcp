@@ -6,6 +6,8 @@
 
 ## Русский
 
+**Импорт FBX в 3ds Max 2020.** [Скачать переносимый MAXScript](https://github.com/vargov3-spec/vargov-mcp/raw/main/integrations/3ds-max/Vargov-3D-Max-2020-Portable.zip) · [Инструкция](integrations/3ds-max/START.txt) · [Исходный код](integrations/3ds-max/Vargov-3D.ms). Выгрузите FBX из конфигуратора, откройте пустую сцену и запустите Vargov-3D.ms через Scripting → Run Script. Выберите свой FBX. Плагин работает локально. В архив входят скрипт и инструкция.
+
 **«Хочу композицию со скатами над лестницей. С чего начать?»**
 
 Для [LC0631](https://configurator.vargov.ru/?sku=LC0631&lang=ru) начните с элементов L200 и L300. Измерьте зону установки и высоту от потолка. Попробуйте каскад и сравните воздушную и среднюю плотность с одного ракурса. Проверьте просвет по длине лестницы. Для света отдельно выберите диоды G4. Итоговое количество элементов, массу и мощность смотрите в расчёте конфигуратора.
@@ -47,6 +49,8 @@
 Пакет выдаёт публичные инструкции и ссылки. Заявку отправляет сам заказчик на сайте. Цена определяется по запросу. Портал PRO предназначен для специалистов. Не передавайте в запросах персональные данные и ссылки на частные заказы.
 
 ## English
+
+**FBX import for 3ds Max 2020.** [Download portable MAXScript](https://github.com/vargov3-spec/vargov-mcp/raw/main/integrations/3ds-max/Vargov-3D-Max-2020-Portable.zip) · [Instructions](integrations/3ds-max/START.txt) · [Source](integrations/3ds-max/Vargov-3D.ms). Export your FBX from the configurator. In an empty scene, choose Scripting → Run Script, open Vargov-3D.ms and select your FBX. The script runs locally. The ZIP includes the script and instructions.
 
 **How do I design a cascade for a staircase?** Start with `configuration_guide` and the exact product code. Use the supported sizes and ask for any missing measurements. For [LC0631](https://vargov.design/?sku=LC0631&lang=en), compare airy and medium density in 3D from the same viewpoint. Verify clearance throughout the flight. Select G4 LEDs separately if lighting is required. Check final quantities, mass and power in the configurator.
 

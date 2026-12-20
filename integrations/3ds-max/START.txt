@@ -1,0 +1,31 @@
+Vargov®Design  ·  3ds Max 2020  ·  MAXScript  ·  RU / EN
+
+РУССКИЙ
+
+1. Распакуйте ZIP. Версия Portable содержит скрипт и инструкцию. Скачайте FBX из конфигуратора Vargov®Design или используйте локальную библиотеку.
+2. Откройте новую пустую сцену без имени. Выберите Scripting → Run Script → max-pilot → Vargov-3D.ms. Установка не требуется.
+
+Свой вариант из конфигуратора
+
+Нажмите «Свой FBX», выберите свой файл, проверьте имя и подтвердите импорт. Этот режим считывает расстановку из файла. Параметры и PNG в верхней части окна относятся только к стандартным моделям.
+
+Готовая модель из локальной библиотеки
+
+Нажмите «Папка моделей» и укажите папку с исходными файлами, например LC0631-airy.fbx и LC0631-airy.png. В полном локальном комплекте скрипт находит папку 3d/files рядом с max-pilot автоматически. Выберите артикул и плотность, откройте PNG и нажмите «Импорт FBX». Поддерживаются 10 артикулов и 20 расстановок. При изменении FBX скрипт остановится.
+
+Каждый следующий вариант импортируйте в новую пустую сцену. Если импорт прервался, оставьте тестовую сцену без сохранения. Поддерживаются исходные экспорты конфигуратора ASCII FBX 7.4 в миллиметрах до 64 МБ. Открывайте только файлы из доверенных источников. Скрипт не сохраняет сцену, не меняет единицы проекта, не загружает данные из сети и не настраивает материалы под конкретный рендерер.
+
+ENGLISH
+
+1. Extract the ZIP. The Portable edition contains this guide and the script. Export your FBX from the Vargov®Design configurator or use an existing local model library.
+2. Open a new, empty, untitled scene. Choose Scripting → Run Script → max-pilot → Vargov-3D.ms. No installation is needed.
+
+Your own configurator export
+
+Click Custom FBX, choose your local export, check the filename and confirm the import. This mode reads the layout from the file. The details and PNG above the button apply only to the preset library.
+
+Local preset library
+
+Click Folder and select the directory containing the original files, for example LC0631-airy.fbx and LC0631-airy.png. The complete local edition locates 3d/files next to max-pilot automatically. Choose a product code and density, click Preview to see the PNG, then click Import. The pilot supports 10 products and 20 preset layouts. A changed preset FBX will be rejected.
+
+Use a new empty scene for each layout. If the import fails, discard the test scene without saving. Use trusted, original Vargov configurator exports in ASCII FBX 7.4 with millimetre units, up to 64 MB. The script does not save scenes, change project units, access the web or configure renderer-specific materials.
