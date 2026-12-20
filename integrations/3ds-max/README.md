@@ -42,4 +42,4 @@ This beta covers LC0612, LC0622 and LC0624–LC0631. Geometry, ceiling mounts an
 
 [Portable FBX importer](START.txt) · [MAXScript & Python](src/) · [Montserrat licence](src/fonts/OFL.txt)
 
-SHA-256 `17862f9c6d2525aa89b105702745c6225bd3fdd96c2451d2d7cad6cce8e8476f`
+SHA-256 `01bdc6a8e5ad83b34456c3ee06b998519f2b5d9d51de19e4937acd60bae26a35`

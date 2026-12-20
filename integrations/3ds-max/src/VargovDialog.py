@@ -289,7 +289,7 @@ class Dialog(W.QDialog):
             ['Length','Width','Element cloud height','Ceiling to topmost element'])):
             self.dimLabels[i].setText(text)
             self.spins[i].setAccessibleName(text)
-        self.title.setText(self.langText('ФОРМА','SHAPE'))
+        self.title.setText(self.langText('ФОРМА КОМПОЗИЦИИ','COMPOSITION SHAPE'))
         for b, f in zip(self.buttons, self.forms):
             name = f['name'][0 if self.ru else 1]
             b.setText(name.split(' / ')[0])

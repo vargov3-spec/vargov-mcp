@@ -23,7 +23,7 @@
   Vargov3D_RefreshOnly=false
   try (
     if (maxVersion())[1] < 22000 do throw "3ds Max 2020+"
-    if (digest engine)!="94486500D80A02F9FB279613F3F058A59FE2913CA3BB17B501C9A3B29436895C" do throw "Invalid Vargov 3D installer."
+    if (digest engine)!="2540DC8C6AF2759F8FB9057C087AA3CE1F4CE3518DC0963E940730A76A4F2418" do throw "Invalid Vargov 3D installer."
     python.executeFile engine
     if Vargov3D_UpdateActive!=true do throw "Vargov 3D installation cancelled."
     -- The registered macro reads cleanup.ms and main.ms from disk on every
