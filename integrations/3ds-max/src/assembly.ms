@@ -42,6 +42,7 @@ global VG3DArticles = #(
 )
 struct VG3DJob (
   sku, spanX, spanY, cloudH, topOffset, ru=true,
+  g4Model, g4Hardware, g4Finish, lightCount=0,
   models, hardware, finish, positions, labels=#("Body","Inlay","Socket","LED","Cable","Mount","Wire"),
   fn tr a b = (if ru then a else b),
   fn checked n lo hi = (
@@ -99,19 +100,43 @@ struct VG3DJob (
     fclose bin
     true
   ),
-  fn addPart idx x y z = (
-    if positions.count>=144 or idx<1 or idx>models.count do throw "Invalid element"
-    local m=models[idx], location=[x,y,z], dims=m[1]
+  -- Poses use a local rigid transform. Contacts are projected onto the top
+  -- surface in Python, so a tilted piece never tilts its ceiling fitting.
+  fn addPart idx x y z basis:undefined envelope:undefined contacts:undefined = (
+    local lamp=(idx==0)
+    if lamp then (
+      if g4Model==undefined or lightCount>=144 do throw "Invalid G4"
+    ) else (
+      if lightCount!=0 or positions.count>=144 or idx<1 or idx>models.count do throw "Invalid element"
+    )
+    local src=if lamp then g4Model else models[idx]
+    local location=[x,y,z], dims=src[1], drops=src[3], tm=transMatrix location
+    if basis!=undefined do (
+      if envelope==undefined or contacts==undefined do throw "Invalid pose"
+      if envelope.x<=0 or envelope.y<=0 or envelope.z<=0 do throw "Invalid envelope"
+      if (abs ((length basis.row1)-1))>0.0001 or (abs ((length basis.row2)-1))>0.0001 or (abs ((length basis.row3)-1))>0.0001 do throw "Invalid rotation"
+      if (distance (cross basis.row1 basis.row2) basis.row3)>0.0001 do throw "Invalid handedness"
+      dims=envelope
+      tm=basis*tm
+      drops=for i=1 to src[3].count collect (
+        local link=src[3][i], contact=link[1]*basis
+        contact.z=checked contacts[i] (-0.025) (dims.z+0.025)
+        if (abs contact.x)>dims.x*0.5+0.025 or (abs contact.y)>dims.y*0.5+0.025 do throw "Invalid drop position"
+        #(contact,link[2])
+      )
+    )
+    local m=#(dims,src[2],drops,src[1])
     if (abs x)+dims.x*0.5>spanX*0.5+0.025 or (abs y)+dims.y*0.5>spanY*0.5+0.025 do throw "Invalid footprint"
     if (z+dims.z)>(-topOffset+0.025) or z<(-topOffset-cloudH-0.025) do throw "Invalid cloud bounds"
     for other in positions do (
       local delta=location-other[2], limit=(dims+other[1][1])*0.5
       if (abs delta.x)<limit.x+4 and (abs delta.y)<limit.y+4 do throw (tr "Крепления слишком близко. Увеличьте размер." "Mounts are too close. Increase the footprint.")
     )
-    append positions #(m,location)
+    append positions #(m,location,tm,lamp)
+    if lamp do lightCount+=1
     true
   ),
-  fn putMesh rec kind xyz = (
+  fn putMesh rec kind tm palette = (
     local obj
     if rec[3]==undefined then (
       obj=mesh vertices:rec[1] faces:rec[2]
@@ -121,34 +146,39 @@ struct VG3DJob (
       rec[3]=obj
     ) else obj=instance rec[3]
     obj.name=uniqueName (sku+" "+labels[kind]+" ")
-    obj.material=finish[kind]
-    obj.pos=xyz
+    obj.material=palette[kind]
+    obj.transform=tm
     obj
   ),
   fn build = (
     local added=#()
     for pair in positions do (
       local m=pair[1], base=pair[2]
-      for piece in m[2] do append added (putMesh piece[2] piece[1] base)
+      local palette=if pair[4] then g4Finish else finish
+      local caps=if pair[4] then g4Hardware else hardware
+      for piece in m[2] do append added (putMesh piece[2] piece[1] pair[3] palette)
       for wire in m[3] do (
-        local p=base+wire[1], cap=hardware[wire[2]]
+        local p=base+wire[1], cap=caps[wire[2]]
         if p.z>=-8 do throw "Check drop height"
-        append added (putMesh cap[2] 6 [p.x,p.y,0])
+        append added (putMesh cap[2] 6 (transMatrix [p.x,p.y,0]) palette)
         local kind=if cap[1]>1 then 7 else 5
         local lead=cylinder pos:(p-[0,0,0.25]) radius:cap[1] height:(-p.z-0.75) sides:12 heightsegs:1 capsegs:1 smooth:true
         lead.name=uniqueName (sku+" "+labels[kind]+" ")
-        lead.material=if sku=="LC0628" and m[1].z>300 then finish[8] else finish[kind]
+        lead.material=if (not pair[4]) and sku=="LC0628" and m[4].z>300 then palette[8] else palette[kind]
         append added lead
       )
     )
     added
   ),
   fn prepare loadFinish:true = (
-    if positions.count<2 do throw "Not enough elements"
+    if positions.count-lightCount<2 do throw "Not enough elements"
     local lowZ=amin (for item in positions collect item[2].z)
     local highZ=amax (for item in positions collect (item[2].z+item[1][1].z))
     if (abs (highZ+topOffset))>0.025 or (abs (lowZ+topOffset+cloudH))>0.025 do throw "Cloud height mismatch"
-    if loadFinish do finish=VG3DLoadMaterials sku ru
+    if loadFinish do (
+      finish=VG3DLoadMaterials sku ru
+      if lightCount>0 do g4Finish=VG3DLoadMaterials "LC0587" ru
+    )
     true
   )
 )
@@ -188,6 +218,19 @@ fn VG3DStart skuCode xSize ySize zSize topGap russian = (
   true
 )
 fn VG3DPush idx x y z = (VG3DPrepared.addPart idx x y z)
+fn VG3DPushPose idx x y z ux uy uz offsetMM envelope heightsA heightsB = (
+  local job=VG3DPrepared
+  if idx==0 and job.g4Model==undefined do (
+    -- Independent LC0587 template, without touching the main instance cache.
+    local donor=VG3DJob sku:"LC0587" ru:job.ru positions:#()
+    donor.loadGeometry()
+    job.g4Model=donor.models[1]
+    job.g4Hardware=donor.hardware
+    if job.g4Model[3].count!=1 or job.g4Hardware[job.g4Model[3][1][2]][1]!=1.5 do throw "Invalid G4 supply"
+  )
+  local heights=#(heightsA.x,heightsA.y,heightsA.z,heightsB.x,heightsB.y,heightsB.z)
+  job.addPart idx x y z basis:(matrix3 ux uy uz offsetMM) envelope:envelope contacts:heights
+)
 fn VG3DCommit = (
   VG3DPrepared.prepare()
   local head=VG3DPlace VG3DPrepared

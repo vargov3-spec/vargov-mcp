@@ -13,7 +13,16 @@ def unpackVD(value):
     if not value or len(value)>4096 or not value.startswith('VD1'):
         raise ValueError('Vargov 3D')
     s = json.loads(binascii.unhexlify(value[19:].encode('ascii')).decode('ascii'))
-    if not isinstance(s,dict) or sorted(s)!=['count','density','dims','seed','shape','sizes','sku']:
+    required=set(('count','density','dims','seed','shape','sizes','sku'))
+    optional=set(('orient','spin','axis','t0','t1','diodes'))
+    if not isinstance(s,dict) or not required.issubset(s) or set(s)-required-optional:
+        raise ValueError('Vargov 3D')
+    if (s.get('orient') not in (None,'vertical','horizontal','mix') or
+            s.get('spin') not in (None,'random','radial','rows','left','right','leftRight') or
+            s.get('axis','x') not in ('x','y','z') or
+            any(type(s.get(k,0)) is not int or abs(s.get(k,0))>180 for k in ('t0','t1')) or
+            s.get('t0',0)>s.get('t1',0) or
+            type(s.get('diodes',0)) is not int or not 0<=s.get('diodes',0)<=144):
         raise ValueError('Vargov 3D')
     if not isinstance(s['dims'],list) or len(s['dims'])!=4 or not all(type(v) is int for v in s['dims']):
         raise ValueError('Vargov 3D')
@@ -60,7 +69,7 @@ class Session(object):
         rt = self.rt
         self.check(ru)
         if s['density']!='custom':
-            s = dict(s, count=len(points))
+            s = dict(s, count=sum(p[0]!=0 for p in points))
         if self.current==s:
             return True
         target = False
@@ -74,8 +83,13 @@ class Session(object):
             x,y,h,gap = s['dims']
             if not rt.VG3DStart(s['sku'],x,y,h,gap,ru):
                 raise RuntimeError('Cannot read model geometry.')
-            for idx,a,b,c in points:
-                if not rt.VG3DPush(idx,float(a),float(b),float(c)):
+            for p in points:
+                if len(p)==4:
+                    idx,a,b,c = p
+                    valid = rt.VG3DPush(idx,float(a),float(b),float(c))
+                else:
+                    valid = pushVD(rt,p)
+                if not valid:
                     raise RuntimeError('Invalid attachment.')
             head = rt.VG3DLiveWrite(self.root if self.root is not None else False,
                                    self.revision,encoded,layout,target)

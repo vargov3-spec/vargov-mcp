@@ -44,7 +44,7 @@ def _vg3d_launch():
     folder = rt.VG3DAppDir
     if isinstance(folder, bytes):
         folder = folder.decode(sys.getfilesystemencoding())
-    for name in ('VargovCloud.py', 'VargovSession.py', 'VargovDialog.py'):
+    for name in ('VargovCloud.py', 'VargovQuote.py', 'VargovSession.py', 'VargovDialog.py'):
         with open(os.path.join(folder, name), 'rb') as src:
             code = compile(src.read(), name, 'exec', 0, True)
         eval(code, scope)

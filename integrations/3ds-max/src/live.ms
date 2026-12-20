@@ -4,7 +4,9 @@ fn VG3DPick russian = (VargovPlace2020.pickCeiling russian:russian)
 fn VG3DSelected = (
   if selection.count!=1 do return undefined
   local n=selection[1]
-  if (getUserProp n "VDGroup")!=undefined then n else n.parent
+  if (getUserProp n "VDGroup")!=undefined do return n
+  if (getUserProp n "VDOwner")==undefined do return undefined
+  n.parent
 )
 -- A replacement marker makes the parameter revision part of native undo/redo.
 -- Save slot numbers because child order can change after scene reload.
@@ -95,7 +97,7 @@ fn VG3DShift job parts tm = (
     local m=pair[1], base=pair[2]
     for piece in m[2] do (
       i+=1
-      parts[i].transform=(transMatrix base)*tm
+      parts[i].transform=pair[3]*tm
     )
     for wire in m[3] do (
       local p=base+wire[1]
