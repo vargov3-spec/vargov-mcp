@@ -87,7 +87,7 @@ for(const enabled of [false,true]){
   try {
     await client.connect(transport);
     const {tools}=await client.listTools();
-    assert.equal(tools.length,enabled?10:9);
+    assert.equal(tools.length,enabled?11:10);
     assert(tools.some(t=>t.name==='get_ready_3d'));
     const invoke=(name,args)=>client.callTool({name,arguments:args});
     const hit=await invoke('get_ready_3d',{code:'LC0631',photo:'10003',lang:'en'});

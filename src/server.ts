@@ -2,6 +2,8 @@
 
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
+import { maxTopics } from './maxGuideCore.js';
+import { pluginGuide } from './maxPluginGuide.js';
 import { bimGuide } from './bim.js';
 import { brandFacts } from './brand.js';
 import { dealerForCountry } from './dealers.js';
@@ -29,6 +31,7 @@ export function createServer(): McpServer {
       instructions:
         'Vargov®Design: 629 made-to-order light and decorative compositions (codes LC0001…LC0631). ' +
         'Use search_compositions to find candidates for a room, get_composition for the card, build_configurator_link to open the 3D configurator with the plan dimensions and ceiling height, how_to_get_bim for the IFC4/FBX steps, brand_facts for the brand card, dealer_for_country for who supplies and installs in a given country. ' +
+        'For the 3ds Max and Corona plug-in use max_plugin_guide in ru or en. Include the exact code, edition and preset ID if given. Use topic all for the full instructions. ' +
         'For setup questions use configuration_guide with the exact code, including its suffix. Follow the returned mode and ask for missing measurements. Use project_guide for the production brief or optional project protection for design professionals. Prices require a quote. Read quantities and loads from the completed design. ' +
         'For a ready 3D model use get_ready_3d. Give the preview with each exact pair. For an original author photo, use the exact ID and share only its matching listing and image. Keep all user measurements, never substitute another layout. ' +
         (output
@@ -237,6 +240,37 @@ export function createServer(): McpServer {
             })),
           ],
         };
+      },
+    );
+  }
+
+  server.registerTool(
+    'max_plugin_guide',
+    {
+      title: 'Vargov®Design PRO for 3ds Max and Corona',
+      description: 'Read plug-in instructions or check an exact article, edition and preset. Choose all for the full manual. Includes installation, compatibility, ceiling picking, editing, G4, rendering and troubleshooting. No scene access, installation, fees or network calls.',
+      inputSchema: {
+        topic: z.enum(maxTopics).optional().describe('Default start. Use all for the complete step-by-step manual.'),
+        lang: z.enum(['ru','en']).optional().describe('Manual language, default English'),
+        code: z.string().trim().regex(/^LC\d{4}(?:-\d+)?$/i).optional().describe('Exact product code with suffix'),
+        edition: z.enum(['full','3ddd']).optional().describe('Full edition by default'),
+        variant: z.string().trim().regex(/^[\da-z-]{1,16}$/i).optional().describe('Optional gallery ID for the requested code'),
+      },
+      annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
+    },
+    async ({topic,lang,code,edition,variant}) => {
+      if (variant && !code) return textResult({error: 'Provide an article code with the preset number.'},true);
+      return textResult(pluginGuide(topic ?? 'start',lang ?? 'en',code,edition,variant));
+    },
+  );
+  for (const lang of ['ru','en'] as const) {
+    server.registerResource(
+      'vargov-3ds-max-' + lang,
+      'vargov://guides/3ds-max/' + lang,
+      { title: 'Vargov®Design PRO · 3ds Max · ' + lang.toUpperCase(), mimeType:'text/plain' },
+      async uri => {
+        const guide = pluginGuide('all',lang);
+        return {contents:[{uri:uri.href,mimeType:'text/plain',text:[guide.text,guide.links.page,guide.release.zip,guide.source].join('\n\n')}]};
       },
     );
   }

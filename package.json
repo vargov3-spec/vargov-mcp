@@ -23,7 +23,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "start": "node dist/index.js",
-    "test": "node test/smoke.mjs && node test/guides.mjs && node test/catalog-coverage.mjs && node test/models.mjs",
+    "test": "node test/smoke.mjs && node test/guides.mjs && node test/max-plugin.mjs && node test/catalog-coverage.mjs && node test/models.mjs",
     "update-data": "node scripts/update-data.mjs",
     "prepack": "npm run build"
   },

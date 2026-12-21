@@ -6,6 +6,12 @@
 
 ## Русский
 
+[Полная инструкция по плагину](integrations/3ds-max/GUIDE-RU.md) · [Урок по главам](https://vargov.ru/video)
+
+В Claude или ChatGPT с подключённым [Vargov®Design MCP](https://vargov.ru/api/mcp) спросите «Как выбрать точку на потолке в плагине для 3ds Max?» или «Покажи полную инструкцию по плагину 3ds Max». Для модели укажите полный артикул, редакцию и номер варианта. Удалённый сервер использует `ask_brand`.
+
+В локальной сборке из этой ветки после `npm ci` и `npm run build` запустите `node dist/index.js`. Инструмент `max_plugin_guide` принимает `topic`, `lang`, `code`, `edition` и `variant`. Для всех разделов передайте `{"topic":"all","lang":"ru"}`. Ресурс для чтения — `vargov://guides/3ds-max/ru`.
+
 **3ds Max 2020–2027 и Corona.** Поддержка версий 2026 и 2027 экспериментальная. [Скачать плагин Beta 7 · 296 МБ](https://github.com/vargov3-spec/vargov-mcp/releases/download/3ds-max-2020-2027-beta.7/Vargov-3D-Setup.zip) · [Инструкция](integrations/3ds-max/). Распакуйте ZIP и перетащите MZP во вьюпорт 3ds Max.
 
 Кнопка **«Авторские композиции»** доступна для всех 449 артикулов. Она открывает встроенную галерею или, если есть отметка **3ddd**, подборку Vargov в браузере.
@@ -26,6 +32,7 @@
 | `get_ready_3d` | Превью, FBX и IFC4 готовой расстановки. По артикулу и точному номеру фото можно получить оригинал и ссылку на 3ddd или 3dsky. |
 | `export_3d` | По вашему запросу сохраняет индивидуальную пару FBX и IFC4 на компьютере. Эту команду нужно отдельно включить. |
 | `get_composition` | Карточка с описанием, фото, моделями 3D, ссылками и инструкцией в поле `guide`. |
+| `max_plugin_guide` | Пошаговая инструкция по 3ds Max и Corona, проверка артикула, редакции и варианта. Все главы доступны с параметром `topic=all`. |
 | `configuration_guide` | Настройки по артикулу, доступные размеры, вопросы об интерьере, варианты по ситуации и следующий шаг. |
 | `build_configurator_link` | Ссылка в 3D на модель с расчётом. Размеры зоны задайте в миллиметрах. Для LC0106 укажите количество медуз и расстояние между ними. |
 | `project_guide` | Для заказчика выберите `specifications` и пройдите шаги [ТЗ](https://vargov.ru/specifications). Для регистрации объекта дизайнером или архитектором выберите `pro` и перейдите в [PRO](https://pro.vargov.ru/). |
@@ -80,6 +87,12 @@
 
 ## English
 
+[Full plug-in manual](integrations/3ds-max/GUIDE-EN.md) · [Video walkthrough](https://vargov.ru/en/video)
+
+Connect Claude or ChatGPT to [Vargov®Design MCP](https://vargov.ru/api/mcp). Ask “How do I pick a ceiling point in the 3ds Max plug-in?” or “Show the full 3ds Max plug-in manual.” Supply the exact product code, edition and preset number for model-specific help. The hosted server uses `ask_brand`.
+
+For the local source build, run `npm ci`, `npm run build` and `node dist/index.js`. The `max_plugin_guide` tool accepts `topic`, `lang`, `code`, `edition` and `variant`. For all sections use `{"topic":"all","lang":"en"}`. Read the same guide at `vargov://guides/3ds-max/en`.
+
 **3ds Max 2020–2027 and Corona.** Support for 2026 and 2027 is experimental. [Download the Beta 7 plug-in · 296 MB](https://github.com/vargov3-spec/vargov-mcp/releases/download/3ds-max-2020-2027-beta.7/Vargov-3D-Setup.zip) · [Installation guide](integrations/3ds-max/#english). Extract the ZIP and drag the MZP into a 3ds Max viewport.
 
 The **Original compositions** button is available for all 449 products. It opens the built-in gallery or, when marked **3ddd**, the Vargov collection in your browser.
@@ -96,6 +109,7 @@ Free for personal and commercial visualizations. You may not resell or distribut
 | `get_ready_3d` | Get a matching preview, FBX and IFC4, or the original image and verified 3ddd or 3dsky listing by exact photo ID. |
 | `export_3d` | Opt in to save a custom FBX and IFC4 pair on the computer running the server. |
 | `get_composition` | Get product details, images, 3D links and the matching `guide`. |
+| `max_plugin_guide` | Read the 3ds Max and Corona manual or check a code, edition and preset. Use `topic=all` for every chapter. |
 | `configuration_guide` | Get code-specific steps, element options, relevant questions, example links and handoff. Keep suffixes such as `-1`. |
 | `build_configurator_link` | Open a supported design with dimensions in mm. Free layouts accept shape and density. LC0106 uses `jellyCount` and `jellyGapMm`. |
 | `project_guide` | Choose `specifications` for the [customer brief](https://vargov.ru/en/specifications) or `pro` for optional [project registration](https://pro.vargov.ru/) by design professionals. |

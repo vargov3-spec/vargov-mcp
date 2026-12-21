@@ -1,0 +1,69 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import {Client} from '@modelcontextprotocol/sdk/client/index.js';
+import {StdioClientTransport} from '@modelcontextprotocol/sdk/client/stdio.js';
+import {pluginGuide} from '../dist/maxPluginGuide.js';
+import {maxTopics} from '../dist/maxGuideCore.js';
+
+const read = file => readFileSync(new URL('../'+file,import.meta.url),'utf8');
+const index = JSON.parse(read('data/max-plugin-index.json'));
+const guide = JSON.parse(read('data/max-plugin-guide.json'));
+assert.deepEqual(Object.keys(index).sort(),JSON.parse(read('data/products.json')).map(p=>p.code).sort());
+assert.deepEqual(guide.sections.map(p=>p.id).sort(),maxTopics.filter(t=>t!=='all').sort());
+for(const lang of ['ru','en']) {
+  const doc=read('integrations/3ds-max/GUIDE-'+lang.toUpperCase()+'.md');
+  for(const sec of guide.sections) {
+    assert(doc.includes('id="'+sec.id+'"') && doc.includes(sec[lang].title),sec.id);
+    for (const step of sec[lang].steps) assert(doc.includes(step),sec.id);
+  }
+  assert(doc.includes(guide.meta.sha256));
+}
+let checked=0;
+for(const edition of ['full','3ddd']) {
+  let total=0, available=0;
+  for(const [code,item] of Object.entries(index)) {
+    const [out]=pluginGuide('authors','en',code.toLowerCase(),edition).items;
+    assert.equal(out.code,code);
+    assert.equal(out.presetIds.length,edition==='3ddd'?item.compactAuthors:item.authors,code);
+    total+=out.presetIds.length;
+    available+=Number(out.availableInEdition);
+    for(const preset of item.variants||[]) {
+      const [selected]=pluginGuide('authors','ru',code,edition,preset.id).items;
+      assert.deepEqual(selected.preset,edition==='full'||preset.compact?preset:null,code);
+      checked++;
+    }
+  }
+  assert.equal(total,edition==='3ddd'?2370:2512);
+  assert.equal(available,449);
+}
+const client = new Client({name:'max-plugin-test',version:'1'});
+const transport=new StdioClientTransport({command:process.execPath,args:[fileURLToPath(new URL('../dist/index.js',import.meta.url))],stderr:'inherit'});
+async function call(args) {
+  const r=await client.callTool({name:'max_plugin_guide',arguments:args});
+  assert(!r.isError, r.content[0].text);
+  return JSON.parse(r.content[0].text);
+}
+try{
+  await client.connect(transport);
+  const {tools}=await client.listTools();
+  assert(tools.find(t=>t.name==='max_plugin_guide')?.annotations.readOnlyHint);
+  const {resources}=await client.listResources();
+  for(const lang of ['ru','en']) {
+    const uri='vargov://guides/3ds-max/'+lang;
+    assert(resources.some(r=>r.uri===uri));
+    const {contents}=await client.readResource({uri});
+    for (const topic of maxTopics) {
+      const reply=await call({lang,topic});
+      assert.equal(reply.topic,topic);
+      assert.equal(reply.lang,lang);
+      assert.equal(reply.sections.length,topic==='all'?16:1);
+      assert(contents[0].text.includes(reply.text));
+      assert(reply.text.length>90);
+    }
+  }
+  assert.deepEqual((await call({code:'lc0525',lang:'ru'})).items[0].g4Sizes,['H150']);
+  assert.equal((await call({code:'LC9999'})).items[0].known,false);
+  assert((await client.callTool({name:'max_plugin_guide',arguments:{variant:'1'}})).isError);
+}finally{await client.close()}
+console.log('3ds Max guide passed for 2 languages, 629 codes and '+checked+' preset/edition checks.');

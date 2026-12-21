@@ -1,0 +1,354 @@
+{
+  "meta": {
+    "release": "Beta 7",
+    "date": "2026-12-21",
+    "zip": "https://github.com/vargov3-spec/vargov-mcp/releases/download/3ds-max-2020-2027-beta.7/Vargov-3D-Setup.zip",
+    "bytes": 296296564,
+    "sha256": "0ceca529dc3d054f1350b151ffd948bc88c6ade9cb90f81f585dafbeb6e75a3d",
+    "support": "info@vargov.ru",
+    "links": {
+      "ru": {
+        "page": "https://vargov.ru/3ds-max",
+        "video": "https://vargov.ru/video",
+        "guide": "https://github.com/vargov3-spec/vargov-mcp/blob/main/integrations/3ds-max/GUIDE-RU.md",
+        "compact": "https://3ddd.ru/3dmodels/show/vargov-r-design-pro-dlia-3ds-max-i-corona-3ddd-edition"
+      },
+      "en": {
+        "page": "https://vargov.ru/en/3ds-max",
+        "video": "https://vargov.ru/en/video",
+        "guide": "https://github.com/vargov3-spec/vargov-mcp/blob/main/integrations/3ds-max/GUIDE-EN.md",
+        "compact": "https://3dsky.org/3dmodels/show/vargov-r-design-pro-dlia-3ds-max-i-corona-3ddd-edition"
+      }
+    }
+  },
+  "sections": [
+    {
+      "id": "start",
+      "ru": {
+        "title": "Первая композиция за несколько шагов",
+        "steps": [
+          "Бесплатный плагин Vargov®Design PRO работает внутри 3ds Max для Windows. Он создаёт в вашей сцене геометрию композиции, подвесы и крепления с материалами Corona. Веб-конфигуратор и импорт FBX для этого не нужны.",
+          "Сохраните копию сцены. Для первой пробы создайте горизонтальную плоскость Plane на высоте потолка. Откройте Vargov 3D, введите нужный артикул целиком, включая суффикс, и нажмите Enter.",
+          "У настраиваемой модели оставьте исходные параметры. Нажмите «Выбрать точку на потолке» и щёлкните внутри плоскости. Проверьте на виде сбоку, где окажется нижний элемент.",
+          "Измените размеры, нажмите «Применить» и сохраните сцену в формате MAX. Если вместо полей показаны миниатюры, выберите готовый вариант из галереи. Его расстановка уже задана."
+        ]
+      },
+      "en": {
+        "title": "Your first composition",
+        "steps": [
+          "The free Vargov®Design PRO plug-in runs inside 3ds Max for Windows. It builds geometry, suspension wires and mounts with Corona materials in your scene. You can work directly in Max without the web configurator or an FBX import.",
+          "Save a copy of your scene. For a quick test, create a horizontal Plane at ceiling height. Open Vargov 3D, enter the complete article code including any suffix, then press Enter.",
+          "For an adjustable model, keep the initial settings. Click “Pick a point on the ceiling” and click inside the plane. Check the lowest element in a side view.",
+          "Change the dimensions, click “Apply” and save the MAX scene. If you see thumbnails in place of controls, choose a preset from the gallery. Its arrangement is fixed."
+        ]
+      }
+    },
+    {
+      "id": "install",
+      "ru": {
+        "title": "Установка и запуск",
+        "steps": [
+          "Скачайте полную Beta 7 со страницы Vargov®Design. Откройте ZIP и извлеките файлы в обычную папку. Внутри находятся Vargov-3D-Setup.mzp и двуязычная инструкция.",
+          "Запустите 3ds Max в том профиле, где будете работать. Перетащите сам файл Vargov-3D-Setup.mzp в окно проекции. Внутреннее содержимое MZP распаковывать не нужно.",
+          "После установки появится окно плагина. Для повторного запуска нажмите кнопку с тремя оранжевыми ромбами в конце главной панели или нажмите X и найдите Vargov 3D.",
+          "Кнопка RU или EN переключает язык. Потяните за правый нижний угол, чтобы изменить размер окна и подписей. Размер сохраняется до завершения сеанса Max."
+        ]
+      },
+      "en": {
+        "title": "Install and open",
+        "steps": [
+          "Get the full Beta 7 from the Vargov®Design plug-in page. Extract the ZIP to a folder. It contains Vargov-3D-Setup.mzp and bilingual instructions.",
+          "Start 3ds Max in the profile you intend to use. Drag Vargov-3D-Setup.mzp into a viewport. Leave the contents of the MZP intact.",
+          "The plug-in window opens after installation. To launch it again, click the three orange diamonds at the end of the main toolbar or press X and search for Vargov 3D.",
+          "Use RU or EN to change the language. Drag the bottom right corner to resize the window and labels. Max remembers the size for the rest of the session."
+        ]
+      }
+    },
+    {
+      "id": "requirements",
+      "ru": {
+        "title": "Версии 3ds Max и Corona",
+        "steps": [
+          "Диапазон выпуска для Windows — 3ds Max 2020–2027. Поддержка 2026 и 2027 экспериментальная. Для визуализации нужна установленная версия Chaos Corona, совместимая с вашим выпуском Max.",
+          "В 3ds Max 2020.3 с Corona 15 проверены выбор точки, вставка, работа с 21 формой на тестовой модели, дополнительные G4, изменение параметров, отмена, запись и повторное открытие MAX, загрузка 449 библиотек материалов и контрольный рендер двух композиций.",
+          "Для 2021–2027 отдельно проверены сценарии интерфейса Python и Qt с имитацией функций Max. Полный цикл в этих выпусках Max пока не подтверждён. Начните с отдельной пустой сцены.",
+          "Каталог поставляется внутри установщика и работает локально. Интернет нужен для скачивания обновлений, перехода на 3ddd и отправки заявки."
+        ]
+      },
+      "en": {
+        "title": "Compatibility and tested versions",
+        "steps": [
+          "The Windows release targets 3ds Max 2020–2027. Support for 2026 and 2027 is experimental. Rendering requires Chaos Corona compatible with your version of Max.",
+          "Tests in 3ds Max 2020.3 with Corona 15 covered picking, insertion, all 21 shapes on a test model, extra G4 lamps, editing, cancellation, saving and reopening a MAX scene, loading 449 material libraries and rendering two compositions together.",
+          "For 2021–2027 the Python and Qt interface was tested with simulated Max calls. A full session in those Max releases is still unverified. Start in an empty test scene.",
+          "The bundled catalogue works offline. Downloads, external 3ddd pages and sending enquiries require an internet connection."
+        ]
+      }
+    },
+    {
+      "id": "editions",
+      "ru": {
+        "title": "Полная версия и 3ddd Edition",
+        "steps": [
+          "В полной Beta 7 доступны 449 артикулов. Из них 340 настраиваются, 44 размещаются в готовом виде, ещё 65 доступны только через галерею. Всего в галерее 2 512 авторских композиций для 213 артикулов. Часть этих 213 уже входит в настраиваемые модели.",
+          "В 3ddd Edition доступны те же 449 артикулов, 21 форма и 2 370 авторских композиций. Если нужной расстановки нет, проверьте полную версию. Переход с 3ddd Edition Beta 5 или 6 на полную Beta 7 поддерживается.",
+          "Поиск знает 629 кодов каталога. Возможность найти код ещё не гарантирует вставку. Уточните режим выбранного артикула и наличие встроенных вариантов. Цифры относятся к библиотеке этого выпуска."
+        ]
+      },
+      "en": {
+        "title": "Full edition and 3ddd Edition",
+        "steps": [
+          "Full Beta 7 supports 449 articles. Of these, 340 are adjustable, 44 are ready to place and 65 are available only through the gallery. The 2,512 designer compositions cover 213 articles. Some of those articles also have adjustable models.",
+          "3ddd Edition offers the same 449 articles and 21 shapes, with 2,370 designer compositions. Check the full edition if an arrangement is missing. Full Beta 7 can upgrade 3ddd Edition Beta 5 or 6.",
+          "Search recognises 629 catalogue codes. A search match alone does not guarantee insertion. Check the placement mode and built-in presets for your code. These counts apply to the bundled release."
+        ]
+      }
+    },
+    {
+      "id": "ceiling",
+      "ru": {
+        "title": "Как выбрать потолок, стену или пол",
+        "steps": [
+          "Для подвеса выберите точку внутри видимой горизонтальной грани. Подходит Plane, в том числе с перевёрнутой нормалью. Можно щёлкать сверху или снизу и использовать 3D-привязку к объекту.",
+          "Убедитесь, что перед потолком нет другой поверхности. При привязке проверьте, на каком объекте находится маркер. Для наклонного потолка автоматическая подгонка по скату не предусмотрена.",
+          "В пустой сцене без геометрии используется горизонтальная рабочая сетка. Для проверки высоты удобнее поставить отдельный Plane на нужной отметке.",
+          "Следуйте подписи кнопки готовой модели. Для бра выберите вертикальную грань стены, для напольной или настольной модели — горизонтальную опорную поверхность."
+        ]
+      },
+      "en": {
+        "title": "Pick a ceiling, wall or floor",
+        "steps": [
+          "For a pendant, click inside a visible horizontal face. A Plane works from either side, even with flipped normals. You can use a 3D object snap.",
+          "Make sure another surface does not block the ceiling. With snaps on, check which object owns the snap marker. Automatic adjustment to a sloped ceiling is unsupported.",
+          "An empty scene with no geometry uses the horizontal construction grid. To verify a specific height, create a Plane at that elevation.",
+          "Follow the button label on a ready model. Pick a vertical wall face for a sconce and a level support surface for a floor or table lamp."
+        ]
+      }
+    },
+    {
+      "id": "dimensions",
+      "ru": {
+        "title": "Размеры, высота и отступ",
+        "steps": [
+          "Выберите один размер элементов или сочетание нескольких, если модель это допускает. Введите длину и ширину зоны в плане, высоту облака и отступ от потолка. Поля плагина используют миллиметры.",
+          "Высота облака — расстояние по вертикали между крайними точками самих элементов. Отступ — расстояние от потолка до верхней точки облака. Высота нижней точки над полом равна высоте потолка минус отступ и минус высота облака.",
+          "Например, при высоте потолка 3 200 мм, отступе 400 мм и высоте облака 900 мм нижняя точка окажется на 1 900 мм от пола. Проверьте реальный просвет в своей сцене.",
+          "Длину проводов плагин пересчитывает автоматически. Крепления остаются на потолке. Меняйте числа с клавиатуры или тяните за подпись поля по горизонтали. С Shift шаг составляет 1 мм."
+        ]
+      },
+      "en": {
+        "title": "Dimensions, height and ceiling offset",
+        "steps": [
+          "Choose one element size or combine sizes where available. Enter the zone length and width in plan, the cloud height and the ceiling offset. The plug-in uses millimetres.",
+          "Cloud height is the vertical distance between the highest and lowest points of the elements. Ceiling offset is the gap above the cloud. Subtract both measurements from ceiling height to find the elevation of the lowest element.",
+          "With a 3,200 mm ceiling, 400 mm offset and 900 mm cloud, the lowest element is 1,900 mm above the floor. Verify the actual clearance in the scene.",
+          "Wire lengths adapt automatically while the mounts stay on the ceiling. Type values or drag a field label horizontally. Hold Shift for 1 mm increments."
+        ]
+      }
+    },
+    {
+      "id": "shapes",
+      "ru": {
+        "title": "Форма и плотность",
+        "steps": [
+          "Откройте «Форма композиции» и выберите геометрию. Изменения настраиваемой композиции видны в окне проекции.",
+          "Формы в порядке панели — куб / параллелепипед, шар, полусфера, конус, цилиндр, пирамида, каскад, кольцо, волна, спираль, капля / параболоид, линза, воронка, рамка, дуга / лента, змейка, винт, ярусы, чаша, клин, биоформа.",
+          "Начните со «Средней» плотности. «Воздушная» даёт больше пространства между элементами, «Насыщенная» уменьшает расстояния. Для точного количества выберите «Настроить».",
+          "Диапазон ручного ввода — от 2 до 144 элементов. Вместимость зависит от формы, размеров и выбранных деталей. При предупреждении увеличьте зону, уменьшите количество или выберите меньшие элементы."
+        ]
+      },
+      "en": {
+        "title": "Shape and density",
+        "steps": [
+          "Open the shape section and select a layout. An adjustable composition updates in the viewport.",
+          "In panel order the shapes are cube / box, sphere, dome, cone, cylinder, pyramid, cascade, ring, wave, spiral, drop / paraboloid, lens, funnel, frame, arc / ribbon, serpentine, helix, tiers, bowl, wedge, bioform.",
+          "Start with medium density. Airy increases the space between elements and dense reduces it. Choose the custom option to enter an exact count.",
+          "The manual control accepts 2 to 144 elements. Actual capacity depends on shape, dimensions and selected parts. If the layout is too crowded, enlarge the zone, reduce the count or choose smaller elements."
+        ]
+      }
+    },
+    {
+      "id": "rotation",
+      "ru": {
+        "title": "Положение элементов и вращение",
+        "steps": [
+          "В разделе «Расположение элементов» можно оставить исходное положение или выбрать вертикальное, горизонтальное либо смешанное. Доступность режимов зависит от конструкции модели.",
+          "Для поворота выберите способ распределения, ось X, Y или Z и диапазон от −180° до 180°. Начальный угол не должен превышать конечный. Стрелки задают направление поворота.",
+          "Если ориентация фиксирована, доступный поворот ограничен плоскостью. При пересечении креплений верните исходное положение и повторяйте изменения по одному."
+        ]
+      },
+      "en": {
+        "title": "Orientation and rotation",
+        "steps": [
+          "Open Element placement. Keep the original orientation or choose vertical, horizontal or mixed where supported.",
+          "Select a rotation pattern, an X, Y or Z axis and angles between −180° and 180°. The start angle must be no greater than the end angle. The arrows control direction.",
+          "Fixed-orientation models may allow only rotation in plan. If mounts overlap, restore the original orientation and change one setting at a time."
+        ]
+      }
+    },
+    {
+      "id": "g4",
+      "ru": {
+        "title": "Дополнительные диоды G4",
+        "steps": [
+          "Если модель и выбранные размеры поддерживают G4, включите «Добавить диоды в композицию». В поле G4 задайте от 1 до 144 дополнительных источников в пределах доступного места.",
+          "Проверьте количество в окне проекции. Для удаления дополнительных источников снимите флажок. Основные элементы сохраняются.",
+          "Количество G4 задаётся отдельно от числа основных элементов. Для этих дополнительных источников панель показывает по 2 Вт на штуку. Это значение относится только к добавленным G4."
+        ]
+      },
+      "en": {
+        "title": "Optional G4 lamps",
+        "steps": [
+          "If the model and selected sizes support G4, enable “Add G4 lamps to the composition”. Set 1 to 144 extra lamps, subject to the available space.",
+          "Check the result in the viewport. Clear the checkbox to remove the extra lamps while keeping the main elements.",
+          "The G4 count is separate from the main element count. The panel shows 2 W per extra G4 lamp. This figure covers only the additional lamps."
+        ]
+      }
+    },
+    {
+      "id": "authors",
+      "ru": {
+        "title": "Авторские композиции и готовые модели",
+        "steps": [
+          "Нажмите «Авторские композиции». У настраиваемой модели кнопка стоит первой среди форм, у готовой — под фотографией. Если идёт редактирование, сначала решите, сохранить или отменить текущие изменения.",
+          "Во встроенной галерее выберите миниатюру и проверьте номер варианта. Нажмите кнопку выбора точки и укажите нужную поверхность. Нажатие «К параметрам» оставит размещённую композицию в сцене.",
+          "У авторского варианта размеры и расположение элементов заданы дизайнером. Для своего размера используйте настраиваемый режим, если он предусмотрен для выбранной модели. У готовых моделей может быть только кнопка размещения.",
+          "В полной версии пометка «3ddd ↗» ведёт во внешнюю подборку, когда встроенных вариантов нет. Для 226 артикулов открывается поиск по артикулу, для 10 — общая серия лент. Загрузка на 3ddd регулируется правилами площадки."
+        ]
+      },
+      "en": {
+        "title": "Designer compositions and ready models",
+        "steps": [
+          "Click “Author compositions”. For adjustable models the button comes before the shape tiles. For ready models it appears below the image. Apply or discard any edits in progress first.",
+          "In the embedded gallery, select a thumbnail and check the variant number. Click the placement button and pick the indicated surface. “Back to settings” keeps the placed composition in the scene.",
+          "Designer presets preserve the original dimensions and arrangement. To change dimensions, use the adjustable mode if available for your model. A ready model may offer placement only.",
+          "In the full edition, “3ddd ↗” opens an external selection when there are no built-in presets. For 226 codes this is an article search, and for 10 it opens the ribbon series. Downloads there follow the platform’s terms."
+        ]
+      }
+    },
+    {
+      "id": "edit",
+      "ru": {
+        "title": "Перемещение, сохранение и повторная правка",
+        "steps": [
+          "Перемещайте композицию целиком в плоскости потолка. При изменении высоты и отступа проверьте крепления и нижнюю точку на виде сбоку.",
+          "Для настраиваемой модели нажмите «Применить», затем сохраните MAX. Чтобы вернуться к настройкам после открытия сцены, выделите одну деталь или корневой объект и нажмите «Изменить выбранную».",
+          "«Отменить» или закрытие окна до применения убирает новую пробную композицию. При редактировании уже сохранённой композиции отмена возвращает исходные параметры. Шаги доступны и в истории Undo/Redo самого Max.",
+          "После отмены через Ctrl+Z выберите объект заново. При смене состава плагин может пересоздать детали. Закончите настройку до ручного редактирования геометрии и материалов. Храните копию исходной сцены."
+        ]
+      },
+      "en": {
+        "title": "Move, save and edit again",
+        "steps": [
+          "Move the composition as a unit along the ceiling plane. Check the mounts and lowest point in a side view after changing the height or offset.",
+          "For an adjustable composition, click “Apply”, then save the MAX scene. After reopening, select one component or its root and click “Edit selected”.",
+          "“Cancel” or closing the window before applying removes a new preview. When editing an existing composition, cancellation restores its previous settings. Max also tracks individual changes in Undo and Redo.",
+          "Reselect after Ctrl+Z. Changing the set of parts can rebuild geometry. Finish the layout before making manual edits to parts or materials. Keep a copy of the original scene."
+        ]
+      }
+    },
+    {
+      "id": "corona",
+      "ru": {
+        "title": "Материалы и рендер в Corona",
+        "steps": [
+          "Проверьте, что Corona установлена для вашей версии Max. В Render Setup выберите Corona, установите камеру и настройте освещение и экспозицию интерьера. Сделайте небольшой пробный рендер.",
+          "Материалы Corona взяты из авторских сцен для всех 449 артикулов. Часть назначений определена по геометрии и отделке. Для добавленных деталей могут использоваться типовые материалы фурнитуры Vargov®Design.",
+          "Внешние текстуры и студийное окружение в ZIP не входят. Рисунок поверхности, цвет и отражения могут отличаться от каталожного рендера. При ошибках Missing DLL или отсутствии материалов сначала проверьте совместимость Corona с этим выпуском Max."
+        ]
+      },
+      "en": {
+        "title": "Materials and rendering in Corona",
+        "steps": [
+          "Check that Corona is installed for your Max release. In Render Setup choose Corona, set the camera, light the interior and adjust exposure. Start with a small test render.",
+          "Corona materials for all 449 articles come from designer scenes. Some assignments follow geometry and finish. Additional parts may use standard Vargov®Design hardware materials.",
+          "External textures and the studio environment are omitted from the ZIP. Surface patterns, colours and reflections can differ from catalogue images. For a Missing DLL message or absent materials, first check Corona compatibility with this Max release."
+        ]
+      }
+    },
+    {
+      "id": "quote",
+      "ru": {
+        "title": "Как запросить стоимость",
+        "steps": [
+          "Разверните «Узнать стоимость». Проверьте сформированный текст, артикул и параметры или номер авторского варианта. Для расчёта важны выбранная комплектация и количество.",
+          "Выберите Telegram, WhatsApp, MAX или почту. В MAX вставьте подготовленный текст из буфера обмена. Проверьте получателя и сообщение, затем отправьте его самостоятельно.",
+          "Цену рассчитывают по проекту. Для изготовления и монтажа требуется согласованное техническое задание. Вопросы по плагину можно отправить на info@vargov.ru."
+        ]
+      },
+      "en": {
+        "title": "Request a quote",
+        "steps": [
+          "Expand “Request a quote”. Check the draft, article code and dimensions or preset number. The selected configuration and quantity matter for pricing.",
+          "Choose Telegram, WhatsApp, MAX or email. In MAX, paste the prepared text from the clipboard. Review the recipient and message before sending it yourself.",
+          "The team quotes each project individually. Production and installation require an approved technical specification. Contact info@vargov.ru for plug-in support."
+        ]
+      }
+    },
+    {
+      "id": "troubleshooting",
+      "ru": {
+        "title": "Что делать, если точка не выбирается или пропала кнопка",
+        "steps": [
+          "При сообщении “Finish picking the ceiling point first” нажмите Esc или правую кнопку мыши, дождитесь возврата окна и завершите текущую операцию. Если сообщение повторяется в старой сборке, сохраните сцену, перезапустите Max и установите полную Beta 7.",
+          "В Beta 7 повторное нажатие значка при выборе точки сохраняет текущую операцию. При промахе появляется подсказка. Снова нажмите кнопку выбора и щёлкните ближе к центру горизонтальной грани. Проверьте привязку, перекрывающие объекты и видимость потолка.",
+          "Если кнопки плагина нет, нажмите X и найдите Vargov 3D. Проверьте, что MZP установлен именно в активном профиле Max. При старом значке сохраните работу и перезапустите Max.",
+          "Если недоступна правка, убедитесь, что выделена одна деталь настраиваемой композиции этой версии. После изменения иерархии, добавления модификаторов или анимации используйте сохранённую копию до ручных изменений. Проверьте, что в Max включена история отмены.",
+          "Для диагностики воспроизведите проблему в пустой сцене с Plane. Сообщите поддержке версии Max, Corona и плагина, редакцию, выбранные параметры, вид, состояние привязки и текст ошибки. Уберите личные данные со снимка экрана."
+        ]
+      },
+      "en": {
+        "title": "Troubleshooting picking, editing and toolbar issues",
+        "steps": [
+          "If you see “Finish picking the ceiling point first”, press Esc or right-click, wait for the dialog to return and finish the current action. If this repeats in an older build, save the scene, restart Max and install full Beta 7.",
+          "In Beta 7, clicking the toolbar icon while picking keeps the current operation active. After a miss the dialog gives a hint. Start picking again near the centre of a horizontal face. Check snapping, obstructions and ceiling visibility.",
+          "If the icon is missing, press X and search for Vargov 3D. Make sure you installed the MZP in the active Max profile. Save and restart Max if the old icon persists.",
+          "If editing is unavailable, select one part of an adjustable composition created with this version. If you changed the hierarchy, added modifiers or animated parts, use a copy saved before those changes. Check that Undo is enabled.",
+          "Try to reproduce the issue in an empty scene with a Plane. Send support the Max, Corona and plug-in versions, edition, settings, viewport, snap state and exact error. Remove personal data from screenshots."
+        ]
+      }
+    },
+    {
+      "id": "update",
+      "ru": {
+        "title": "Обновление, удаление и условия использования",
+        "steps": [
+          "Сохраните копию MAX, завершите выбор точки и текущую правку. Закройте окно плагина. Для обновления скачайте свежий ZIP, распакуйте его и перетащите новый MZP во вьюпорт того же профиля.",
+          "Полная Beta 7 поддерживает обновление полных Beta 1–6, включая локальную правку выбора точки, и переход с 3ddd Edition Beta 5 или 6. Для параллельной работы с разными редакциями используйте отдельные профили. Не заменяйте вручную файлы установленной версии.",
+          "Для удаления откройте плагин, нажмите F11, выполните Vargov3D_Uninstall() в MAXScript Listener и подтвердите действие. Перезапустите Max. Уже размещённые объекты остаются в сценах.",
+          "Плагин бесплатен для личных и коммерческих визуализаций. Перепродажа и отдельная передача моделей запрещены. Пользуйтесь актуальным ZIP из раздела Releases. В репозитории также хранится предыдущая версия MZP."
+        ]
+      },
+      "en": {
+        "title": "Update, uninstall and usage terms",
+        "steps": [
+          "Save a copy of the MAX scene, complete any picking or editing operation and close the plug-in window. Extract the latest ZIP and drag the new MZP into the viewport in the same profile.",
+          "Full Beta 7 upgrades full Betas 1–6, including the local picking fix, and 3ddd Edition Beta 5 or 6. Use separate profiles to retain multiple editions. Avoid replacing installed files by hand.",
+          "To remove the plug-in, open it, press F11, run Vargov3D_Uninstall() in MAXScript Listener and confirm. Restart Max. Placed objects remain in saved scenes.",
+          "The plug-in is free for personal and commercial visualisations. Reselling or separately distributing the models is prohibited. Use the current ZIP under Releases. The repository also retains an earlier MZP."
+        ]
+      }
+    },
+    {
+      "id": "mcp",
+      "ru": {
+        "title": "Как получить помощь в Claude и ChatGPT",
+        "steps": [
+          "В чате с подключённым Vargov®Design попросите «Покажи полную инструкцию по плагину 3ds Max» или задайте вопрос об отдельном шаге. Для проверки модели укажите полный артикул, редакцию и при необходимости номер варианта.",
+          "Примеры вопросов — «Как установить MZP?», «Почему не выбирается потолок в 3ds Max?», «Доступны ли дополнительные G4 в плагине для моей модели?», «Как снова изменить композицию после открытия MAX?».",
+          "Общий адрес удалённого сервера — https://vargov.ru/api/mcp. Инструмент ask_brand возвращает справку. В локальной сборке из исходников Vargov MCP доступен max_plugin_guide. Подсказки помогают выполнить шаги в Max. Чат сам не устанавливает плагин и не редактирует вашу сцену.",
+          "Для отдельного FBX или IFC4 запросите экспорт через конфигуратор, указав размеры. Файл модели и установщик MZP выполняют разные задачи."
+        ]
+      },
+      "en": {
+        "title": "Get help in Claude and ChatGPT",
+        "steps": [
+          "With Vargov®Design connected, ask for the full 3ds Max plug-in guide or a specific step. To look up a model, give its exact article code, edition and optional preset number.",
+          "Try “How do I install the MZP?”, “Why can’t I pick the ceiling in 3ds Max?”, “Does my model support extra G4 lamps in the plug-in?” or “How do I edit the composition after reopening a MAX file?”.",
+          "The remote server is https://vargov.ru/api/mcp. Use ask_brand for help. In a local build from Vargov MCP source, use max_plugin_guide. The chat can guide you through Max. It does not install the plug-in or edit your scene.",
+          "For a separate FBX or IFC4 model, request a configurator export with dimensions. The MZP is an installer for the plug-in."
+        ]
+      }
+    }
+  ]
+}

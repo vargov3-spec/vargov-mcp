@@ -11,6 +11,8 @@ Attribution: **Vargov®Design**, https://vargov.ru
 |---|---|
 | `products.json` | `datasets/products.json` of the knowledge base (629 compositions, 8 languages) |
 | `guides-*.json` | [Public configuration and workflow guides](https://github.com/vargov3-spec/vargov-ai-kb/tree/main/datasets/configurator-guides) from the knowledge base |
+| max-plugin-guide.json | [Bilingual 3ds Max manual](integrations/3ds-max/) maintained by Vargov®Design |
+| max-plugin-index.json | [Public plug-in catalogue](https://vargov.ru/en/3ds-max) with edition and preset availability. Model files and installer terms are separate. |
 | `organization.jsonld` | `references/organization.jsonld` (schema.org Organization, Person, Store) |
 | `brand-facts.json` | `references/brand-facts.json` — optional, copied only when it exists |
 | `sketchfab-models.json` | `references/sketchfab-models.json` (code → published Sketchfab model) |
