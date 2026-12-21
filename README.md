@@ -12,7 +12,7 @@
 
 В локальной сборке из этой ветки после `npm ci` и `npm run build` запустите `node dist/index.js`. Инструмент `max_plugin_guide` принимает `topic`, `lang`, `code`, `edition` и `variant`. Для всех разделов передайте `{"topic":"all","lang":"ru"}`. Ресурс для чтения — `vargov://guides/3ds-max/ru`.
 
-**3ds Max 2020–2027 и Corona.** Поддержка версий 2026 и 2027 экспериментальная. [Скачать плагин Beta 8 · 389 МБ](https://github.com/vargov3-spec/vargov-mcp/releases/download/3ds-max-2020-2027-beta.8/Vargov-3D-Setup.zip) · [Инструкция](integrations/3ds-max/). Для перехода на Beta 8 один раз распакуйте ZIP и перетащите MZP во вьюпорт 3ds Max. Дальше полная версия обновляется автоматически.
+**3ds Max 2020–2027 и Corona.** Поддержка версий 2026 и 2027 экспериментальная. [Скачать плагин Beta 9 · 389 МБ](https://vargov.ru/models/3ds-max/beta.9/Vargov-3D-Setup.zip) · [Инструкция](integrations/3ds-max/). Загрузка с vargov.ru доступна без GitHub. Полная Beta 8 может обновиться до Beta 9 автоматически через GitHub. Если GitHub недоступен, у вас более ранняя версия или вы переходите с 3ddd Edition, установите полную Beta 9 вручную один раз.
 
 Кнопка **«Авторские композиции»** доступна для всех 449 артикулов. Она открывает встроенную галерею или, если есть отметка **3ddd**, подборку Vargov в браузере.
 
@@ -93,7 +93,7 @@ Connect Claude or ChatGPT to [Vargov®Design MCP](https://vargov.ru/api/mcp). As
 
 For the local source build, run `npm ci`, `npm run build` and `node dist/index.js`. The `max_plugin_guide` tool accepts `topic`, `lang`, `code`, `edition` and `variant`. For all sections use `{"topic":"all","lang":"en"}`. Read the same guide at `vargov://guides/3ds-max/en`.
 
-**3ds Max 2020–2027 and Corona.** Support for 2026 and 2027 is experimental. [Download the Beta 8 plug-in · 389 MB](https://github.com/vargov3-spec/vargov-mcp/releases/download/3ds-max-2020-2027-beta.8/Vargov-3D-Setup.zip) · [Installation guide](integrations/3ds-max/#english). To upgrade to Beta 8, extract the ZIP and drag the MZP into a 3ds Max viewport once. The full edition then updates automatically.
+**3ds Max 2020–2027 and Corona.** Support for 2026 and 2027 is experimental. [Download the Beta 9 plug-in · 389 MB](https://vargov.ru/models/3ds-max/beta.9/Vargov-3D-Setup.zip) · [Installation guide](integrations/3ds-max/#english). Download directly from vargov.ru without GitHub. Full Beta 8 can update to Beta 9 automatically through GitHub. If you cannot access GitHub, use an earlier version or are switching from the 3ddd Edition, install full Beta 9 manually once.
 
 The **Original compositions** button is available for all 449 products. It opens the built-in gallery or, when marked **3ddd**, the Vargov collection in your browser.
 
