@@ -1,24 +1,26 @@
-# Vargov®Design PRO · 3ds Max 2020–2027 · Beta 7
+# Vargov®Design PRO · 3ds Max 2020–2027 · Beta 8
 
 [Полная инструкция](GUIDE-RU.md) · [Complete manual](GUIDE-EN.md) · [Разбор ошибок](GUIDE-RU.md#troubleshooting) · [Troubleshooting](GUIDE-EN.md#troubleshooting)
 
-[Скачать · 296 МБ / Download · 296 MB](https://github.com/vargov3-spec/vargov-mcp/releases/download/3ds-max-2020-2027-beta.7/Vargov-3D-Setup.zip) · [English](#english)
+[Скачать · 389 МБ / Download · 389 MB](https://github.com/vargov3-spec/vargov-mcp/releases/download/3ds-max-2020-2027-beta.8/Vargov-3D-Setup.zip) · [English](#english)
 
 ## Установка и обновление
 
-Сохраните копию сцены. Завершите редактирование или выбор точки и закройте окно плагина. Распакуйте ZIP и перетащите **Vargov-3D-Setup.mzp** во вьюпорт 3ds Max. Можно обновить полную редакцию или перейти на неё с 3ddd Edition Beta 5 или 6.
+Для перехода с предыдущих версий один раз установите полную Beta 8 вручную. Сохраните копию сцены, завершите выбор точки или правку и закройте окно плагина. Распакуйте ZIP и перетащите Vargov-3D-Setup.mzp в окно проекции 3ds Max в том же профиле.
+
+При запуске полной Beta 8 плагин проверяет обновления в фоне. Если обновление загружено и его подпись проверена, оно устанавливается при следующем открытии плагина. Чтобы отключить автообновление, задайте переменную среды VARGOV3D_AUTOUPDATE=0 и перезапустите 3ds Max. В 3ddd Edition автообновления нет.
 
 Окно открывается сразу. В следующий раз нажмите **три оранжевых ромба на чёрном фоне** на главной панели. При первой установке кнопка добавляется в конец панели. При обновлении она остаётся на месте. Если значок сохранил старый вид, после сохранения сцены перезапустите Max. Команду **Vargov 3D** также можно найти через **X**.
 
-На большом мониторе окно открывается крупнее. Потяните за правый нижний угол, чтобы изменить размер окна вместе с текстом и иконками. Плагин запоминает размер при закрытии окна до выхода из 3ds Max.
+Версия указана в заголовке окна. Кнопка RU или EN переключает язык.
 
-![Окно Vargov 3D с размерами и 21 формой](dialog-ru.png)
+Для 340 настраиваемых артикулов доступны 995 вариантов размеров элементов. В 3ddd Edition Beta 6 доступны 449 артикулов, 21 форма и 2 370 авторских композиций. Выбор размеров ограничен, автоматическое количество элементов ограничено 144. Для вставки ссылки конфигуратора, полного выбора размеров и автоматических обновлений установите полную Beta 8.
 
 ## Как поставить композицию в сцене
 
-1. Введите нужный артикул и нажмите Enter. Загрузятся исходные размеры и форма.
+1. В полной Beta 8 в поле «Артикул» введите полный код с суффиксом или вставьте ссылку, скопированную в конфигураторе через «Поделиться конфигурацией». До выбора модели настройки и кнопки размещения недоступны. Параметры ссылки обрабатываются локально.
 2. Выберите один или несколько размеров элемента. Введите длину, ширину, высоту облака элементов и отступ от потолка в миллиметрах. Высота облака измеряется от верхней до нижней точки самих элементов. Отступ измеряется от плоскости потолка до самого верхнего элемента. Например, высота облака равна 950 мм, отступ равен 300 мм. Нижняя точка окажется в 1 250 мм от потолка.
-3. Выберите плотность «Воздушная», «Средняя» или «Насыщенная». Чтобы ввести количество модулей, нажмите «Настроить». Выберите одну из 21 формы. В разделе «Расположение элементов» задайте ориентацию и поворот.
+3. Выберите плотность и одну из 21 формы. В полной Beta 8 количество элементов рассчитывается по габаритам и плотности. Технический предел — 1 500 элементов. Вручную можно задать от 2 до 144 элементов. Если места мало, увеличьте габариты, уменьшите количество или выберите элементы меньшего размера.
 4. Нажмите **Выбрать точку на потолке**. Щёлкните по горизонтальной грани потолка или плоскости Plane сверху или снизу. Можно использовать 3D-привязку к объекту. Если промахнулись, окно настроек вернётся с подсказкой. Нажмите кнопку выбора ещё раз. Правая кнопка мыши или Esc отменяет выбор. В сцене без геометрии потолком служит горизонтальная рабочая сетка.
 5. Теперь разверните вид сбоку и измените высоту облака. Например, с отступом 600 мм уменьшите высоту с 2300 до 1200 мм. Верх останется на 600 мм ниже потолка, низ поднимется до 1800 мм от потолка. Меняйте числа с клавиатуры или тяните за подписи полей по горизонтали. С Shift шаг составляет 1 мм.
 6. Нажмите **Применить**, чтобы оставить результат в сцене. **Отменить** или закрытие окна до применения убирает новую композицию либо возвращает исходные параметры выбранной. Для повторного редактирования выделите одну деталь и нажмите **Изменить выбранную**. Поддерживаются композиции, созданные этой версией.
@@ -46,11 +48,11 @@
 
 Для каждого артикула использованы материалы Corona из авторской сцены. Для части поверхностей назначение определено по геометрии и отделке. Внешние файлы текстур и студийное окружение в поставку не входят. Рисунок поверхностей, цвет и блики могут отличаться от исходного рендера. При добавлении деталей, которых нет в исходной модели, используются материалы фурнитуры Vargov®Design.
 
-Каталог входит в ZIP и работает локально. Для обновления установите новый выпуск. В архиве есть только установщик и короткая инструкция. Файл MZP в корне этой папки на GitHub относится к более раннему выпуску.
+Каталог работает локально. Для установки используйте ZIP из ссылки выше. В этой папке на GitHub также остался MZP более раннего выпуска.
 
 Бесплатно для личных и коммерческих визуализаций, без перепродажи и передачи моделей отдельно. Поддержка — [info@vargov.ru](mailto:info@vargov.ru).
 
-### Совместимость и проверка
+### Совместимость и проверки предыдущего выпуска
 
 В отдельном профиле 3ds Max 2020.3 проверили исправленный выбор точки по горизонтальной плоскости, включая перевёрнутые нормали, промах и повторный запуск. Щелчки в окне Max задавали программно. Обновление с предыдущих версий проверили с имитацией профиля, интерфейс на двух языках — в Qt 5 и Qt 6.
 
@@ -64,9 +66,17 @@
 
 ## English
 
-Save a copy of your scene, finish editing or picking a point and close the plug-in window. Extract the ZIP and drag **Vargov-3D-Setup.mzp** into a 3ds Max viewport. The plug-in opens automatically. You can update the full edition or switch to it from 3ddd Edition Beta 5 or 6. Use the three diamonds on the main toolbar to reopen it.
+To upgrade from an earlier version, install full Beta 8 manually once. Save a copy of your scene, finish picking or editing and close the plug-in. Extract the ZIP and drag Vargov-3D-Setup.mzp into a 3ds Max viewport in the same profile.
 
-![Vargov 3D settings in 3ds Max](dialog-en.png)
+Full Beta 8 checks for updates in the background when you open the plug-in. After a signed update downloads and passes verification, it installs the next time you open the plug-in. To turn this off, set the environment variable VARGOV3D_AUTOUPDATE=0 and restart 3ds Max. The 3ddd Edition has no automatic updates.
+
+Use the three diamonds on the main toolbar to reopen the plug-in.
+
+The 340 adjustable products offer 995 element size options in total. The 3ddd Edition Beta 6 includes 449 products, 21 shapes and 2,370 designer compositions. It has fewer element sizes and an automatic limit of 144 elements. Install full Beta 8 to paste configurator links, access the full size range and receive automatic updates.
+
+In full Beta 8, enter the complete product code including any suffix in the product code field, or paste a link copied with “Share configuration” in the configurator. Settings and placement buttons become available once a valid model is selected. The plug-in processes the link locally.
+
+Full Beta 8 calculates the number of elements from the dimensions and density, up to a technical limit of 1,500. For a manual count, enter 2 to 144 elements. If space is tight, enlarge the zone, reduce the count or select smaller elements.
 
 Choose an article and click **Pick a point on the ceiling**. Adjust the settings in the viewport and click **Apply**. To edit an existing configurable composition, select a component in the scene and click **Edit selected**. If you miss the ceiling, the settings window returns with a hint. Click the pick button to try again. Press Esc or right-click to cancel.
 
@@ -89,7 +99,7 @@ Download the ZIP above for the latest catalogue. The standalone MZP in this GitH
 
 Free for personal and commercial visualizations. You may not resell or distribute the models separately. Support — [info@vargov.ru](mailto:info@vargov.ru).
 
-### Compatibility and testing
+### Compatibility and previous release tests
 
 We tested the point picker in a separate 3ds Max 2020.3 profile, including flipped normals, missed clicks and reopening the plug-in during placement. The tests used automated mouse input inside 3ds Max. We tested updates in simulated profiles and both interface languages in Qt 5 and Qt 6.
 
@@ -101,6 +111,6 @@ Support for 3ds Max 2026 and 2027 is experimental. For 3ds Max 2027, use a compa
 
 [Portable FBX importer](START.txt) · [MAXScript & Python](src/) · [Montserrat licence](src/fonts/OFL.txt)
 
-MZP SHA-256 `21e08d5ba300a7aeaf6619f89e097a5868ce0fffe1b43a15357c82662f1ab5bb`
+MZP SHA-256 `b765eb944aaf46689d4bcef45617dbc758fe846f1e349ae75aa3f1c366311a27`
 
-ZIP SHA-256 `0ceca529dc3d054f1350b151ffd948bc88c6ade9cb90f81f585dafbeb6e75a3d`
+ZIP SHA-256 `aed22e046bfab5fdb405390fc4f2cf452ce45802ddb0c403c51a8afc32cab1c2`

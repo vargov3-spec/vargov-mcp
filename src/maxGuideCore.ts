@@ -4,6 +4,7 @@ type Section = { id: string } & Record<Language, { title: string; steps: string[
 type Variant = { id: string; dimsMm: number[]; count: number; anchor: string; compact: boolean };
 type Item = {
   mode: 'adjustable' | 'ready' | 'authors' | 'catalog';
+  compactSettings?: { sizes?: string[]; dimsMm?: number[]; gapMm?: number; fixed?: string | null };
   sizes: string[]; g4: boolean; g4Sizes?: string[]; fixed: string | null;
   authors: number; compactAuthors: number; anchor: string | null;
   variants?: Variant[]; dimsMm?: number[]; count?: number; gapMm?: number;
@@ -30,7 +31,8 @@ export function maxGuide(manual: Manual, index: Record<string, Item>, lang: Lang
       return { code: /^LC\d{4}(?:-\d+)?$/.test(code) ? code : null, known: false,
         text: ru ? 'Проверьте полный артикул и его суффикс. Совпадения в каталоге нет.' : 'No match. Check the full code and its suffix.' };
     }
-    const { variants, ...item } = index[code];
+    const { variants, compactSettings, ...fullItem } = index[code];
+    const item = edition === '3ddd' && compactSettings ? { ...fullItem, ...compactSettings } : fullItem;
     const options = (variants || []).filter(v => edition === 'full' || v.compact);
     const layout = variant && options.find(v => v.id.toLowerCase() === variant.toLowerCase());
     const mode = ({
