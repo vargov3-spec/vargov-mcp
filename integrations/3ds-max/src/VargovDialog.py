@@ -167,6 +167,46 @@ class ShapeButton(W.QToolButton):
         painter.drawText(C.QRect(0,int(47*scale),self.width(),int(21*scale)),C.Qt.AlignCenter,self.text())
         painter.end()
 
+class AuthorButton(ShapeButton):
+    """Keep the first tile in place. Show an external destination before a click."""
+    external = False
+
+    def paintEvent(self,event):
+        option = W.QStyleOptionToolButton()
+        self.initStyleOption(option)
+        option.text, option.icon = '', G.QIcon()
+        p = W.QStylePainter(self)
+        p.drawComplexControl(W.QStyle.CC_ToolButton,option)
+        p.setRenderHint(G.QPainter.SmoothPixmapTransform)
+        p.setRenderHint(G.QPainter.Antialiasing)
+        s = self.height()/65.0
+        w = self.width()
+        if self.external:
+            p.save()
+            p.translate(w/2.0,18*s)
+            p.scale(s,s)
+            p.setPen(C.Qt.NoPen)
+            p.setBrush(G.QColor('#383838'))
+            p.drawRoundedRect(C.QRectF(-27,-11,54,22),4,4)
+            font = p.font()
+            font.setPixelSize(12)
+            font.setBold(True)
+            p.setFont(font)
+            p.setPen(G.QColor('#ffffff'))
+            p.drawText(C.QRect(-25,-11,36,22),C.Qt.AlignCenter,'3ddd')
+            p.setPen(G.QPen(G.QColor('#D28200'),1.6))
+            p.drawLine(11,4,19,-4)
+            p.drawLine(12,-4,19,-4)
+            p.drawLine(19,-4,19,3)
+            p.restore()
+        else:
+            image = self.picture if self.underMouse() or self.hasFocus() else self.muted
+            p.drawPixmap(C.QRectF((w-45*s)/2,2*s,45*s,32*s),image,C.QRectF(image.rect()))
+        p.setPen(G.QColor('#f4f4f4'))
+        for i,line in enumerate(self.text().split(' ',1)):
+            p.drawText(C.QRect(0,int((33+13*i)*s),w,int(16*s)),C.Qt.AlignCenter,line)
+        p.end()
+
 def normalize(text):
     t = text.strip().upper()
     if t.startswith('LC'):
@@ -250,6 +290,7 @@ class Dialog(W.QDialog):
             if variants:
                 self.authors[sku] = variants
         self.available = set(self.articles) | set(self.fixedScenes) | set(self.authors)
+        self.authorLinks = self.data.get('authorLinks',{})
         self.forms = self.data['forms']
         self.authorPlaced = None
         self.current = None
@@ -315,6 +356,11 @@ class Dialog(W.QDialog):
         self.readyPhoto.setAlignment(C.Qt.AlignCenter)
         self.readyPhoto.setSizePolicy(W.QSizePolicy.Ignored,W.QSizePolicy.Fixed)
         self.fixedStack.addWidget(self.readyPhoto)
+        self.fixedAuthors = W.QPushButton()
+        self.fixedAuthors.setAutoDefault(False)
+        self.fixedAuthors.setCursor(C.Qt.PointingHandCursor)
+        self.fixedAuthors.clicked.connect(self.openAuthors)
+        self.fixedStack.addWidget(self.fixedAuthors)
         self.thumbs = W.QWidget()
         self.thumbGrid = W.QGridLayout(self.thumbs)
         self.thumbGrid.setContentsMargins(0,0,0,0)
@@ -387,7 +433,7 @@ class Dialog(W.QDialog):
         self.title.toggled.connect(self.formTitle)
         self.tiles = W.QGridLayout(self.formsBody)
         self.hasGallery = None
-        self.authorButton = ShapeButton(G.QPixmap(os.path.join(folder,'forms','author.png')))
+        self.authorButton = AuthorButton(G.QPixmap(os.path.join(folder,'forms','author.png')))
         self.authorButton.setCursor(C.Qt.PointingHandCursor)
         self.authorButton.setSizePolicy(W.QSizePolicy.Ignored, W.QSizePolicy.Fixed)
         self.authorButton.clicked.connect(self.openAuthors)
@@ -644,8 +690,31 @@ class Dialog(W.QDialog):
         except Exception as exc:
             self.failed(exc)
 
+    def modelLink(self,sku):
+        if sku not in self.available or sku in self.authors:
+            return ''
+        url = self.authorLinks.get(sku,'')
+        prefix = 'https://3ddd.ru/users/vargov/models?'
+        series = 'order=relevance&subquery=%D1%81%D1%82%D0%B5%D1%80%D0%B6%D0%B5%D0%BD%D1%8C%20%D0%BF%D0%BE%D0%BB%D0%BE%D1%82%D0%BD%D0%BE'
+        if url == prefix+'tag='+sku.lower() or (sku in self.fixedScenes and url==prefix+series):
+            return url
+        return ''
+
     def openAuthors(self,*args):
-        self.authorAt(0)
+        if self.busy or self.authorPlaced:
+            return
+        sku = normalize(self.sku.text())
+        if sku in self.authors:
+            return self.authorAt(0)
+        link = self.modelLink(sku)
+        if not link:
+            return
+        # A public collection, never a file import or an automatic download.
+        url = C.QUrl.fromEncoded(link.encode('ascii'))
+        if not url.isValid() or not G.QDesktopServices.openUrl(url):
+            W.QMessageBox.warning(self,'3ddd',self.langText(
+                'Не удалось открыть 3ddd. Проверьте браузер по умолчанию.',
+                'Could not open 3ddd. Check your default browser.'))
 
     def authorAt(self,initial):
         sku = normalize(self.sku.text())
@@ -1029,7 +1098,7 @@ class Dialog(W.QDialog):
             field.setFixedHeight(px(26))
         for button in [self.authorButton]+self.buttons:
             button.setFixedHeight(px(65))
-        for b in self.options+[self.secondary,self.place]:
+        for b in self.options+[self.secondary,self.place,self.fixedAuthors]:
             b.setFixedHeight(px(34))
         for b in self.arrows:
             b.setFixedSize(px(38),px(26))
@@ -1061,7 +1130,7 @@ class Dialog(W.QDialog):
 
     def translate(self):
         self.paramsHeader.setText(self.langText('Параметры','Parameters'))
-        self.authorButton.setText(self.langText('Авторские','Originals'))
+        self.authorButton.setText(self.langText('Авторские композиции','Original compositions'))
         self.draft.setAccessibleName(self.langText('Текст заявки','Request text'))
         self.lang.setText(self.langText('EN','RU'))
         self.skuLabel.setText(self.langText('Артикул','Article'))
@@ -1139,7 +1208,7 @@ class Dialog(W.QDialog):
             self.secondary.setText(self.langText('Изменить выбранную','Edit selected'))
             sku=normalize(self.sku.text())
             if self.fixedMode() and sku not in self.fixedScenes:
-                self.place.setText(self.langText('Выбрать композицию','Choose a composition'))
+                self.place.setText(self.authorButton.text())
             else:
                 self.place.setText(self.pointLabel(self.fixedScenes.get(sku,{}).get('place')))
 
@@ -1185,9 +1254,18 @@ class Dialog(W.QDialog):
         self.fixedPreviews(sku if fixed and not hidden else None)
         for panel in (self.paramsHeader,self.poseHead):
             panel.parentWidget().setVisible(not hidden and not fixed)
-        self.title.parentWidget().setVisible(not hidden and (not fixed or (not fixedOnly and sku in self.authors)))
+        self.title.parentWidget().setVisible(not hidden and not fixed)
         self.quoteHead.parentWidget().setVisible(hidden or not fixedOnly)
-        show = sku in self.authors
+        link = self.modelLink(sku)
+        show = sku in self.authors or bool(link)
+        caption = self.authorButton.text()
+        if link:
+            caption += self.langText(' · Ленты на 3ddd',' · Ribbon series on 3ddd') if 'subquery=' in link else ' · 3ddd'
+        self.authorButton.external = bool(link)
+        self.authorButton.setAccessibleName(caption)
+        self.authorButton.update()
+        self.fixedAuthors.setVisible(sku in self.fixedScenes and show)
+        self.fixedAuthors.setText(caption+('  ↗' if link else ''))
         self.formTitle()
         if (show,fixed) == self.hasGallery:
             return

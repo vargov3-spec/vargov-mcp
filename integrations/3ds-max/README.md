@@ -1,10 +1,10 @@
-# Vargov®Design PRO · 3ds Max 2020–2027 · Beta
+# Vargov®Design PRO · 3ds Max 2020–2027 · Beta 6
 
-[Скачать · 296 МБ / Download · 296 MB](https://github.com/vargov3-spec/vargov-mcp/releases/download/3ds-max-2020-2027-beta.5/Vargov-3D-Setup.zip) · [English](#english)
+[Скачать · 296 МБ / Download · 296 MB](https://github.com/vargov3-spec/vargov-mcp/releases/download/3ds-max-2020-2027-beta.6/Vargov-3D-Setup.zip) · [English](#english)
 
 ## Установка и обновление
 
-Распакуйте ZIP и перетащите **Vargov-3D-Setup.mzp** во вьюпорт 3ds Max. Плагин установится автоматически.
+Сохраните копию сцены, распакуйте ZIP и перетащите **Vargov-3D-Setup.mzp** во вьюпорт 3ds Max. Плагин установится автоматически.
 
 Окно открывается сразу. В следующий раз нажмите **три оранжевых ромба на чёрном фоне** на главной панели. При первой установке кнопка добавляется в конец панели. При обновлении она остаётся на месте. Если значок сохранил старый вид, после сохранения сцены перезапустите Max. Команду **Vargov 3D** также можно найти через **X**.
 
@@ -29,7 +29,14 @@
 - Ещё 44 артикула вставляются в готовом виде. Для бра укажите точку на стене, для торшера — на опорной поверхности.
 - В галерее 2 512 авторских композиций для 213 артикулов. Из них 65 артикулов представлены только в галерее. Всего можно разместить 449 разных артикулов.
 
-Выберите **Авторские** или нажмите на миниатюру. Выберите вариант и укажите точку в сцене. Авторская расстановка фиксирована. **К параметрам** возвращает к выбору и сохраняет все размещённые композиции.
+### Авторские композиции
+
+Кнопка **«Авторские композиции»** доступна для всех 449 артикулов. У настраиваемых моделей она стоит первой в разделе «Форма композиции», у готовых — под фотографией.
+
+- Для 213 артикулов откроется встроенная галерея. Выберите миниатюру и укажите точку в сцене. Авторская расстановка фиксирована. **К параметрам** возвращает к выбору и сохраняет все размещённые композиции.
+- Если на кнопке есть отметка **3ddd ↗**, в браузере откроется подборка Vargov. Для 226 артикулов это подборка по артикулу, для 10 артикулов лент — общая подборка серии. Переход сохраняет сцену и параметры. Для доступа к 3ddd нужен интернет. Условия скачивания определяет площадка.
+
+### Размещение и материалы
 
 Для подвесных композиций выбирайте горизонтальный потолок. Плагин отклоняет наклонные поверхности, в том числе при 3D-привязке.
 
@@ -37,40 +44,61 @@
 
 Для каждого артикула использованы материалы Corona из авторской сцены. Для части поверхностей назначение определено по геометрии и отделке. Внешние файлы текстур и студийное окружение в поставку не входят. Рисунок поверхностей, цвет и блики могут отличаться от исходного рендера. При добавлении деталей, которых нет в исходной модели, используются материалы фурнитуры Vargov®Design.
 
-Каталог входит в ZIP и работает локально. Для обновления установите новый выпуск. В архиве есть только установщик и короткая инструкция. Файл MZP в корне этой папки на GitHub относится к предыдущему выпуску.
+Каталог входит в ZIP и работает локально. Для обновления установите новый выпуск. В архиве есть только установщик и короткая инструкция. Файл MZP в корне этой папки на GitHub относится к более раннему выпуску.
 
-В 3ds Max 2020.3 в отдельном профиле проверили установку MZP, размещение двух композиций по заданным точкам, изменение размеров, отмену правки, добавление G4 и тестовый рендер Corona. Для версий 2021–2027 проверили интерфейс в отдельных средах Qt. Полный запуск в этих версиях и ручной выбор точки мышью ещё предстоит проверить. Начните с тестовой сцены. Для монтажа используйте утверждённое ТЗ.
+Бесплатно для личных и коммерческих визуализаций, без перепродажи и передачи моделей отдельно. Поддержка — [info@vargov.ru](mailto:info@vargov.ru).
+
+### Совместимость и проверка
+
+Кнопку «Авторские композиции» в Beta 6 проверили в Qt 5 и Qt 6 с имитацией работы 3ds Max и перехватом переходов на 3ddd. В самом 3ds Max эту версию пока не проверяли.
+
+В предыдущих сборках в отдельном профиле 3ds Max 2020.3 проверили установку MZP, размещение двух композиций по заданным точкам, изменение размеров, отмену правки, добавление G4 и тестовый рендер Corona. Для версий 2021–2027 проверили интерфейс в отдельных средах Qt. Полный запуск в этих версиях и ручной выбор точки мышью ещё предстоит проверить. Начните с тестовой сцены. Для монтажа используйте утверждённое ТЗ.
+
+Поддержка 3ds Max 2026 и 2027 экспериментальная. Для 3ds Max 2027 установите сборку Corona для этой версии Max. [Chaos добавила поддержку в Corona 14 Update 1 Hotfix 2](https://forums.chaos.com/t/chaos-corona-14-update-1-hotfix-2-released-for-3ds-max/160584/1).
 
 ## Удаление из профиля
 
 Откройте плагин, нажмите **F11** для перехода в MAXScript Listener и выполните `Vargov3D_Uninstall()`. Подтвердите удаление и перезапустите Max. Уже размещённые объекты остаются в сценах.
 
-Поддержка 3ds Max 2026 и 2027 экспериментальная. Для 3ds Max 2027 установите сборку Corona для этой версии Max. [Chaos добавила поддержку в Corona 14 Update 1 Hotfix 2](https://forums.chaos.com/t/chaos-corona-14-update-1-hotfix-2-released-for-3ds-max/160584/1).
-
 ## English
 
-Extract the ZIP and drag **Vargov-3D-Setup.mzp** into a 3ds Max viewport. The plug-in opens automatically. Use the three diamonds on the main toolbar to reopen it.
+Save a copy of your scene, extract the ZIP and drag **Vargov-3D-Setup.mzp** into a 3ds Max viewport. The plug-in opens automatically. Use the three diamonds on the main toolbar to reopen it.
 
 ![Vargov 3D settings in 3ds Max](dialog-en.png)
 
 Choose an article and click **Pick a point on the ceiling**. Adjust the settings in the viewport and click **Apply**. To edit an existing configurable composition, select a component in the scene and click **Edit selected**.
 
-The offline catalogue includes 340 adjustable articles and 44 ready-made models. The **Originals** gallery contains 2,512 fixed compositions for 213 articles, including 65 articles available only through the gallery. There are 449 distinct articles in total.
+The offline catalogue includes 340 adjustable articles and 44 ready-made models. The built-in gallery contains 2,512 fixed compositions for 213 articles, including 65 articles available only through the gallery. There are 449 distinct articles in total.
 
-Select a thumbnail and pick a point on the ceiling, wall or supporting surface. Use a horizontal ceiling for pendants. The plug-in rejects sloped ceilings, including when using 3D object snaps. **Back to settings** keeps earlier placements in the scene. **Request a quote** prepares a draft for you to review and send.
+### Original compositions
+
+The **Original compositions** button is available for all 449 products. It appears first under **Composition shape** for adjustable models and below the photo for ready-made models.
+
+- For 213 products, the button opens the built-in gallery. Select a thumbnail and pick a point on the ceiling, wall or supporting surface.
+- A **3ddd ↗** label opens Vargov’s collection in your browser. There are individual collections for 226 products and a shared collection for 10 ribbon products. Your scene and settings stay unchanged. Access to 3ddd requires an internet connection. Downloads are subject to the platform’s terms.
+
+### Placement and materials
+
+Use a horizontal ceiling for pendants. The plug-in rejects sloped ceilings, including when using 3D object snaps. **Back to settings** keeps earlier placements in the scene. **Request a quote** prepares a draft for you to review and send.
 
 Each article uses Corona materials from its source scene. Some material assignments are inferred from geometry and finishes. External bitmaps and studio lighting are excluded. Surface patterns, colours and reflections may differ from the original render. Additional hardware uses Vargov®Design fittings.
 
-Download the ZIP above for the latest catalogue. The standalone MZP in this GitHub directory is the previous version.
+Download the ZIP above for the latest catalogue. The standalone MZP in this GitHub directory is from an earlier release.
 
-We tested MZP installation, placement of two compositions at scripted points, resizing, canceling edits, adding G4 lamps and a Corona test render in a separate 3ds Max 2020.3 profile. For 2021–2027 we tested the dialog in separate Qt environments. Native runs in those versions and manual point picking remain unverified. Start with a test scene. Use the approved specification for installation work.
+Free for personal and commercial visualizations. You may not resell or distribute the models separately. Support — [info@vargov.ru](mailto:info@vargov.ru).
+
+### Compatibility and testing
+
+We checked the Beta 6 **Original compositions** button in Qt 5 and Qt 6 using a simulated 3ds Max environment and capturing the 3ddd links. We have yet to test this build in 3ds Max itself.
+
+In earlier builds, we tested MZP installation, placement of two compositions at scripted points, resizing, canceling edits, adding G4 lamps and a Corona test render in a separate 3ds Max 2020.3 profile. For 2021–2027 we tested the dialog in separate Qt environments. Native runs in those versions and manual point picking remain unverified. Start with a test scene. Use the approved specification for installation work.
+
+Support for 3ds Max 2026 and 2027 is experimental. For 3ds Max 2027, use a compatible Corona build. [Support starts with Corona 14 Update 1 Hotfix 2](https://forums.chaos.com/t/chaos-corona-14-update-1-hotfix-2-released-for-3ds-max/160584/1).
 
 **Uninstall.** Open Vargov 3D, press **F11** for the MAXScript Listener and run `Vargov3D_Uninstall()`. Confirm removal and restart Max. Previously inserted compositions remain in their scenes.
 
 [Portable FBX importer](START.txt) · [MAXScript & Python](src/) · [Montserrat licence](src/fonts/OFL.txt)
 
-Support for 3ds Max 2026 and 2027 is experimental. For 3ds Max 2027, use a compatible Corona build. [Support starts with Corona 14 Update 1 Hotfix 2](https://forums.chaos.com/t/chaos-corona-14-update-1-hotfix-2-released-for-3ds-max/160584/1).
+MZP SHA-256 `21441d9d786f72f704477cace18417e3eeb64504119ee92ba2893f752cfc0a68`
 
-MZP SHA-256 `7b6f72c2838ecb31c08066b68b06f677c2bcc272e96a95407a0ee57122e15398`
-
-ZIP SHA-256 `08536273e448762c026788dfb72be8540f4ec416a528bcbc753ca5a83b993188`
+ZIP SHA-256 `36d917fe90b76e3c83d1d5c1f2c39347776c4e52ec8f7fb42c9e415574a704e8`
