@@ -2,7 +2,7 @@
 -- buildFn creates scene-local nodes only. It must not import/merge/reset the scene.
 -- Return every new root in an array. Nested nodes need not be listed.
 -- Model coordinates: millimetres, Z up. Supplied target: world coordinates in scene units.
-global VargovPlace2020
+global VargovPlace2020, VG3DPointMiss
 struct VargovPlacement2020 (
   -- World-space normals only. Allow numerical noise (0.01 mm per metre).
   -- Testing Z alone loses small slopes when a float rounds Z to 1.
@@ -13,7 +13,7 @@ struct VargovPlacement2020 (
   fn snappedCeiling obj p = (
     if obj==undefined or not (isValidNode obj) do return undefined
     if obj.isHidden or (superClassOf obj)!=GeometryClass do return undefined
-    local eps = units.decodeValue "0.1mm"
+    local eps = (units.decodeValue "1mm") * 0.1
     local delta = units.decodeValue "2mm"
     -- Verify the actual snapped object, including single-sided planes.
     for axis in #([0,0,1],[0,0,-1]) do (
@@ -47,31 +47,40 @@ struct VargovPlacement2020 (
     if best==undefined do return undefined
     if (levelNormal best.dir) then best.pos else undefined
   ),
+  -- pickPoint already gives us a point on the sight line. Projecting it
+  -- to a rounded device pixel and back may displace it in a scaled viewport.
+  fn pointRay p = (
+    local tm = inverse (getViewTM())
+    local forward = normalize (-tm.row3)
+    if not (viewport.IsPerspView()) do return (ray p forward)
+    local axis = p - tm.row4
+    local depth = dot axis forward
+    if (abs depth)<1.0e-8 do return undefined
+    if depth<0 do axis = -axis
+    ray tm.row4 (normalize axis)
+  ),
   fn pickCeiling russian:false = (
     if maxOps.isInNonInteractiveMode() do throw "A world point is required in batch mode."
     local hint = if russian then "Укажите точку на горизонтальном потолке. ПКМ или Esc для отмены." else "Pick a point on a horizontal ceiling. Right-click or Esc to cancel."
-    local retry = if russian then "Нужен горизонтальный потолок. Наклонные поверхности не поддерживаются. Укажите другую точку или нажмите Esc." else "A horizontal ceiling is required. Sloped surfaces are not supported. Pick another point or press Esc."
-    while true do (
-      displayTempPrompt hint 5000
-      local p = pickPoint snap:#3D prompt:("Vargov 3D | "+hint)
-      if (classOf p)!=Point3 do return undefined
-      if snapMode.active and snapMode.hit==true and snapMode.node!=undefined then (
-        -- Never fall through to geometry behind a rejected snap.
-        local pt = in coordsys world (snappedCeiling snapMode.node snapMode.worldHitPoint)
-        if pt!=undefined and (distance pt p)<(units.decodeValue "0.1mm") do return pt
-      ) else if geometry.count==0 then (
-        if (levelNormal (getCPTM()).row3) do return p
-      ) else (
-        -- Use the accepted click, not the cursor position after pickPoint returns.
-        -- Keep both transforms in device pixels, also on high-DPI displays.
-        gw.setTransform (matrix3 1)
-        local px = gw.wTransPoint p applyUIScaling:false
-        local viewRay = mapScreenToWorldRay [px.x,px.y] applyUIScaling:false
-        local target = in coordsys world (surfacePoint viewRay ortho:(viewport.IsPerspView()==false))
-        if target!=undefined do return target
-      )
-      hint = retry
+    -- One user action, one pick. Return to the existing dialog on a miss.
+    VG3DPointMiss=0
+    displayTempPrompt hint 5000
+    local p = in coordsys world (pickPoint snap:#3D prompt:("Vargov 3D | "+hint))
+    if (classOf p)!=Point3 do return undefined
+    if snapMode.active and snapMode.hit==true and snapMode.node!=undefined then (
+      -- Never fall through to geometry behind a rejected snap.
+      local pt = in coordsys world (snappedCeiling snapMode.node snapMode.worldHitPoint)
+      if pt!=undefined and (distance pt p)<((units.decodeValue "1mm") * 0.1) do return pt
+    ) else if geometry.count==0 then (
+      if (levelNormal (getCPTM()).row3) do return p
+    ) else (
+      local viewRay = in coordsys world (pointRay p)
+      if viewRay==undefined do (VG3DPointMiss=1; return undefined)
+      local target = in coordsys world (surfacePoint viewRay ortho:(viewport.IsPerspView()==false))
+      if target!=undefined do return target
     )
+    VG3DPointMiss=1
+    undefined
   ),
   fn insert buildFn anchorMM:[0,0,0] point:undefined label:"Vargov 3D" russian:false = (
     local target = if point==undefined then (pickCeiling russian:russian) else point

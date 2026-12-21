@@ -1,10 +1,10 @@
-# Vargov®Design PRO · 3ds Max 2020–2027 · Beta 6
+# Vargov®Design PRO · 3ds Max 2020–2027 · Beta 7
 
-[Скачать · 296 МБ / Download · 296 MB](https://github.com/vargov3-spec/vargov-mcp/releases/download/3ds-max-2020-2027-beta.6/Vargov-3D-Setup.zip) · [English](#english)
+[Скачать · 296 МБ / Download · 296 MB](https://github.com/vargov3-spec/vargov-mcp/releases/download/3ds-max-2020-2027-beta.7/Vargov-3D-Setup.zip) · [English](#english)
 
 ## Установка и обновление
 
-Сохраните копию сцены, распакуйте ZIP и перетащите **Vargov-3D-Setup.mzp** во вьюпорт 3ds Max. Плагин установится автоматически.
+Сохраните копию сцены. Завершите редактирование или выбор точки и закройте окно плагина. Распакуйте ZIP и перетащите **Vargov-3D-Setup.mzp** во вьюпорт 3ds Max. Можно обновить полную редакцию или перейти на неё с 3ddd Edition Beta 5 или 6.
 
 Окно открывается сразу. В следующий раз нажмите **три оранжевых ромба на чёрном фоне** на главной панели. При первой установке кнопка добавляется в конец панели. При обновлении она остаётся на месте. Если значок сохранил старый вид, после сохранения сцены перезапустите Max. Команду **Vargov 3D** также можно найти через **X**.
 
@@ -14,10 +14,10 @@
 
 ## Как поставить композицию в сцене
 
-1. Введите артикул, например **LC0630** или **630**, и нажмите Enter. Загрузятся исходные размеры и форма.
+1. Введите нужный артикул и нажмите Enter. Загрузятся исходные размеры и форма.
 2. Выберите один или несколько размеров элемента. Введите длину, ширину, высоту облака элементов и отступ от потолка в миллиметрах. Высота облака измеряется от верхней до нижней точки самих элементов. Отступ измеряется от плоскости потолка до самого верхнего элемента. Для LC0630 по умолчанию высота облака равна 950 мм, отступ равен 300 мм. Нижняя точка окажется в 1 250 мм от потолка.
 3. Выберите плотность «Воздушная», «Средняя» или «Насыщенная». Чтобы ввести количество модулей, нажмите «Настроить». Выберите одну из 21 формы. В разделе «Расположение элементов» задайте ориентацию и поворот.
-4. Нажмите **Выбрать точку на потолке**. Щёлкните по горизонтальной грани потолка или плоскости Plane сверху или снизу. Можно использовать 3D-привязку к объекту. Если промахнулись, укажите точку ещё раз. Правая кнопка мыши или Esc отменяет выбор. В сцене без геометрии потолком служит горизонтальная рабочая сетка.
+4. Нажмите **Выбрать точку на потолке**. Щёлкните по горизонтальной грани потолка или плоскости Plane сверху или снизу. Можно использовать 3D-привязку к объекту. Если промахнулись, окно настроек вернётся с подсказкой. Нажмите кнопку выбора ещё раз. Правая кнопка мыши или Esc отменяет выбор. В сцене без геометрии потолком служит горизонтальная рабочая сетка.
 5. Теперь разверните вид сбоку и измените высоту облака. Например, для LC0631 с отступом 600 мм уменьшите высоту с 2300 до 1200 мм. Верх останется на 600 мм ниже потолка, низ поднимется до 1800 мм от потолка. Меняйте числа с клавиатуры или тяните за подписи полей по горизонтали. С Shift шаг составляет 1 мм.
 6. Нажмите **Применить**, чтобы оставить результат в сцене. **Отменить** или закрытие окна до применения убирает новую композицию либо возвращает исходные параметры выбранной. Для повторного редактирования выделите одну деталь и нажмите **Изменить выбранную**. Поддерживаются композиции, созданные этой версией.
 
@@ -50,9 +50,9 @@
 
 ### Совместимость и проверка
 
-Кнопку «Авторские композиции» в Beta 6 проверили в Qt 5 и Qt 6 с имитацией работы 3ds Max и перехватом переходов на 3ddd. В самом 3ds Max эту версию пока не проверяли.
+В отдельном профиле 3ds Max 2020.3 проверили исправленный выбор точки по горизонтальной плоскости, включая перевёрнутые нормали, промах и повторный запуск. Щелчки в окне Max задавали программно. Обновление с предыдущих версий проверили с имитацией профиля, интерфейс на двух языках — в Qt 5 и Qt 6.
 
-В предыдущих сборках в отдельном профиле 3ds Max 2020.3 проверили установку MZP, размещение двух композиций по заданным точкам, изменение размеров, отмену правки, добавление G4 и тестовый рендер Corona. Для версий 2021–2027 проверили интерфейс в отдельных средах Qt. Полный запуск в этих версиях и ручной выбор точки мышью ещё предстоит проверить. Начните с тестовой сцены. Для монтажа используйте утверждённое ТЗ.
+На предыдущих сборках в 3ds Max 2020.3 проверили изменение размеров, отмену правки, добавление G4 и тестовый рендер Corona. В 3ds Max 2021–2027 полный цикл ещё не проверяли. Начните с тестовой сцены. Для монтажа используйте утверждённое ТЗ.
 
 Поддержка 3ds Max 2026 и 2027 экспериментальная. Для 3ds Max 2027 установите сборку Corona для этой версии Max. [Chaos добавила поддержку в Corona 14 Update 1 Hotfix 2](https://forums.chaos.com/t/chaos-corona-14-update-1-hotfix-2-released-for-3ds-max/160584/1).
 
@@ -62,11 +62,11 @@
 
 ## English
 
-Save a copy of your scene, extract the ZIP and drag **Vargov-3D-Setup.mzp** into a 3ds Max viewport. The plug-in opens automatically. Use the three diamonds on the main toolbar to reopen it.
+Save a copy of your scene, finish editing or picking a point and close the plug-in window. Extract the ZIP and drag **Vargov-3D-Setup.mzp** into a 3ds Max viewport. The plug-in opens automatically. You can update the full edition or switch to it from 3ddd Edition Beta 5 or 6. Use the three diamonds on the main toolbar to reopen it.
 
 ![Vargov 3D settings in 3ds Max](dialog-en.png)
 
-Choose an article and click **Pick a point on the ceiling**. Adjust the settings in the viewport and click **Apply**. To edit an existing configurable composition, select a component in the scene and click **Edit selected**.
+Choose an article and click **Pick a point on the ceiling**. Adjust the settings in the viewport and click **Apply**. To edit an existing configurable composition, select a component in the scene and click **Edit selected**. If you miss the ceiling, the settings window returns with a hint. Click the pick button to try again. Press Esc or right-click to cancel.
 
 The offline catalogue includes 340 adjustable articles and 44 ready-made models. The built-in gallery contains 2,512 fixed compositions for 213 articles, including 65 articles available only through the gallery. There are 449 distinct articles in total.
 
@@ -89,9 +89,9 @@ Free for personal and commercial visualizations. You may not resell or distribut
 
 ### Compatibility and testing
 
-We checked the Beta 6 **Original compositions** button in Qt 5 and Qt 6 using a simulated 3ds Max environment and capturing the 3ddd links. We have yet to test this build in 3ds Max itself.
+We tested the point picker in a separate 3ds Max 2020.3 profile, including flipped normals, missed clicks and reopening the plug-in during placement. The tests used automated mouse input inside 3ds Max. We tested updates in simulated profiles and both interface languages in Qt 5 and Qt 6.
 
-In earlier builds, we tested MZP installation, placement of two compositions at scripted points, resizing, canceling edits, adding G4 lamps and a Corona test render in a separate 3ds Max 2020.3 profile. For 2021–2027 we tested the dialog in separate Qt environments. Native runs in those versions and manual point picking remain unverified. Start with a test scene. Use the approved specification for installation work.
+Earlier builds were tested in 3ds Max 2020.3 for resizing, canceling edits, adding G4 lamps and a Corona render. We have yet to run end-to-end tests in 3ds Max 2021–2027. Start with a test scene. Use the approved specification for installation work.
 
 Support for 3ds Max 2026 and 2027 is experimental. For 3ds Max 2027, use a compatible Corona build. [Support starts with Corona 14 Update 1 Hotfix 2](https://forums.chaos.com/t/chaos-corona-14-update-1-hotfix-2-released-for-3ds-max/160584/1).
 
@@ -99,6 +99,6 @@ Support for 3ds Max 2026 and 2027 is experimental. For 3ds Max 2027, use a compa
 
 [Portable FBX importer](START.txt) · [MAXScript & Python](src/) · [Montserrat licence](src/fonts/OFL.txt)
 
-MZP SHA-256 `21441d9d786f72f704477cace18417e3eeb64504119ee92ba2893f752cfc0a68`
+MZP SHA-256 `21e08d5ba300a7aeaf6619f89e097a5868ce0fffe1b43a15357c82662f1ab5bb`
 
-ZIP SHA-256 `36d917fe90b76e3c83d1d5c1f2c39347776c4e52ec8f7fb42c9e415574a704e8`
+ZIP SHA-256 `0ceca529dc3d054f1350b151ffd948bc88c6ade9cb90f81f585dafbeb6e75a3d`

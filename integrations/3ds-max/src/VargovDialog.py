@@ -810,6 +810,7 @@ class Dialog(W.QDialog):
         self.timer.stop()
         self.busy = True
         result = 0
+        missed = False
         try:
             result = getattr(gallery,'exec')() if hasattr(gallery,'exec') else gallery.exec_()
             if not result or view.currentRow()<0:
@@ -841,6 +842,7 @@ class Dialog(W.QDialog):
             else:
                 self.status.hide()
                 result = 0
+                missed = self.pointFeedback()
         except Exception as exc:
             self.failed(exc)
         finally:
@@ -849,7 +851,7 @@ class Dialog(W.QDialog):
             self.show()
             self.raise_()
             self.activateWindow()
-            if self.editing or not result:
+            if self.editing or (not result and not missed):
                 self.changed()
 
     def pointLabel(self,anchor):
@@ -963,6 +965,8 @@ class Dialog(W.QDialog):
             self.hide()
             if self.session.rt.VG3DInsertReady(sku,self.fixedScenes[sku]['offset'],self.ru):
                 self.authorResult((sku,item))
+            else:
+                self.pointFeedback()
         except Exception as exc:
             self.failed(exc)
         finally:
@@ -1387,6 +1391,25 @@ class Dialog(W.QDialog):
         self.status.setText('   ·   '.join(messages))
         self.status.setVisible(bool(messages))
 
+    def pointFeedback(self):
+        miss = getattr(self.session.rt, 'VG3DPointMiss', 0)
+        if not miss:
+            return
+        self.timer.stop()
+        if miss == 2:
+            msg = self.langText('Щёлкните по вертикальной грани стены.',
+                                'Click a vertical wall face.')
+        elif miss == 3:
+            msg = self.langText('Щёлкните по горизонтальной грани пола.',
+                                'Click a horizontal floor face.')
+        else:
+            msg = self.langText('Выберите точку внутри горизонтальной грани потолка.',
+                                'Pick a point inside a horizontal ceiling face.')
+        self.status.setText(self.langText('Точка не выбрана. ', 'No point selected. ') + msg)
+        self.status.setToolTip(self.status.text())
+        self.status.show()
+        return True
+
     def failed(self,error):
         if self.editing and self.session.root is None:
             self.editing = False
@@ -1501,6 +1524,8 @@ class Dialog(W.QDialog):
                 self.editing = True
                 self.actionsText()
                 self.report(points)
+            else:
+                self.pointFeedback()
         except Exception as exc:
             self.failed(exc)
         finally:

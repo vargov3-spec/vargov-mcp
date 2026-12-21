@@ -1,6 +1,6 @@
 ﻿-- Configurator-ready models. Load after placement.ms and authored.ms.
 -- Like the gallery, these layouts are immutable. Only orient the whole wall light.
-global VG3DArchiveJob, VargovPlace2020, VG3DAuthoredActive, VG3DReadyBasis
+global VG3DArchiveJob, VargovPlace2020, VG3DAuthoredActive, VG3DReadyBasis, VG3DPointMiss
 
 fn VG3DReadyBuild = (
   local nodes=VG3DAuthoredActive.build()
@@ -42,22 +42,22 @@ fn VG3DReadyPick wall ru = (
   ) else (
     if ru then "Укажите точку на полу под торшером. ПКМ или Esc для отмены." else "Pick a point on the floor under the lamp. Right-click or Esc to cancel."
   )
-  while true do (
-    displayTempPrompt hint 5000
-    local p=pickPoint snap:#3D prompt:("Vargov 3D | "+hint)
-    if (classOf p)!=Point3 do return undefined
-    if geometry.count==0 do return #(p,undefined)
-    gw.setTransform (matrix3 1)
-    local px=gw.wTransPoint p applyUIScaling:false
-    local r=mapScreenToWorldRay [px.x,px.y] applyUIScaling:false
-    if wall then (
-      local hit=in coordsys world (VG3DReadyWallFace r ortho:(viewport.IsPerspView()==false))
-      if hit!=undefined do return hit
-    ) else (
-      local hitFloor=in coordsys world (VargovPlace2020.surfacePoint r ortho:(viewport.IsPerspView()==false))
-      if hitFloor!=undefined do return #(hitFloor,undefined)
-    )
+  VG3DPointMiss=0
+  displayTempPrompt hint 5000
+  local p=in coordsys world (pickPoint snap:#3D prompt:("Vargov 3D | "+hint))
+  if (classOf p)!=Point3 do return undefined
+  if geometry.count==0 do return #(p,undefined)
+  local r=in coordsys world (VargovPlace2020.pointRay p)
+  if r==undefined do (VG3DPointMiss=if wall then 2 else 3; return undefined)
+  if wall then (
+    local hit=in coordsys world (VG3DReadyWallFace r ortho:(viewport.IsPerspView()==false))
+    if hit!=undefined do return hit
+  ) else (
+    local hitFloor=in coordsys world (VargovPlace2020.surfacePoint r ortho:(viewport.IsPerspView()==false))
+    if hitFloor!=undefined do return #(hitFloor,undefined)
   )
+  VG3DPointMiss=if wall then 2 else 3
+  undefined
 )
 
 -- Anchors below are the measured contact faces in the original Max-space binary.
