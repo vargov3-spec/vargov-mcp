@@ -1,14 +1,14 @@
-# Vargov®Design PRO · 3ds Max 2020–2027 · Beta 10
+# Vargov®Design PRO · 3ds Max 2020–2027 · Beta 11
 
 [Полная инструкция](GUIDE-RU.md) · [Complete manual](GUIDE-EN.md) · [Разбор ошибок](GUIDE-RU.md#troubleshooting) · [Troubleshooting](GUIDE-EN.md#troubleshooting)
 
-[Скачать · 389 МБ / Download · 389 MB](https://vargov.ru/models/3ds-max/beta.10/Vargov-3D-Setup.zip) · [English](#english)
+[Скачать · 395 МБ / Download · 395 MB](https://vargov.ru/models/3ds-max/beta.11/Vargov-3D-Setup.zip) · [English](#english)
 
 ## Установка и обновление
 
 Скачайте ZIP с vargov.ru. Доступ к GitHub для этого не нужен. Установщик и встроенный каталог работают без интернета.
 
-Полная Beta 9 получает обновление до Beta 10 с vargov.ru, полная Beta 8 — через GitHub. Если обновление недоступно, у вас более ранняя версия или вы переходите с 3ddd Edition Beta 5, 6, 7 или 8, установите полную Beta 10 вручную. Сохраните копию сцены, завершите выбор точки или правку и закройте окно плагина. Распакуйте ZIP с vargov.ru и перетащите Vargov-3D-Setup.mzp в окно проекции 3ds Max в том же профиле. Удалять предыдущую версию не нужно.
+Полные версии Beta 9 и Beta 10 получают обновление до Beta 11 с vargov.ru. Полной Beta 8 нужен доступ к GitHub. Если обновление недоступно или вы переходите с 3ddd Edition Beta 5–9, установите полную Beta 11 вручную. Сохраните копию сцены, завершите выбор точки или редактирование и закройте окно плагина. Распакуйте ZIP с vargov.ru и перетащите Vargov-3D-Setup.mzp во вьюпорт 3ds Max в том же профиле. Удалять предыдущую версию не нужно.
 
 Начиная с полной Beta 9 плагин при открытии проверяет обновления в фоне на vargov.ru. Если сервер недоступен, плагин обращается к GitHub. Плагин скачивает совместимое обновление, проверяет подпись данных обновления и контрольные суммы ZIP и MZP. Установка проходит при следующем открытии плагина. Чтобы отключить автообновление, задайте переменную среды Windows VARGOV3D_AUTOUPDATE=0 и перезапустите 3ds Max. В 3ddd Edition автообновления нет.
 
@@ -16,13 +16,13 @@
 
 Версия указана в заголовке окна. Кнопка RU или EN переключает язык.
 
-В 3ddd Edition Beta 8 доступны 449 артикулов, 21 форма и 2 370 авторских композиций. У 340 настраиваемых артикулов в обеих редакциях одинаковый выбор размеров элементов — всего 995 вариантов. Ссылки конфигуратора и автоматические обновления поддерживает полная Beta 10. Для обновления 3ddd Edition скачайте новый архив на площадке и установите его вручную.
+В 3ddd Edition Beta 9 доступны 449 артикулов, 21 форма и 2 370 авторских композиций. У 340 настраиваемых артикулов в обеих редакциях одинаковый выбор размеров элементов — всего 995 вариантов. Ссылки конфигуратора и автоматические обновления поддерживает полная Beta 11. Для обновления 3ddd Edition скачайте новый архив на площадке и установите его вручную.
 
 ## Как поставить композицию в сцене
 
-1. Сохраните копию сцены. Создайте горизонтальную плоскость Plane на высоте потолка и откройте Vargov 3D. Нажмите на поле «Артикул». В этом же поле введите часть кода, чтобы сузить список. Для выбора щёлкните по нужной строке. С клавиатуры перемещайтесь по списку стрелками ↑ и ↓, затем нажмите Enter. Esc закрывает список. Настройки и размещение станут доступны после выбора модели. В полной Beta 10 сюда также можно вставить ссылку из меню «Поделиться конфигурацией» на vargov.design. Плагин обработает её локально.
+1. Сохраните копию сцены и откройте Vargov 3D. Начните вводить код в поле «Артикул» или нажмите стрелку справа, чтобы открыть список. Выберите строку мышью или стрелками ↑ и ↓ и нажмите Enter. Esc закрывает список. После выбора модели откроются доступные настройки. В полной Beta 11 сюда можно вставить ссылку из меню «Поделиться конфигурацией» на vargov.design. Плагин обработает её локально.
 2. Выберите один или несколько размеров элемента. Введите длину, ширину, высоту облака элементов и отступ от потолка в миллиметрах. Высота облака измеряется от верхней до нижней точки самих элементов. Отступ измеряется от плоскости потолка до самого верхнего элемента. Например, высота облака равна 950 мм, отступ равен 300 мм. Нижняя точка окажется в 1 250 мм от потолка.
-3. Откройте «Форма композиции» и выберите форму по значку. На панели по-прежнему 21 форма. Порядок значков не изменился. Векторные значки остаются чёткими при масштабировании окна. Изменения настраиваемой композиции видны в окне проекции. Для новой композиции количество элементов зависит от габаритов и плотности. В режиме «Настроить» в полной Beta 10 можно указать от 1 до 1 500 элементов, в 3ddd Edition Beta 8 — от 2 до 1 500. Для композиций из старых версий могут сохраниться прежние ограничения. Если места мало, увеличьте габариты, уменьшите количество или выберите элементы меньшего размера.
+3. Откройте «Форма композиции» и выберите форму по значку. На панели по-прежнему 21 форма. Порядок значков не изменился. Векторные значки остаются чёткими при масштабировании окна. Изменения настраиваемой композиции видны в окне проекции. Для новой композиции количество элементов зависит от габаритов и плотности. В режиме «Настроить» в полной Beta 11 можно указать от 1 до 1 500 элементов, в 3ddd Edition Beta 9 — от 2 до 1 500. Для композиций из старых версий могут сохраниться прежние ограничения. Если места мало, увеличьте габариты, уменьшите количество или выберите элементы меньшего размера.
 4. Нажмите **Выбрать точку на потолке**. Щёлкните по горизонтальной грани потолка или плоскости Plane сверху или снизу. Можно использовать 3D-привязку к объекту. Если промахнулись, окно настроек вернётся с подсказкой. Нажмите кнопку выбора ещё раз. Правая кнопка мыши или Esc отменяет выбор. В сцене без геометрии потолком служит горизонтальная рабочая сетка.
 5. Теперь разверните вид сбоку и измените высоту облака. Например, с отступом 600 мм уменьшите высоту с 2300 до 1200 мм. Верх останется на 600 мм ниже потолка, низ поднимется до 1800 мм от потолка. Меняйте числа с клавиатуры или тяните за подписи полей по горизонтали. С Shift шаг составляет 1 мм.
 6. Нажмите **Применить**, чтобы оставить результат в сцене. **Отменить** или закрытие окна до применения убирает новую композицию либо возвращает исходные параметры выбранной. Для повторного редактирования выделите одну деталь и нажмите **Изменить выбранную**. Поддерживаются композиции, созданные этой версией.
@@ -44,11 +44,11 @@
 
 ### Размещение и материалы
 
-Для подвесных композиций выбирайте горизонтальный потолок. Плагин отклоняет наклонные поверхности, в том числе при 3D-привязке.
+Для подвесных композиций выбирайте горизонтальный потолок. Для бра выберите точку на ровной вертикальной стене под углом 90° к полу. Для напольной модели выберите горизонтальный пол, для настольной — горизонтальную опорную поверхность. Наклонные плоскости не поддерживаются.
 
 В разделе **Узнать стоимость** выберите Telegram, WhatsApp, MAX или почту. Проверьте текст перед отправкой. В MAX вставьте его из буфера обмена.
 
-Для каждого артикула использованы материалы Corona из авторской сцены. Для части поверхностей назначение определено по геометрии и отделке. Внешние файлы текстур и студийное окружение в поставку не входят. Рисунок поверхностей, цвет и блики могут отличаться от исходного рендера. При добавлении деталей, которых нет в исходной модели, используются материалы фурнитуры Vargov®Design.
+Плагин назначает деталям материалы Corona из авторских сцен. Если исходный материал недоступен, для некоторых деталей используются базовые настройки стекла, керамики или металла. В ZIP входит часть карт материалов. Отделка, цвет и отражения могут отличаться от исходного рендера. Чтобы проверить материал, выберите деталь пипеткой в редакторе материалов 3ds Max. Если появляется Missing DLL или материалов нет, проверьте совместимость установленной Corona с вашей версией 3ds Max.
 
 Каталог работает локально. Для установки используйте ZIP из ссылки выше. В этой папке на GitHub также остался MZP более раннего выпуска.
 
@@ -70,17 +70,17 @@
 
 You can download the ZIP from vargov.ru without GitHub. Once downloaded, the installer and built-in catalogue work offline.
 
-Full Beta 9 gets the Beta 10 update from vargov.ru. Full Beta 8 uses GitHub. Install full Beta 10 manually if the update is unavailable, if you have an earlier version or if you are switching from 3ddd Edition Beta 5, 6, 7 or 8. Save a copy of your scene, finish picking or editing and close the plug-in window. Extract the ZIP from vargov.ru and drag Vargov-3D-Setup.mzp into a 3ds Max viewport in the same profile. You can leave the previous version in place.
+Full Beta 9 and Beta 10 get the Beta 11 update from vargov.ru. Full Beta 8 needs access to GitHub. If the update is unavailable or you are switching from 3ddd Edition Beta 5–9, install Full Beta 11 manually. Save a copy of your scene, finish picking or editing and close the plug-in window. Extract the ZIP from vargov.ru and drag Vargov-3D-Setup.mzp into a 3ds Max viewport in the same profile. You can keep the previous installation in place.
 
 Starting with full Beta 9, the plug-in checks vargov.ru for updates in the background when you open it. If the server is unavailable, the plug-in tries GitHub. It downloads a compatible update, verifies the signature on the update metadata and checks the ZIP and MZP checksums. The update installs the next time you open the plug-in. To disable automatic updates, set the Windows environment variable VARGOV3D_AUTOUPDATE=0 and restart 3ds Max. The 3ddd Edition has no automatic updates.
 
 Use the three diamonds on the main toolbar to reopen the plug-in.
 
-The 3ddd Edition Beta 8 includes 449 products, 21 shapes and 2,370 designer compositions. Both editions offer the same 995 element size options across 340 adjustable products. Full Beta 10 supports configurator links and automatic updates. To update the 3ddd Edition, download the new archive from the marketplace and install it manually.
+The 3ddd Edition Beta 9 includes 449 products, 21 shapes and 2,370 designer compositions. Both editions offer the same 995 element size options across 340 adjustable products. Full Beta 11 supports configurator links and automatic updates. To update the 3ddd Edition, download the new archive from the marketplace and install it manually.
 
-Save a copy of the scene. Create a horizontal Plane at ceiling height and open Vargov 3D. Click the “Article” field to open the list. Type part of a code in the same field to filter it. Click a result or use the up and down arrow keys and press Enter. Esc closes the list. Settings and placement controls become available once you select a model. In full Beta 10 you can also paste a link from “Share configuration” on vargov.design into this field. The plug-in processes it locally.
+Save a copy of the scene and open Vargov 3D. Start typing a code in the Article field or click the arrow on the right to open the list. Click a result or use the up and down arrow keys and press Enter. Esc closes the list. Selecting a model reveals its settings. In Full Beta 11 you can also paste a link from Share configuration on vargov.design into this field. The plug-in processes it locally.
 
-Open “Composition shape” and select a shape by its icon. All 21 shapes keep their familiar order. The vector icons stay sharp as the interface scales. Adjustable compositions update in the viewport. For a new composition, dimensions and density determine the number of elements. In custom mode, full Beta 10 accepts 1 to 1,500 elements and 3ddd Edition Beta 8 accepts 2 to 1,500. Earlier compositions may retain their original limits. If space is tight, enlarge the zone, reduce the count or use smaller elements.
+Open “Composition shape” and select a shape by its icon. All 21 shapes keep their familiar order. The vector icons stay sharp as the interface scales. Adjustable compositions update in the viewport. For a new composition, dimensions and density determine the number of elements. In custom mode, full Beta 11 accepts 1 to 1,500 elements and 3ddd Edition Beta 9 accepts 2 to 1,500. Earlier compositions may retain their original limits. If space is tight, enlarge the zone, reduce the count or use smaller elements.
 
 Choose an article and click **Pick a point on the ceiling**. Adjust the settings in the viewport and click **Apply**. To edit an existing configurable composition, select a component in the scene and click **Edit selected**. If you miss the ceiling, the settings window returns with a hint. Click the pick button to try again. Press Esc or right-click to cancel.
 
@@ -95,9 +95,9 @@ When a gallery is available, click “Original compositions”. In the “Compos
 
 ### Placement and materials
 
-Use a horizontal ceiling for pendants. The plug-in rejects sloped ceilings, including when using 3D object snaps. **Back to settings** keeps earlier placements in the scene. **Request a quote** prepares a draft for you to review and send.
+Use a horizontal ceiling for pendants. For a wall light, pick a point on a flat vertical wall at 90° to the floor. Use a level floor for a floor lamp and a level support surface for a table lamp. Sloping surfaces are unsupported. **Back to settings** keeps earlier placements in the scene. **Request a quote** prepares a draft for you to review and send.
 
-Each article uses Corona materials from its source scene. Some material assignments are inferred from geometry and finishes. External bitmaps and studio lighting are excluded. Surface patterns, colours and reflections may differ from the original render. Additional hardware uses Vargov®Design fittings.
+The plug-in assigns Corona materials from the original design scenes. If a source material is unavailable, some parts use basic glass, ceramic or metal settings. The ZIP includes a selection of material maps. Finishes, colours and reflections may differ from the original render. To inspect a material, use Pick Material from Object in the 3ds Max Material Editor and click the part. If you see Missing DLL or materials are missing, check that Corona is installed for your version of 3ds Max.
 
 Download the ZIP above for the latest catalogue. The standalone MZP in this GitHub directory is from an earlier release.
 
@@ -117,6 +117,6 @@ Support for 3ds Max 2026 and 2027 is experimental. For 3ds Max 2027, use a compa
 
 [Данные для автообновления / Update metadata](https://vargov.ru/models/3ds-max/Vargov-3D-Update.json)
 
-MZP SHA-256 `465d33cd05fd38dd2454405521db52192bed4243b643ef1ac89c826b27bb1e09`
+MZP SHA-256 `7d2e431f9ca739f7a8c6cbfbb3cd46b53fe2ff673b0f76287ecce7472538a485`
 
-ZIP SHA-256 `e0fd29f9438e907e0152197e3708f4b89d8306bf49938b082a78015add0c4f0b`
+ZIP SHA-256 `8a0a743091300f64f5d9ca208be886f623ac7a5e78a8d0210dd2b6ca15b38888`
