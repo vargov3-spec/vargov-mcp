@@ -1,14 +1,14 @@
-# Vargov®Design PRO · 3ds Max 2020–2027 · Beta 11
+# Vargov®Design PRO · 3ds Max 2020–2027 · Beta 12
 
 [Полная инструкция](GUIDE-RU.md) · [Complete manual](GUIDE-EN.md) · [Разбор ошибок](GUIDE-RU.md#troubleshooting) · [Troubleshooting](GUIDE-EN.md#troubleshooting)
 
-[Скачать · 395 МБ / Download · 395 MB](https://vargov.ru/models/3ds-max/beta.11/Vargov-3D-Setup.zip) · [English](#english)
+[Скачать · 419 МБ / Download · 419 MB](https://vargov.ru/models/3ds-max/beta.12/Vargov-3D-Setup.zip) · [English](#english)
 
 ## Установка и обновление
 
 Скачайте ZIP с vargov.ru. Доступ к GitHub для этого не нужен. Установщик и встроенный каталог работают без интернета.
 
-Если у вас 3ddd Edition Beta 8 или более ранняя редакция с площадки, установите Beta 11 вручную один раз. Полные версии Beta 9 и Beta 10 получают обновления с vargov.ru, полной Beta 8 нужен доступ к GitHub. Для ручной установки сохраните копию сцены, завершите выбор точки или редактирование и закройте окно плагина. Распакуйте ZIP с vargov.ru и перетащите Vargov-3D-Setup.mzp во вьюпорт 3ds Max в том же профиле. Удалять предыдущую версию не нужно.
+Если у вас 3ddd Edition Beta 8 или более ранняя редакция с площадки, установите Beta 12 вручную. Полные версии Beta 9–11 получают обновления с vargov.ru. Для полной Beta 8 нужен доступ к GitHub. Перед ручной установкой сохраните копию сцены, завершите размещение или редактирование и закройте окно плагина. Распакуйте ZIP с vargov.ru и перетащите Vargov-3D-Setup.mzp во вьюпорт 3ds Max в том же профиле. Удалять предыдущую версию не нужно.
 
 В стартовой версии Full Beta 11 с 3ddd обновления включены по умолчанию. При открытии плагин проверяет обновления в фоне на vargov.ru. Если сервер недоступен, плагин обращается к GitHub. Он проверяет подпись данных обновления и контрольные суммы ZIP и MZP. После загрузки закройте и снова откройте окно плагина. Первое успешное обновление бесплатно расширит галерею с 1 200 до 2 512 композиций. Без подключения останется доступен установленный набор. Чтобы отключить автообновление, задайте переменную среды Windows VARGOV3D_AUTOUPDATE=0 и перезапустите 3ds Max.
 
@@ -16,31 +16,45 @@
 
 Версия указана в заголовке окна. Кнопка RU или EN переключает язык.
 
-На 3ddd и 3dsky доступен стартовый установщик Full Beta 11. Сразу доступны все 449 артикулов, 21 форма, 995 вариантов размеров для 340 настраиваемых артикулов, импорт ссылок из конфигуратора, материалы и текстуры. В стартовой галерее 1 200 авторских композиций для 213 артикулов. При первом успешном автообновлении плагин бесплатно устанавливает полный пакет с vargov.ru. В галерее становится 2 512 композиций.
+Стартовый установщик Full Beta 11 на 3ddd и 3dsky включает все 449 артикулов, 21 форму и 1 200 авторских композиций для 213 артикулов. Сначала он автоматически обновляется до полной Beta 11 с 2 512 композициями. Следующее обновление добавляет инструменты Beta 12. Чтобы сразу получить Beta 12, установите полный пакет с vargov.ru поверх стартового.
 
 ## Как поставить композицию в сцене
 
-1. Сохраните копию сцены и откройте Vargov 3D. Начните вводить код в поле «Артикул» или нажмите стрелку справа, чтобы открыть список. Выберите строку мышью или стрелками ↑ и ↓ и нажмите Enter. Esc закрывает список. После выбора модели откроются доступные настройки. В Beta 11, включая стартовую установку с 3ddd, сюда можно вставить ссылку из меню «Поделиться конфигурацией» на vargov.design. Плагин обработает её локально.
+1. Сохраните копию сцены и откройте Vargov 3D. Введите код в поле «Артикул» или откройте «Инструменты PRO» и выберите модель в каталоге с фотографиями. Чтобы разместить новую композицию по ссылке, вставьте в поле «Артикул» ссылку, полученную через «Поделиться конфигурацией». Плагин обработает её локально.
 2. Выберите один или несколько размеров элемента. Введите длину, ширину, высоту облака элементов и отступ от потолка в миллиметрах. Высота облака измеряется от верхней до нижней точки самих элементов. Отступ измеряется от плоскости потолка до самого верхнего элемента. Например, высота облака равна 950 мм, отступ равен 300 мм. Нижняя точка окажется в 1 250 мм от потолка.
-3. Откройте «Форма композиции» и выберите форму по значку. На панели по-прежнему 21 форма. Порядок значков не изменился. Векторные значки остаются чёткими при масштабировании окна. Изменения настраиваемой композиции видны в окне проекции. Для новой композиции количество элементов зависит от габаритов и плотности. В режиме «Настроить» в Beta 11 можно задать от 1 до 1 500 элементов, в том числе сразу после установки с 3ddd. Для композиций из старых версий могут сохраниться прежние ограничения. Если места мало, увеличьте габариты, уменьшите количество или выберите элементы меньшего размера.
+3. Выберите форму по значку в разделе «Форма композиции». Для новой композиции количество элементов зависит от габаритов и плотности. В режиме «Настроить» можно задать от 1 до 1 500 элементов. Этот диапазон доступен в полной Beta 12 и в стартовом пакете Full Beta 11 с 3ddd. Для старых сцен могут действовать прежние ограничения. Если места мало, увеличьте габариты, уменьшите количество или выберите элементы меньшего размера.
 4. Нажмите **Выбрать точку на потолке**. Щёлкните по горизонтальной грани потолка или плоскости Plane сверху или снизу. Можно использовать 3D-привязку к объекту. Если промахнулись, окно настроек вернётся с подсказкой. Нажмите кнопку выбора ещё раз. Правая кнопка мыши или Esc отменяет выбор. В сцене без геометрии потолком служит горизонтальная рабочая сетка.
 5. Теперь разверните вид сбоку и измените высоту облака. Например, с отступом 600 мм уменьшите высоту с 2300 до 1200 мм. Верх останется на 600 мм ниже потолка, низ поднимется до 1800 мм от потолка. Меняйте числа с клавиатуры или тяните за подписи полей по горизонтали. С Shift шаг составляет 1 мм.
 6. Нажмите **Применить**, чтобы оставить результат в сцене. **Отменить** или закрытие окна до применения убирает новую композицию либо возвращает исходные параметры выбранной. Для повторного редактирования выделите одну деталь и нажмите **Изменить выбранную**. Поддерживаются композиции, созданные этой версией.
 
 Сохраняйте копию сцены до начала работы. Изменения записываются в историю отмены Max по шагам. При смене состава модули создаются заново, ручная правка отдельных деталей и материалов может потеряться. Сначала закончите настройку в плагине. Если использовали Ctrl+Z, выберите композицию заново.
 
+### Что нового в Beta 12 и как открыть Инструменты PRO
+
+Разверните «Инструменты» со значком PRO в основном окне. Все функции уже входят в полный установщик Beta 12. Оплата и отдельная загрузка инструментов не нужны.
+
+В «Каталоге Vargov®Design» ищите по артикулу, названию и фильтрам или нажмите «По фото». Можно перетащить снимок в окно для подбора похожих моделей. Звёздочка добавляет модель в «Избранное». Последние выбранные модели находятся во вкладке «Недавние».
+
+Чтобы попробовать другой артикул, выделите настраиваемую композицию, нажмите «Заменить модель» и выберите настраиваемую модель. Проверьте размеры элементов и дополнительные G4. Кнопка «Вариант композиции» меняет расстановку элементов с сохранением артикула, формы и габаритов. Для изменения существующей композиции сначала нажмите «Изменить выбранную», а после проверки нажмите «Применить».
+
+В том же разделе можно разместить подвес над объектом, открыть расстановку в конфигураторе, применить ссылку и сохранить спецификацию в PDF. Переключатели видимости всегда доступны внизу окна.
+
+Для уже размещённой композиции сначала выделите её деталь или центральный кубик и нажмите «Изменить выбранную». Затем в «Параметрах» включите «Добавить диоды в композицию», задайте число G4, проверьте результат во вьюпорте и нажмите «Применить». Если внизу видна кнопка «Изменить выбранную», число в панели относится к следующему размещению.
+
+[Как разместить подвес над столом или островом](GUIDE-RU.md#placement) · [Как перенести расстановку между конфигуратором и 3ds Max](GUIDE-RU.md#links) · [Видимость во вьюпорте и центральный кубик](GUIDE-RU.md#viewport) · [Как сохранить спецификацию проекта в PDF](GUIDE-RU.md#pdf)
+
 ### Каталог конфигуратора
 
 - Для 340 артикулов можно изменять размеры, форму и плотность в сцене.
 - Ещё 44 артикула вставляются в готовом виде. Для бра укажите точку на стене, для торшера — на опорной поверхности.
-- В галерее 2 512 авторских композиций для 213 артикулов. Из них 65 артикулов представлены только в галерее. Всего можно разместить 449 разных артикулов.
+- В галерее 2 512 авторских композиций для 214 артикулов. Из них 65 артикулов представлены только в галерее. Всего можно разместить 449 разных артикулов.
 
 ### Авторские композиции
 
 Если для модели доступна галерея, нажмите «Авторские композиции». В разделе «Форма композиции» эта плитка занимает ширину трёх обычных ячеек. У готовой модели ищите её под фотографией. Если идёт редактирование, сначала сохраните или отмените текущие изменения.
 
-- Для 213 артикулов откроется встроенная галерея. Выберите миниатюру и укажите точку в сцене. Авторская расстановка фиксирована. **К параметрам** возвращает к выбору и сохраняет все размещённые композиции.
-- Если на кнопке есть отметка **3ddd ↗**, в браузере откроется подборка Vargov. Для 226 артикулов это подборка по артикулу, для 10 артикулов лент — общая подборка серии. Переход сохраняет сцену и параметры. Для доступа к 3ddd нужен интернет. Условия скачивания определяет площадка.
+- Для 214 артикулов откроется встроенная галерея. Выберите миниатюру и укажите точку в сцене. Авторская расстановка фиксирована. **К параметрам** возвращает к выбору и сохраняет все размещённые композиции.
+- Если у артикула нет встроенных вариантов, кнопка «3ddd ↗» открывает подборку на площадке. Условия скачивания определяет площадка.
 
 ### Размещение и материалы
 
@@ -48,7 +62,7 @@
 
 В разделе **Узнать стоимость** выберите Telegram, WhatsApp, MAX или почту. Проверьте текст перед отправкой. В MAX вставьте его из буфера обмена.
 
-Плагин назначает деталям материалы Corona из авторских сцен. Если исходный материал недоступен, для некоторых деталей используются базовые настройки стекла, керамики или металла. В ZIP входит часть карт материалов. Отделка, цвет и отражения могут отличаться от исходного рендера. Чтобы проверить материал, выберите деталь пипеткой в редакторе материалов 3ds Max. Если появляется Missing DLL или материалов нет, проверьте совместимость установленной Corona с вашей версией 3ds Max.
+В полной Beta 12 материалы Corona для новых композиций автономны. Вместо внешних растровых текстур используются встроенные карты 3ds Max. Для тросов, проводов и потолочных креплений заданы общие материалы, для светящихся деталей используется CoronaLightMtl. Старые сцены автоматически не пересобираются. Для изменения отделки или яркости выберите материал детали пипеткой в редакторе материалов 3ds Max. Рисунок процедурных карт и отражения могут отличаться от авторского рендера. При сообщении Missing DLL проверьте совместимость Corona и 3ds Max.
 
 Каталог работает локально. Для установки используйте ZIP из ссылки выше. В этой папке на GitHub также остался MZP более раннего выпуска.
 
@@ -70,34 +84,48 @@
 
 You can download the ZIP from vargov.ru without GitHub. Once downloaded, the installer and built-in catalogue work offline.
 
-If you have 3ddd Edition Beta 8 or an earlier marketplace edition, install Beta 11 manually once. Full Beta 9 and Beta 10 get updates from vargov.ru. Full Beta 8 needs GitHub access. For manual installation, save a copy of the scene, finish picking or editing and close the plug-in window. Extract the ZIP from vargov.ru and drag Vargov-3D-Setup.mzp into a 3ds Max viewport in the same profile. You can keep the previous installation in place.
+If you have 3ddd Edition Beta 8 or an earlier marketplace edition, install Beta 12 manually. Full Beta 9–11 receive updates from vargov.ru. Full Beta 8 needs GitHub access. For a manual update, save a copy of the scene, finish placement or editing, and close the plug-in window. Extract the ZIP from vargov.ru and drag Vargov-3D-Setup.mzp into a 3ds Max viewport in the same profile. You can leave the previous installation in place.
 
 Automatic updates are enabled by default in the Full Beta 11 starter from 3ddd. When you open the plug-in, it checks vargov.ru in the background and tries GitHub if the server is unavailable. It verifies the signature on the update metadata and the ZIP and MZP checksums. Once the download finishes, close and reopen the plug-in window. The first successful update expands the gallery from 1,200 to 2,512 presets at no charge. Your installed presets remain available offline. To disable automatic updates, set the Windows environment variable VARGOV3D_AUTOUPDATE=0 and restart 3ds Max.
 
 Use the three diamonds on the main toolbar to reopen the plug-in.
 
-The Full Beta 11 starter from 3ddd or 3dsky includes all 449 products, 21 shapes, 995 element sizes across 340 adjustable products, configurator link import, materials and textures. The initial gallery includes 1,200 designer presets for 213 products. The first successful automatic update installs the complete package from vargov.ru free of charge, bringing the gallery to 2,512 presets.
+The Full Beta 11 starter on 3ddd and 3dsky includes all 449 products, 21 shapes and 1,200 original layouts for 213 products. It first updates automatically to Full Beta 11 with 2,512 layouts. The next update adds the Beta 12 tools. To go straight to Beta 12, install the full package from vargov.ru over the starter.
 
-Save a copy of the scene and open Vargov 3D. Start typing a code in the Article field or click the arrow on the right to open the list. Click a result or use the up and down arrow keys and press Enter. Esc closes the list. Selecting a model reveals its settings. In Beta 11, including the starter from 3ddd, you can also paste a link from Share configuration on vargov.design into this field. The plug-in processes it locally.
+Save a copy of the scene and open Vargov 3D. Enter a product code in the Article field or open Tools PRO and choose a model in the photo catalogue. To place a new composition from a link, paste the link from “Share configuration” into the Article field. The plug-in reads it locally.
 
-Open “Composition shape” and select a shape by its icon. All 21 shapes keep their familiar order. The vector icons stay sharp as the interface scales. Adjustable compositions update in the viewport. For a new composition, dimensions and density determine the number of elements. In custom mode, Beta 11 accepts 1 to 1,500 elements, including immediately after installation from 3ddd. Earlier compositions may retain their original limits. If space is tight, enlarge the zone, reduce the count or use smaller elements.
+Select a shape in “Composition shape”. Dimensions and density determine the element count in a new composition. The custom range of 1 to 1,500 elements applies to Full Beta 12 and to the Full Beta 11 starter from 3ddd. Older scenes may retain their original limits. If space is tight, enlarge the zone, reduce the count or use smaller elements.
 
 Choose an article and click **Pick a point on the ceiling**. Adjust the settings in the viewport and click **Apply**. To edit an existing configurable composition, select a component in the scene and click **Edit selected**. If you miss the ceiling, the settings window returns with a hint. Click the pick button to try again. Press Esc or right-click to cancel.
 
-The offline catalogue includes 340 adjustable articles and 44 ready-made models. The built-in gallery contains 2,512 fixed compositions for 213 articles, including 65 articles available only through the gallery. There are 449 distinct articles in total.
+The offline catalogue includes 340 adjustable articles and 44 ready-made models. The built-in gallery contains 2,512 fixed compositions for 214 articles, including 65 articles available only through the gallery. There are 449 distinct articles in total.
+
+### What’s new in Beta 12 and where to find Tools PRO
+
+Expand “Tools” with the PRO badge in the main window. All tools come with the full Beta 12 installer at no extra cost or download.
+
+Open “Vargov®Design catalogue” to search by product code, name or filters. Choose “By photo” or drop an image into the window to find similar models. Click the star to save a favourite. The Recent tab lists your latest selections.
+
+To try a different product, select an adjustable composition, click “Replace model” and choose another adjustable model. Check the element sizes and extra G4 lamps. “Composition variant” rearranges the elements while preserving the product code, shape and overall dimensions. For an existing composition, click “Edit selected” first and “Apply” after reviewing the result.
+
+The same section lets you place a pendant above an object, open a layout in the configurator, apply a link and save a PDF specification. Viewport controls are always at the bottom of the window.
+
+For an existing composition, select a part or the central cube and click “Edit selected” first. In Parameters enable “Add G4 lamps to the composition”, set the G4 count, check the preview and click “Apply”. While “Edit selected” is still visible, the panel count is for the next placement.
+
+[Place a pendant above a table or kitchen island](GUIDE-EN.md#placement) · [Transfer a layout between the configurator and 3ds Max](GUIDE-EN.md#links) · [Viewport visibility and the central cube](GUIDE-EN.md#viewport) · [Save a project specification as a PDF](GUIDE-EN.md#pdf)
 
 ### Original compositions
 
 When a gallery is available, click “Original compositions”. In the “Composition shape” section this tile spans three standard cells. For a ready-made model, look below the photo. If you are editing, save or discard the current changes first.
 
-- For 213 products, the button opens the built-in gallery. Select a thumbnail and pick a point on the ceiling, wall or supporting surface.
-- A **3ddd ↗** label opens Vargov’s collection in your browser. There are individual collections for 226 products and a shared collection for 10 ribbon products. Your scene and settings stay unchanged. Access to 3ddd requires an internet connection. Downloads are subject to the platform’s terms.
+- For 214 products, the button opens the built-in gallery. Select a thumbnail and pick a point on the ceiling, wall or supporting surface.
+- When a product has no built-in presets, the “3ddd ↗” button opens an external collection. The platform’s download terms apply.
 
 ### Placement and materials
 
 Use a horizontal ceiling for pendants. For a wall light, pick a point on a flat vertical wall at 90° to the floor. Use a level floor for a floor lamp and a level support surface for a table lamp. Sloping surfaces are unsupported. **Back to settings** keeps earlier placements in the scene. **Request a quote** prepares a draft for you to review and send.
 
-The plug-in assigns Corona materials from the original design scenes. If a source material is unavailable, some parts use basic glass, ceramic or metal settings. The ZIP includes a selection of material maps. Finishes, colours and reflections may differ from the original render. To inspect a material, use Pick Material from Object in the 3ds Max Material Editor and click the part. If you see Missing DLL or materials are missing, check that Corona is installed for your version of 3ds Max.
+Full Beta 12 includes self-contained Corona materials for new compositions. Built-in 3ds Max maps replace external bitmap textures. Cables, wires and ceiling mounts have standard material presets. Emissive parts use CoronaLightMtl. Existing scenes are not rebuilt automatically. To adjust a finish or brightness, sample the part in the 3ds Max Material Editor. Procedural patterns and reflections can differ from the original render. If you see Missing DLL, check that Corona is compatible with your version of 3ds Max.
 
 Download the ZIP above for the latest catalogue. The standalone MZP in this GitHub directory is from an earlier release.
 
@@ -117,6 +145,6 @@ Support for 3ds Max 2026 and 2027 is experimental. For 3ds Max 2027, use a compa
 
 [Данные для автообновления / Update metadata](https://vargov.ru/models/3ds-max/Vargov-3D-Update.json)
 
-MZP SHA-256 `7d2e431f9ca739f7a8c6cbfbb3cd46b53fe2ff673b0f76287ecce7472538a485`
+MZP SHA-256 `384cde2503d0095ec4497c458bab06c6803ed10e4e166173e772e0b48ec39324`
 
-ZIP SHA-256 `8a0a743091300f64f5d9ca208be886f623ac7a5e78a8d0210dd2b6ca15b38888`
+ZIP SHA-256 `16bc492204d40ab05b4eefa348c868847c058d78f93589da44f1e1626d184e9c`

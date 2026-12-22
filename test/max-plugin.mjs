@@ -19,6 +19,12 @@ for(const lang of ['ru','en']) {
   }
   assert(doc.includes(guide.meta.sha256));
 }
+assert.equal(Object.values(index).filter(item=>item.authors>0).length,214);
+assert.equal(Object.values(index).filter(item=>item.compactAuthors>0).length,213);
+assert.equal(pluginGuide('authors','ru','LC0487','full','10004').items[0].preset.count,182);
+assert.equal(pluginGuide('authors','ru','LC0487','3ddd','10004').items[0].preset,null);
+assert.equal(pluginGuide('authors','en','LC0488','full','10004').items[0].preset,null);
+assert.deepEqual(pluginGuide('authors','en','LC0488','3ddd').items[0].presetIds,['6']);
 let checked=0;
 for(const lang of ['ru','en']) {
   const msg=pluginGuide('editions',lang).text
@@ -63,6 +69,9 @@ try{
   assert(tools.find(t=>t.name==='max_plugin_guide')?.annotations.readOnlyHint);
   const {resources}=await client.listResources();
   for(const lang of ['ru','en']) {
+    const hub=await client.readResource({uri:lang==='ru'?'llms://vargov/ru':'llms://vargov'});
+    assert(hub.contents[0].text.includes(guide.meta.links[lang].guide));
+    assert(hub.contents[0].text.includes(guide.meta.release));
     const uri='vargov://guides/3ds-max/'+lang;
     assert(resources.some(r=>r.uri===uri));
     const {contents}=await client.readResource({uri});
@@ -70,11 +79,19 @@ try{
       const reply=await call({lang,topic});
       assert.equal(reply.topic,topic);
       assert.equal(reply.lang,lang);
-      assert.equal(reply.sections.length,topic==='all'?16:1);
+      assert.deepEqual(reply.sections,topic==='all'?guide.sections.map(s=>s.id):[topic]);
+      assert.equal(reply.release.release,guide.meta.release);
+      assert.equal(reply.release.sha256,guide.meta.sha256);
+      assert.equal(reply.source,guide.meta.links[lang].guide+(topic==='all'?'':'#'+topic));
       assert(contents[0].text.includes(reply.text));
       assert(reply.text.length>90);
     }
   }
+  for (const topic of ['tools','placement','links','viewport','pdf']) assert(maxTopics.includes(topic));
+  const lamps=await call({topic:'g4',lang:'ru',code:'LC0260'});
+  assert(lamps.items[0].g4 && lamps.items[0].sizes.includes('H300'));
+  assert.match(lamps.text,/Изменить выбранную/);
+  assert.match(lamps.text,/Применить/);
   assert.deepEqual((await call({code:'lc0525',lang:'ru'})).items[0].g4Sizes,['H150']);
   assert.equal((await call({code:'LC9999'})).items[0].known,false);
   assert((await client.callTool({name:'max_plugin_guide',arguments:{variant:'1'}})).isError);

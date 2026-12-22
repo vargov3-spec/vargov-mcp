@@ -248,7 +248,7 @@ export function createServer(): McpServer {
     'max_plugin_guide',
     {
       title: 'Vargov®Design PRO for 3ds Max and Corona',
-      description: 'Read plug-in instructions or check an exact article, edition and preset. Choose all for the full manual. Includes installation, compatibility, ceiling picking, editing, G4, rendering and troubleshooting. No scene access, installation, fees or network calls.',
+      description: 'Read plug-in instructions or check an exact article, edition and preset. Choose all for the full manual. Use tools for new features, placement for positioning above an object, links for configurator links, viewport for display options, pdf for specifications and g4 for extra lamps. Also covers installation, compatibility, editing and troubleshooting. No scene access, installation, fees or network calls.',
       inputSchema: {
         topic: z.enum(maxTopics).optional().describe('Default start. Use all for the complete step-by-step manual.'),
         lang: z.enum(['ru','en']).optional().describe('Manual language, default English'),
