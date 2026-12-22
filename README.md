@@ -12,7 +12,7 @@
 
 В локальной сборке из этой ветки после `npm ci` и `npm run build` запустите `node dist/index.js`. Инструмент `max_plugin_guide` принимает `topic`, `lang`, `code`, `edition` и `variant`. Для всех разделов передайте `{"topic":"all","lang":"ru"}`. Ресурс для чтения — `vargov://guides/3ds-max/ru`.
 
-**3ds Max 2020–2027 и Corona.** Поддержка версий 2026 и 2027 экспериментальная. [Скачать плагин Beta 11 · 395 МБ](https://vargov.ru/models/3ds-max/beta.11/Vargov-3D-Setup.zip) · [Инструкция](integrations/3ds-max/). Загрузка с vargov.ru доступна без GitHub. Поиск и выбор модели работают в поле «Артикул». Полные версии Beta 9 и Beta 10 получают обновления с vargov.ru, полная Beta 8 — через GitHub. Для перехода с 3ddd Edition установите полную Beta 11 вручную.
+**3ds Max 2020–2027 и Corona.** Поддержка версий 2026 и 2027 экспериментальная. [Скачать плагин Beta 11 · 395 МБ](https://vargov.ru/models/3ds-max/beta.11/Vargov-3D-Setup.zip) · [Инструкция](integrations/3ds-max/). Загрузка с vargov.ru доступна без GitHub. Поиск и выбор модели работают в поле «Артикул». Полные версии Beta 9 и Beta 10 получают обновления с vargov.ru, полная Beta 8 — через GitHub. Стартовый установщик Full Beta 11 с 3ddd содержит 1 200 авторских композиций. Первое успешное автообновление бесплатно расширяет галерею до 2 512 вариантов. С 3ddd Edition Beta 8 и более ранних редакций перейдите на Beta 11 вручную.
 
 Кнопка **«Авторские композиции»** доступна для всех 449 артикулов. Она открывает встроенную галерею или, если есть отметка **3ddd**, подборку Vargov в браузере.
 
@@ -93,7 +93,7 @@ Connect Claude or ChatGPT to [Vargov®Design MCP](https://vargov.ru/api/mcp). As
 
 For the local source build, run `npm ci`, `npm run build` and `node dist/index.js`. The `max_plugin_guide` tool accepts `topic`, `lang`, `code`, `edition` and `variant`. For all sections use `{"topic":"all","lang":"en"}`. Read the same guide at `vargov://guides/3ds-max/en`.
 
-**3ds Max 2020–2027 and Corona.** Support for 2026 and 2027 is experimental. [Download the Beta 11 plug-in · 395 MB](https://vargov.ru/models/3ds-max/beta.11/Vargov-3D-Setup.zip) · [Installation guide](integrations/3ds-max/#english). Download directly from vargov.ru without GitHub. Search for a model and select it in the “Article” field. Full Beta 9 and Beta 10 get updates from vargov.ru and full Beta 8 uses GitHub. To switch from the 3ddd Edition, install full Beta 11 manually.
+**3ds Max 2020–2027 and Corona.** Support for 2026 and 2027 is experimental. [Download the Beta 11 plug-in · 395 MB](https://vargov.ru/models/3ds-max/beta.11/Vargov-3D-Setup.zip) · [Installation guide](integrations/3ds-max/#english). Download directly from vargov.ru without GitHub. Search for a model and select it in the “Article” field. Full Beta 9 and Beta 10 get updates from vargov.ru and full Beta 8 uses GitHub. The Full Beta 11 starter from 3ddd includes 1,200 designer presets. The first successful automatic update expands the gallery to 2,512 presets free of charge. For 3ddd Edition Beta 8 or earlier, install Beta 11 manually once.
 
 The **Original compositions** button is available for all 449 products. It opens the built-in gallery or, when marked **3ddd**, the Vargov collection in your browser.
 

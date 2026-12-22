@@ -20,6 +20,19 @@ for(const lang of ['ru','en']) {
   assert(doc.includes(guide.meta.sha256));
 }
 let checked=0;
+for(const lang of ['ru','en']) {
+  const msg=pluginGuide('editions',lang).text
+  assert.ok(msg.includes(lang==='ru'?'1 200':'1,200'))
+  assert.ok(msg.includes(lang==='ru'?'2 512':'2,512'))
+  assert.ok(!msg.includes('3ddd Edition Beta 9'))
+  const [code,entry]=Object.entries(index).find(([,item])=>item.variants?.some(v=>!v.compact))
+  const id=entry.variants.find(v=>!v.compact).id
+  const [starter]=pluginGuide('authors',lang,code,'3ddd',id).items
+  assert.equal(starter.preset,null)
+  assert.ok(starter.text.includes(lang==='ru'?'после бесплатного обновления':'after the free gallery update'))
+  assert.equal(pluginGuide('authors',lang,code,'full',id).items[0].preset.id,id)
+  assert.ok(pluginGuide('authors',lang,code,'3ddd','no-such-id').items[0].text.includes(lang==='ru'?'нет в галерее':'not in the gallery'))
+}
 for(const edition of ['full','3ddd']) {
   let total=0, available=0;
   for(const [code,item] of Object.entries(index)) {
@@ -34,7 +47,7 @@ for(const edition of ['full','3ddd']) {
       checked++;
     }
   }
-  assert.equal(total,edition==='3ddd'?2370:2512);
+  assert.equal(total,edition==='3ddd'?1200:2512);
   assert.equal(available,449);
 }
 const client = new Client({name:'max-plugin-test',version:'1'});

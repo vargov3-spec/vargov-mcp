@@ -48,10 +48,24 @@ export function maxGuide(manual: Manual, index: Record<string, Item>, lang: Lang
         (item.g4Sizes?.length ? (ru ? ' при выборе ' : ' with ') + item.g4Sizes.join(', ') : '') + '.') :
         ru ? 'Дополнительные G4 недоступны.' : 'Extra G4 lamps are unavailable.');
     }
-    if (item.mode !== 'catalog') lines.push((ru ? 'Встроенных авторских вариантов в выбранной редакции — ' : 'Built-in presets in this edition — ') + options.length + '.');
-    if (variant) lines.push(layout ? ((ru ? 'Вариант ' : 'Preset ') + layout.id + ' · ' + layout.dimsMm.join(' × ') +
-      (ru ? ' мм · элементов ' : ' mm · elements ') + layout.count + '.') :
-      (ru ? 'В этой редакции такого встроенного варианта нет.' : 'This preset is unavailable in the selected edition.'));
+    if (item.mode !== 'catalog') {
+      if (edition === '3ddd' && item.authors > options.length) {
+        lines.push(ru
+          ? 'Авторских вариантов при установке с 3ddd — ' + options.length + ', после бесплатного обновления — ' + item.authors + '.'
+          : 'Designer presets on installation from 3ddd — ' + options.length + ', after the free update — ' + item.authors + '.');
+      } else {
+        lines.push((ru ? 'Встроенных авторских вариантов — ' : 'Built-in presets — ') + options.length + '.');
+      }
+    }
+    if (variant) {
+      const afterUpdate = !layout && edition === '3ddd' && variants?.find(v => v.id.toLowerCase() === variant.toLowerCase());
+      if (layout) lines.push((ru ? 'Вариант ' : 'Preset ') + layout.id + ' · ' + layout.dimsMm.join(' × ') +
+        (ru ? ' мм · элементов ' : ' mm · elements ') + layout.count + '.');
+      else if (afterUpdate) lines.push(ru
+        ? 'Вариант ' + afterUpdate.id + ' появится после бесплатного обновления до полной галереи. Если обновление уже установлено, выберите в справке полную версию.'
+        : 'Preset ' + afterUpdate.id + ' is available after the free gallery update. If you have already updated, select the full edition in the guide.');
+      else lines.push(ru ? 'Такого варианта нет в галерее.' : 'This preset is not in the gallery.');
+    }
     if (item.mode === 'authors' && !options.length && item.authors) lines.push(ru ? 'Проверьте полную версию.' : 'Check the full edition.');
     return { code, known: true, ...item, availableInEdition: item.mode === 'authors' ? !!options.length : item.mode !== 'catalog',
       presetIds: options.map(v => v.id), ...(variant ? { preset: layout || null } : {}), text: lines.join(' ') };
