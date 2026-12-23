@@ -50,12 +50,12 @@ export function maxGuide(manual: Manual, index: Record<string, Item>, lang: Lang
         ru ? 'Дополнительные G4 недоступны.' : 'Extra G4 lamps are unavailable.');
     }
     if (item.mode !== 'catalog') {
-      if (edition === '3ddd' && item.authors > options.length) {
+      if (edition === '3ddd') {
         lines.push(ru
-          ? 'Авторских вариантов при установке с 3ddd — ' + options.length + ', после бесплатного обновления — ' + item.authors + '.'
-          : 'Designer presets on installation from 3ddd — ' + options.length + ', after the free update — ' + item.authors + '.');
+          ? 'Авторских вариантов в стартовой версии с 3ddd — ' + options.length + ', в полной ' + release.release + ' — ' + item.authors + '.'
+          : 'Designer presets in the 3ddd starter — ' + options.length + ', in Full ' + release.release + ' — ' + item.authors + '.');
       } else {
-        lines.push((ru ? 'Встроенных авторских вариантов — ' : 'Built-in presets — ') + options.length + '.');
+        lines.push((ru ? 'Авторских вариантов в полной ' : 'Built-in presets in Full ') + release.release + ' — ' + options.length + '.');
       }
     }
     if (variant) {
@@ -63,8 +63,8 @@ export function maxGuide(manual: Manual, index: Record<string, Item>, lang: Lang
       if (layout) lines.push((ru ? 'Вариант ' : 'Preset ') + layout.id + ' · ' + layout.dimsMm.join(' × ') +
         (ru ? ' мм · элементов ' : ' mm · elements ') + layout.count + '.');
       else if (afterUpdate) lines.push(ru
-        ? 'Вариант ' + afterUpdate.id + ' появится после бесплатного обновления до полной галереи. Если обновление уже установлено, выберите в справке полную версию.'
-        : 'Preset ' + afterUpdate.id + ' is available after the free gallery update. If you have already updated, select the full edition in the guide.');
+        ? 'Вариант ' + afterUpdate.id + ' доступен в полной ' + release.release + '. Проверьте версию после бесплатного обновления. Сначала устанавливается полная Beta 11. Дождитесь следующего обновления или установите полную ' + release.release + ' вручную.'
+        : 'Preset ' + afterUpdate.id + ' is available in Full ' + release.release + '. Check your version after the free gallery update. The first update installs Full Beta 11. Wait for the next update or install Full ' + release.release + ' manually.');
       else lines.push(ru ? 'Такого варианта нет в галерее.' : 'This preset is not in the gallery.');
     }
     if (item.mode === 'authors' && !options.length && item.authors) lines.push(ru ? 'Проверьте полную версию.' : 'Check the full edition.');

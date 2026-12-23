@@ -194,16 +194,16 @@
         "title": "Положение элементов и вращение",
         "steps": [
           "В разделе «Расположение элементов» выберите «Вертикально», «Горизонтально» или «Микс». Для вращения выберите «Хаотично», «Из центра» или «Рядно». Доступность настроек зависит от конструкции модели.",
-          "Для поворота выберите способ распределения, ось X, Y или Z и диапазон от −180° до 180°. Начальный угол не должен превышать конечный. Стрелки задают направление поворота.",
-          "При фиксированной ориентации поворот ограничен плоскостью. Если крепления пересекаются, верните предыдущие значения и меняйте по одному параметру."
+          "Выберите доступную ось X, Y или Z. У некоторых артикулов есть и режим XYZ. Диапазон зависит от настроек артикула. Обычно это от −180° до 180°, а у отдельных моделей с настройками конфигуратора — от −360° до 360°. При ручной настройке начальный угол должен быть не больше конечного.",
+          "При фиксированном положении выбор ориентации скрыт. Вращение может оставаться доступным. Ориентируйтесь на активные оси и кнопки направления. Если крепления пересекаются, верните предыдущие значения и меняйте по одному параметру."
         ]
       },
       "en": {
         "title": "Orientation and rotation",
         "steps": [
           "Open “Element placement” and choose “Vertical”, “Horizontal” or “Mix”. For rotation, select “Random”, “Radial” or “Rows”. Available options depend on the model.",
-          "Select a rotation pattern, an X, Y or Z axis and angles between −180° and 180°. The start angle must be no greater than the end angle. The arrows control direction.",
-          "With a fixed orientation, rotation is limited to a plane. If fittings intersect, restore the previous values and change one setting at a time."
+          "Choose an available X, Y or Z axis. Some models also offer XYZ. The range depends on the product settings. It is usually −180° to 180°. For some models with the configurator defaults, it extends from −360° to 360°. When setting angles manually, keep the start angle at or below the end angle.",
+          "A fixed orientation hides the orientation selector. Rotation may still be available. Use the enabled axes and direction buttons. If fittings intersect, restore the previous values and change one setting at a time."
         ]
       }
     },
@@ -236,8 +236,8 @@
           "Выделите композицию или выберите артикул в каталоге. В разделе «Форма композиции» нажмите «Авторские композиции». Для готовой модели ищите кнопку под фотографией. Сверьте артикул в заголовке галереи. Если вы редактировали другую композицию, сначала примените или отмените изменения.",
           "Выберите миниатюру. Проверьте номер, размеры и количество элементов. Для отдельной композиции нажмите кнопку выбора точки и укажите поверхность. Для замены существующего подвеса выберите «Заменить на месте», если кнопка доступна.",
           "У авторского варианта размеры и расположение элементов заданы дизайнером. Для своего размера используйте настраиваемый режим, если он предусмотрен для выбранной модели. У готовых моделей может быть только кнопка размещения.",
-          "Если после установки с 3ddd нет нужного варианта, проверьте подключение к интернету и дождитесь бесплатного обновления галереи с 1 200 до 2 512 композиций. Можно сразу установить полный пакет с vargov.ru. Если у артикула нет встроенных вариантов, кнопка «3ddd ↗» открывает подборку на площадке. Условия скачивания определяет площадка.",
-          "В полной Beta 13 авторские композиции доступны для 214 артикулов. В стартовом установщике с 3ddd до обновления они доступны для 213 артикулов."
+          "В стартовой версии с 3ddd доступно 1 200 расстановок. Первое бесплатное обновление до полной Beta 11 увеличивает их число до 2 512. Для актуального состава галереи дождитесь следующего обновления до полной Beta 13 или установите её вручную с vargov.ru. Если встроенных вариантов нет, «3ddd ↗» открывает внешнюю подборку на условиях площадки.",
+          "В полной Beta 13 авторские композиции доступны для 214 артикулов. В стартовой версии с 3ddd — для 213. Даже при одинаковом общем числе расстановок их распределение по артикулам может отличаться. Сравнивая состав галереи, проверьте версию в заголовке плагина, полный артикул и номер варианта. Данные справки по полной версии относятся к Beta 13."
         ]
       },
       "en": {
@@ -246,8 +246,8 @@
           "Select a composition or choose a product from the catalogue. Under “Composition shape” click “Original compositions”. For a ready model, look below the photo. Check the code in the “Author compositions” gallery title. Finish or cancel any edits to another composition first.",
           "Choose a thumbnail and check the preset ID, dimensions and element count. To add a separate composition, click the point selection button and pick a surface. To replace an existing pendant, use “Replace in place” when available.",
           "Designer presets preserve the original dimensions and arrangement. To change dimensions, use the adjustable mode if available for your model. A ready model may offer placement only.",
-          "If a preset is missing after installation from 3ddd, check your internet connection and allow the free update to expand the gallery from 1,200 to 2,512 presets. You can also install the complete package directly from vargov.ru. When a product has no built-in presets, the “3ddd ↗” button opens an external collection. The platform’s download terms apply.",
-          "Full Beta 13 includes original layouts for 214 products. The 3ddd starter covers 213 products before the first update."
+          "The 3ddd starter includes 1,200 presets. The first free update to Full Beta 11 brings the total to 2,512. For the current set of presets, wait for the next update to Full Beta 13 or install it manually from vargov.ru. If no presets are built in, “3ddd ↗” opens an external collection under the platform’s terms.",
+          "Full Beta 13 includes presets for 214 products. The 3ddd starter covers 213. The same total can cover a different mix of products. When comparing galleries, check the version in the plug-in title, the full product code and the preset ID. Full-edition counts and preset lists in this guide refer to Beta 13."
         ]
       }
     },
@@ -257,7 +257,7 @@
         "title": "Просмотр параметров, правка и сохранение",
         "steps": [
           "Выделите деталь, центральный кубик или видимый контур одной композиции. Плагин покажет её артикул и доступные параметры. Если снять выделение, параметры этой композиции скроются. Для новой композиции выберите артикул в каталоге.",
-          "Чтобы изменить уже размещённую модель, нажмите «Изменить» с её артикулом или «Изменить» в строке помещения. У фиксированных расстановок настройки недоступны. Для отдельной копии используйте «Создать новую» и укажите другую точку размещения.",
+          "Чтобы изменить уже размещённую модель, нажмите «Изменить» с её артикулом или «Изменить» в строке помещения. У фиксированных расстановок настройки недоступны. Чтобы добавить ещё одну композицию, нажмите «Создать новую», выберите артикул в каталоге, задайте параметры и укажите точку размещения.",
           "Проверьте изменения во вьюпорте. «Применить» сохраняет их в сцене. «Отменить» возвращает прежние параметры или убирает новую пробную композицию. При закрытии окна во время правки можно продолжить работу, отменить изменения или применить их и закрыть окно.",
           "Сохраните сам файл MAX. После повторного открытия выделите композицию и нажмите «Изменить». После Undo или Redo выберите её заново. Ручное изменение иерархии, геометрии и модификаторов может помешать дальнейшей правке через плагин."
         ]
@@ -266,7 +266,7 @@
         "title": "Inspect settings, edit and save",
         "steps": [
           "Select a part, the central cube or the visible outline of one composition. The plug-in shows its code and available settings. Clearing the selection hides those settings. Choose a code from the catalogue to start a new composition.",
-          "To change a placed model, click “Edit” with its code or “Edit” in its room row. Fixed layouts have no editable parameters. To start a separate composition, click “Create new” and pick another location.",
+          "To change a placed model, click “Edit” with its code or “Edit” in its room row. Fixed layouts have no editable parameters. To add another composition, click “Create new”, choose a product in the catalogue, set its parameters and pick a placement point.",
           "Check the changes in the viewport. “Apply” commits them to the scene. “Cancel” restores the previous settings or removes a new preview. Closing the window during editing offers “Continue editing”, “Discard changes” and “Apply changes and close”.",
           "Save the MAX file itself. After reopening, select the composition and click “Edit”. Reselect it after Undo or Redo. Manual changes to the hierarchy, geometry or modifiers can prevent further plug-in edits."
         ]
@@ -299,7 +299,7 @@
           "«Инструменты PRO» входят в бесплатную полную версию. Раздел активен, когда в сцене есть хотя бы одна композиция Vargov®Design. В пустой сцене начните с кнопки каталога вверху, разместите первую композицию и завершите размещение.",
           "Выделите композицию для просмотра параметров. В разделе «Проект, помещения, композиции» задайте помещения. В нужной строке нажмите «Изменить» для правки, круглую стрелку «Вариант композиции» для другой раскладки или «Заменить модель» для выбора модели и авторской расстановки.",
           "«Разместить над объектом» позволяет создать новый подвес или перенести существующий. «Выбрать плоскость пола» задаёт уровень чистого пола. В «Спецификации и стоимости» можно открыть, сохранить или отправить PDF по одной композиции либо по всему проекту.",
-          "В этом же разделе можно открыть композицию в конфигураторе или применить ссылку. Настройки видимости во вьюпорте находятся внизу основного окна."
+          "Для обмена ссылками откройте «Инструменты PRO» и выберите «Открыть в конфигураторе» или «Ссылка из конфигуратора». Настройки видимости во вьюпорте находятся внизу основного окна."
         ]
       },
       "en": {
@@ -308,7 +308,7 @@
           "Tools PRO is included in the free full edition. It becomes active when the scene contains at least one Vargov®Design composition. In an empty scene, use the catalogue button at the top, place your first composition and finish placement.",
           "Select a composition to inspect its settings. Open “Project, rooms, compositions” to name the rooms. In the relevant row, click “Edit” for settings, the “Composition variant” circular arrow for another arrangement or “Replace model” to choose a model or designer preset.",
           "“Place above object” lets you create a pendant or move an existing one. “Select floor plane” sets the finished floor level. “Specification and pricing” lets you open, save or share a PDF for one composition or the whole project.",
-          "You can also open a layout in the configurator or apply a link here. Viewport visibility is at the bottom of the main window."
+          "To exchange links, open Tools PRO and choose “Open in configurator” or “Link from configurator”. Viewport visibility is at the bottom of the main window."
         ]
       }
     },
@@ -338,18 +338,20 @@
       "ru": {
         "title": "Как заменить модель или авторскую композицию на месте",
         "steps": [
+          "Заменить на месте можно настраиваемую композицию или авторскую расстановку, которую ранее установили такой заменой. Для фиксированного варианта, размещённого отдельно, кнопка недоступна.",
           "Завершите текущую правку. Откройте «Инструменты PRO» → «Проект, помещения, композиции». В строке нужного подвеса нажмите «Заменить модель». Проверьте артикул и помещение.",
           "Для готовой расстановки выберите карточку и нажмите «Авторские композиции» с артикулом. Для того же артикула можно выделить подвес в сцене и открыть «Форма композиции» → «Авторские композиции».",
-          "Выберите миниатюру и проверьте габариты. Нажмите «Заменить на месте». Сохранятся точка на потолке, поворот и помещение. «Выбрать точку на потолке» размещает отдельную композицию. Замена на месте доступна для совместимых потолочных вариантов.",
+          "Выберите совместимый потолочный вариант и проверьте габариты. Нажмите «Заменить на месте». Сохранятся точка на потолке, поворот и помещение. В режиме «Заменить модель» выбор новой точки скрыт. Чтобы разместить другую композицию отдельно, откройте «Форма композиции» → «Авторские композиции» и нажмите «Выбрать точку на потолке».",
           "Авторские размеры и раскладка фиксированы. Чтобы снова менять параметры, откройте «Заменить модель» в той же строке и выберите доступный настраиваемый вариант. При смене модели проверьте размеры элементов и дополнительные G4. Если открыта правка, нажмите «Применить»."
         ]
       },
       "en": {
         "title": "Replace a model or designer preset in place",
         "steps": [
+          "You can replace an editable composition or a designer preset previously installed with “Replace in place”. The button is unavailable for a fixed preset placed as a separate composition.",
           "Finish the current edit. Open Tools PRO → “Project, rooms, compositions”. In the pendant’s row, click “Replace model”. Check the product code and room.",
           "To use a preset, choose a card and click “Author compositions” with the product code. For the same code you can also select the pendant in the scene and open “Composition shape” → “Original compositions”.",
-          "Select a thumbnail and review its dimensions. Click “Replace in place” to keep the ceiling point, rotation and room. “Pick a point on the ceiling” places a separate composition. In-place replacement requires a compatible ceiling layout.",
+          "Select a compatible ceiling preset and review its dimensions. Click “Replace in place” to keep the ceiling point, rotation and room. The point picker is hidden in “Replace model” mode. To place a separate composition, open “Composition shape” → “Original compositions” and click “Pick a point on the ceiling”.",
           "Designer layouts have fixed dimensions and arrangements. To adjust settings again, click “Replace model” in the same row and choose an available editable version. Check element sizes and extra G4 lamps after changing a model. Click “Apply” if editing is active."
         ]
       }
@@ -439,7 +441,7 @@
       "ru": {
         "title": "Как открыть, сохранить или передать спецификацию PDF",
         "steps": [
-          "Завершите размещение и нажмите «Применить». Проверьте названия в разделе проекта. Выберите RU или EN. Откройте «Инструменты PRO» → «Спецификация и стоимость».",
+          "Завершите размещение. Если открыта правка, нажмите «Применить». После вставки фиксированной расстановки нажмите «К параметрам». Проверьте названия в разделе проекта. Выберите RU или EN. Откройте «Инструменты PRO» → «Спецификация и стоимость».",
           "Для одной позиции выделите её в сцене или нажмите артикул в строке помещения и выберите «Выбранная композиция». Для общей спецификации выберите «Весь проект». В документ войдут распознанные композиции проекта.",
           "Нажмите «Открыть PDF» для просмотра или «Сохранить PDF» для выбора папки. Сверьте номера, помещения, артикулы, размеры и количество элементов. Фотография показывает модель, схемы отражают геометрию сцены. QR-код добавляется при наличии точной ссылки.",
           "«Поделиться PDF» открывает выбор приложения в Windows. Также можно перетащить эту кнопку в чат или письмо, если приложение принимает файлы. Для заказа и монтажа отдельно согласуйте техническое задание с фабрикой."
@@ -448,7 +450,7 @@
       "en": {
         "title": "Open, save or share a PDF specification",
         "steps": [
-          "Finish placement and click “Apply”. Check the project and room names. Choose RU or EN. Open Tools PRO → “Specification and pricing”.",
+          "Finish placement. If an edit is active, click “Apply”. After placing a fixed layout, click “Back to settings”. Check the project and room names. Choose RU or EN. Open Tools PRO → “Specification and pricing”.",
           "For one item, select it in the scene or click the product code in the room row and choose “Selected composition”. Choose “Entire project” to include all recognised compositions in the project.",
           "Click “Open PDF” to review the document or “Save PDF” to choose a folder. Check the item numbers, rooms, codes, dimensions and element counts. The photo illustrates the product. The diagrams reflect the scene geometry. A QR code is included when an exact link is available.",
           "“Share PDF” opens Windows Share. You can also drag the button into a chat or email if the application accepts files. Agree on a separate technical brief with the factory for production and installation."
@@ -504,7 +506,7 @@
       "ru": {
         "title": "Обновление, удаление и условия использования",
         "steps": [
-          "Для ручного обновления с прежней версии сохраните копию сцены, завершите выбор точки или правку и закройте окно плагина. Скачайте полный ZIP с vargov.ru, распакуйте его и перетащите Vargov-3D-Setup.mzp в окно проекции того же профиля Max. Удалять прежнюю установку не требуется. Для ранних 3ddd Edition используйте ручную установку. Полная Beta 8 получает обновления через GitHub, полные версии начиная с Beta 9 проверяют vargov.ru.",
+          "Текущая полная версия — Beta 13. Для ручного обновления с прежней версии сохраните копию сцены, завершите выбор точки или правку и закройте окно плагина. Скачайте полный ZIP с vargov.ru, распакуйте его и перетащите Vargov-3D-Setup.mzp в окно проекции того же профиля Max. Удалять прежнюю установку не требуется. Для ранних 3ddd Edition используйте ручную установку. Полная Beta 8 получает обновления через GitHub, полные версии начиная с Beta 9 проверяют vargov.ru.",
           "В стартовой версии Full Beta 11 с 3ddd обновления включены по умолчанию. При открытии плагин проверяет обновления в фоне на vargov.ru. Если сервер недоступен, плагин обращается к GitHub. Он проверяет подпись данных обновления и контрольные суммы ZIP и MZP. После загрузки закройте и снова откройте окно плагина. Первое успешное обновление бесплатно расширит галерею с 1 200 до 2 512 композиций. Без подключения останется доступен установленный набор. Чтобы отключить автообновление, задайте переменную среды Windows VARGOV3D_AUTOUPDATE=0 и перезапустите 3ds Max.",
           "Для удаления откройте плагин, нажмите F11, выполните Vargov3D_Uninstall() в MAXScript Listener и подтвердите действие. Перезапустите Max. Уже размещённые объекты остаются в сценах.",
           "Плагин бесплатен для личных и коммерческих визуализаций. Перепродажа и отдельная передача моделей запрещены. Скачивайте ZIP по ссылке в этом руководстве.",
@@ -514,7 +516,7 @@
       "en": {
         "title": "Update, uninstall and usage terms",
         "steps": [
-          "For a manual update, save a copy of the scene, finish picking or editing and close the plug-in window. Extract the full ZIP from vargov.ru and drag Vargov-3D-Setup.mzp into a viewport in the same Max profile. Leave the previous installation in place. Use manual installation for early 3ddd Editions. Full Beta 8 requires GitHub for updates. Full editions from Beta 9 onwards check vargov.ru.",
+          "The current full version is Beta 13. For a manual update, save a copy of the scene, finish picking or editing and close the plug-in window. Extract the full ZIP from vargov.ru and drag Vargov-3D-Setup.mzp into a viewport in the same Max profile. Leave the previous installation in place. Use manual installation for early 3ddd Editions. Full Beta 8 requires GitHub for updates. Full editions from Beta 9 onwards check vargov.ru.",
           "Automatic updates are enabled by default in the Full Beta 11 starter from 3ddd. When you open the plug-in, it checks vargov.ru in the background and tries GitHub if the server is unavailable. It verifies the signature on the update metadata and the ZIP and MZP checksums. Once the download finishes, close and reopen the plug-in window. The first successful update expands the gallery from 1,200 to 2,512 presets at no charge. Your installed presets remain available offline. To disable automatic updates, set the Windows environment variable VARGOV3D_AUTOUPDATE=0 and restart 3ds Max.",
           "To remove the plug-in, open it, press F11, run Vargov3D_Uninstall() in MAXScript Listener and confirm. Restart Max. Placed objects remain in saved scenes.",
           "The plug-in is free for personal and commercial visualization. Resale and separate redistribution of models are prohibited. Use the ZIP linked in this guide.",

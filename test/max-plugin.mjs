@@ -31,6 +31,23 @@ for(const lang of ['ru','en']) {
   assert.ok(msg.includes(lang==='ru'?'1 200':'1,200'))
   assert.ok(msg.includes(lang==='ru'?'2 512':'2,512'))
   assert.ok(!msg.includes('3ddd Edition Beta 9'))
+  for (const [sku, start, current] of [['LC0487', 0, 20], ['LC0488', 1, 10]]) {
+    const item = pluginGuide('authors',lang,sku,'3ddd','10000').items[0]
+    assert.equal(item.presetIds.length,start)
+    assert.equal(item.authors,current)
+    assert(item.text.includes(guide.meta.release + ' — ' + current + '.'))
+    if (sku==='LC0487') {
+      assert.equal(item.preset,null)
+      assert(item.text.includes('Beta 11'))
+      assert.equal(pluginGuide('authors',lang,sku,'full','10000').items[0].preset.id,'10000')
+    }
+  }
+  const phrase=(key,ru,en)=>assert(pluginGuide(key,lang).text.includes(lang==='ru'?ru:en),key)
+  phrase('rotation','−360°','−360°')
+  phrase('pdf','К параметрам','Back to settings')
+  phrase('tools','Ссылка из конфигуратора','Link from configurator')
+  phrase('replace','выбор новой точки скрыт','point picker is hidden')
+  phrase('update','Текущая полная версия','current full version')
   const [code,entry]=Object.entries(index).find(([,item])=>item.variants?.some(v=>!v.compact))
   const id=entry.variants.find(v=>!v.compact).id
   const [starter]=pluginGuide('authors',lang,code,'3ddd',id).items
