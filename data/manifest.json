@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-22T15:29:12.863Z",
+  "updated_at": "2026-12-23T13:10:29.885Z",
   "sources": {
-    "vargov-ai-kb": "a5fdc2a03e9c",
+    "vargov-ai-kb": "8f67cfc9b5ae",
     "configurator": "350f35502380"
   },
   "files": [
@@ -80,14 +80,14 @@
     {
       "file": "llms-en.txt",
       "from": "vargov-ai-kb/en/llms.txt",
-      "bytes": 22428,
-      "sha256": "7d8f7ff14598e1ba6c5a3cfd1a00ba4542afd5b608b869dec6b7ae37e0cbb731"
+      "bytes": 22347,
+      "sha256": "51c526f8f01714c317df503df5a4e5c0f7f610765a42f50da4aca1014a6c1990"
     },
     {
       "file": "llms-ru.txt",
       "from": "vargov-ai-kb/llms.txt",
-      "bytes": 31682,
-      "sha256": "36aeade98fdcc72d72fdc90c086d75b1d839443ab7f84fdc73a5b53547ccbafc"
+      "bytes": 31547,
+      "sha256": "4f6e074f392b44fd1808f99e38475f2bcd0cda4b5ab9f175b573584fe2213f42"
     },
     {
       "file": "open-skus.json",

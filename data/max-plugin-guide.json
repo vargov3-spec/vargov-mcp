@@ -1,23 +1,23 @@
 {
   "meta": {
-    "release": "Beta 12",
-    "date": "2026-12-22",
-    "zip": "https://vargov.ru/models/3ds-max/beta.12/Vargov-3D-Setup.zip",
-    "bytes": 419342865,
-    "sha256": "16bc492204d40ab05b4eefa348c868847c058d78f93589da44f1e1626d184e9c",
+    "release": "Beta 13",
+    "date": "2026-12-23",
+    "zip": "https://vargov.ru/models/3ds-max/beta.13/Vargov-3D-Setup.zip",
+    "bytes": 419402466,
+    "sha256": "5e90b4cf2a45e2524562e7ad91adba24a9aa8a94472f61cedd13694e1ddac868",
     "support": "info@vargov.ru",
     "links": {
       "ru": {
         "page": "https://vargov.ru/3ds-max",
         "video": "https://vargov.ru/video",
         "guide": "https://github.com/vargov3-spec/vargov-mcp/blob/main/integrations/3ds-max/GUIDE-RU.md",
-        "compact": "https://3ddd.ru/3dmodels/show/vargov-r-design-pro-dlia-3ds-max-i-corona-3ddd-edition"
+        "compact": "https://3ddd.ru/3dmodels/show/vargov-r-design-dlia-3ds-max-2020-2027-corona"
       },
       "en": {
         "page": "https://vargov.ru/en/3ds-max",
         "video": "https://vargov.ru/en/video",
         "guide": "https://github.com/vargov3-spec/vargov-mcp/blob/main/integrations/3ds-max/GUIDE-EN.md",
-        "compact": "https://3dsky.org/3dmodels/show/vargov-r-design-pro-dlia-3ds-max-i-corona-3ddd-edition"
+        "compact": "https://3dsky.org/3dmodels/show/vargov-r-design-dlia-3ds-max-2020-2027-corona"
       }
     }
   },
@@ -25,21 +25,21 @@
     {
       "id": "start",
       "ru": {
-        "title": "Первая композиция за несколько шагов",
+        "title": "Первая композиция в 3ds Max",
         "steps": [
-          "Бесплатный плагин Vargov®Design PRO работает внутри 3ds Max для Windows. Он создаёт в вашей сцене геометрию композиции, подвесы и крепления с материалами Corona. Веб-конфигуратор и импорт FBX для этого не нужны.",
-          "Сохраните копию сцены и откройте Vargov 3D. Введите код в поле «Артикул» или откройте «Инструменты PRO» и выберите модель в каталоге с фотографиями. Чтобы разместить новую композицию по ссылке, вставьте в поле «Артикул» ссылку, полученную через «Поделиться конфигурацией». Плагин обработает её локально.",
-          "Для первой подвесной композиции создайте горизонтальную плоскость Plane на высоте потолка. Нажмите «Выбрать точку на потолке» и щёлкните внутри плоскости. Проверьте положение нижнего элемента на виде сбоку.",
-          "Измените размеры, нажмите «Применить» и сохраните сцену в формате MAX. Если вместо полей показаны миниатюры, выберите готовый вариант из галереи. Его расстановка уже задана."
+          "Сохраните копию сцены. Откройте Vargov 3D и нажмите верхнюю кнопку «Выбрать артикул из каталога Vargov®Design». Она доступна и в пустой сцене. Плагин создаёт объекты прямо в 3ds Max с материалами Corona.",
+          "Введите артикул в поиске каталога, выберите карточку и нажмите «Выбрать» с кодом модели. У настраиваемой композиции откройте «Параметры» и «Форма композиции». Если доступны только миниатюры, выберите готовый вариант.",
+          "Для первого подвеса создайте горизонтальную плоскость Plane на высоте потолка. Нажмите «Выбрать точку на потолке» и щёлкните внутри плоскости. Дождитесь завершения сборки. Проверьте нижнюю точку на виде сбоку.",
+          "Для настраиваемой композиции нажмите «Применить». Сохраните файл MAX. Теперь доступны «Инструменты PRO», включая проект, размещение над объектом и спецификацию."
         ]
       },
       "en": {
-        "title": "Your first composition",
+        "title": "Your first composition in 3ds Max",
         "steps": [
-          "The free Vargov®Design PRO plug-in runs inside 3ds Max for Windows. It builds geometry, suspension wires and mounts with Corona materials in your scene. You can work directly in Max without the web configurator or an FBX import.",
-          "Save a copy of the scene and open Vargov 3D. Enter a product code in the Article field or open Tools PRO and choose a model in the photo catalogue. To place a new composition from a link, paste the link from “Share configuration” into the Article field. The plug-in reads it locally.",
-          "For your first pendant composition, create a horizontal Plane at ceiling height. Click Pick a point on the ceiling, then click inside the Plane. Check the lowest element in a side view.",
-          "Change the dimensions, click “Apply” and save the MAX scene. If you see thumbnails in place of controls, choose a preset from the gallery. Its arrangement is fixed."
+          "Save a copy of your scene. Open Vargov 3D and click “Choose a SKU from the Vargov®Design catalogue” at the top. This works even in an empty scene. The plug-in builds objects with Corona materials directly in 3ds Max.",
+          "Type a product code in the catalogue search, choose a card and click “Select” with the code. For an adjustable composition, open “Parameters” and “Composition shape”. If you see only thumbnails, choose a preset.",
+          "For your first pendant, create a horizontal Plane at ceiling height. Click “Pick a point on the ceiling” and click inside the Plane. Wait for the model to load and check the lowest point in a side view.",
+          "For an adjustable composition, click “Apply”. Save the MAX file. You can now use Tools PRO to manage the project, position a pendant over an object and prepare a specification."
         ]
       }
     },
@@ -90,17 +90,38 @@
       "ru": {
         "title": "Полная версия и 3ddd Edition",
         "steps": [
-          "В полной Beta 12 доступны 449 артикулов. Из них 340 настраиваются, 44 размещаются в готовом виде, ещё 65 доступны только через галерею. Всего в галерее 2 512 авторских композиций для 214 артикулов. Часть этих 214 уже входит в настраиваемые модели. Для 340 настраиваемых артикулов доступны 995 вариантов размеров элементов.",
-          "Стартовый установщик Full Beta 11 на 3ddd и 3dsky включает все 449 артикулов, 21 форму и 1 200 авторских композиций для 213 артикулов. Сначала он автоматически обновляется до полной Beta 11 с 2 512 композициями. Следующее обновление добавляет инструменты Beta 12. Чтобы сразу получить Beta 12, установите полный пакет с vargov.ru поверх стартового.",
-          "В поле «Артикул» плагина перечислены 449 доступных моделей. В справочнике MCP можно проверить 629 кодов каталога. Для каждого кода уточните, доступна ли модель в плагине, как она размещается и есть ли встроенные авторские варианты."
+          "В полной Beta 13 доступны 449 артикулов. Из них 340 настраиваются, 44 размещаются в готовом виде, ещё 65 доступны только через галерею. Всего в галерее 2 512 авторских композиций для 214 артикулов. Часть этих 214 уже входит в настраиваемые модели. Для 340 настраиваемых артикулов доступны 995 вариантов размеров элементов.",
+          "Стартовый установщик Full Beta 11 на 3ddd и 3dsky включает все 449 артикулов, 21 форму и 1 200 авторских композиций для 213 артикулов. Сначала он автоматически обновляется до полной Beta 11 с 2 512 композициями. Следующее обновление добавляет инструменты Beta 13. Чтобы сразу получить Beta 13, установите полный пакет с vargov.ru поверх стартового.",
+          "В каталоге плагина есть 449 моделей. Справочник MCP охватывает 629 артикулов сайта. Укажите полный код, чтобы проверить доступность в плагине, настройки, размеры элементов и номера вариантов для своей редакции."
         ]
       },
       "en": {
         "title": "Full edition and 3ddd Edition",
         "steps": [
-          "Full Beta 12 supports 449 articles. Of these, 340 are adjustable, 44 are ready to place and 65 are available only through the gallery. The 2,512 designer compositions cover 214 articles. Some of those articles also have adjustable models. The 340 adjustable products offer 995 element size options in total.",
-          "The Full Beta 11 starter on 3ddd and 3dsky includes all 449 products, 21 shapes and 1,200 original layouts for 213 products. It first updates automatically to Full Beta 11 with 2,512 layouts. The next update adds the Beta 12 tools. To go straight to Beta 12, install the full package from vargov.ru over the starter.",
-          "The “Article” field lists 449 products available in the plug-in. The MCP reference covers 629 catalogue codes. Check the entry for plug-in availability, placement mode and built-in designer presets."
+          "Full Beta 13 supports 449 articles. Of these, 340 are adjustable, 44 are ready to place and 65 are available only through the gallery. The 2,512 designer compositions cover 214 articles. Some of those articles also have adjustable models. The 340 adjustable products offer 995 element size options in total.",
+          "The Full Beta 11 starter on 3ddd and 3dsky includes all 449 products, 21 shapes and 1,200 original layouts for 213 products. It first updates automatically to Full Beta 11 with 2,512 layouts. The next update adds the Beta 13 tools. To go straight to Beta 13, install the full package from vargov.ru over the starter.",
+          "The plug-in catalogue contains 449 models. The MCP reference covers 629 website codes. Supply the exact code to check availability, settings, element sizes and preset IDs for your edition."
+        ]
+      }
+    },
+    {
+      "id": "catalog",
+      "ru": {
+        "title": "Каталог, поиск по фото и избранное",
+        "steps": [
+          "Нажмите «Выбрать артикул из каталога Vargov®Design» вверху окна. В строке поиска введите артикул целиком, часть номера или название. Сузьте выбор по назначению, установке, материалу, цвету и размеру.",
+          "Для поиска по фото нажмите значок справа от строки поиска и выберите файл или перетащите фотографию в окно каталога. Поиск выполняется на компьютере. Сравните найденные карточки с образцом.",
+          "Нажмите сердечко в правом верхнем углу карточки. Заполненное сердечко означает, что модель сохранена в «Избранном». Нажмите его ещё раз, чтобы убрать модель. Последние выбранные модели находятся во вкладке «Недавние».",
+          "Если нужной карточки нет, нажмите «Сбросить», перейдите во «Все» и проверьте полный артикул с суффиксом. Выберите карточку, сверьте фотографию, размер и доступные расстановки. Подтвердите выбор кнопкой с артикулом."
+        ]
+      },
+      "en": {
+        "title": "Catalogue, photo search and favourites",
+        "steps": [
+          "Click “Choose a SKU from the Vargov®Design catalogue” at the top of the window. Enter the full code, part of the number or the product name. Narrow the results by purpose, installation, material, colour and size.",
+          "For photo search, click the icon to the right of the search box and choose a file, or drag a photo into the catalogue window. The search runs on your computer. Compare the results with your reference.",
+          "Click the heart in the top right of a card to save the model to your favourites. A filled heart marks a saved model. Click it again to remove the model. Recent lists your latest selections.",
+          "If the card is missing, reset the filters, switch to All and check the full code including any suffix. Choose a card, review the photo, size and available layouts and confirm with the button bearing its code."
         ]
       }
     },
@@ -154,7 +175,7 @@
           "Откройте «Форма композиции» и выберите форму по значку. На панели по-прежнему 21 форма. Порядок значков не изменился. Векторные значки остаются чёткими при масштабировании окна. Изменения настраиваемой композиции видны в окне проекции.",
           "Формы в порядке панели — куб / параллелепипед, шар, полусфера, конус, цилиндр, пирамида, каскад, кольцо, волна, спираль, капля / параболоид, линза, воронка, рамка, дуга / лента, змейка, винт, ярусы, чаша, клин, биоформа.",
           "Начните со «Средней» плотности. «Воздушная» даёт больше пространства между элементами, «Насыщенная» уменьшает расстояния. Для точного количества выберите «Настроить».",
-          "Для новой композиции количество элементов зависит от габаритов и плотности. В режиме «Настроить» можно задать от 1 до 1 500 элементов. Этот диапазон доступен в полной Beta 12 и в стартовом пакете Full Beta 11 с 3ddd. Для старых сцен могут действовать прежние ограничения. Если места мало, увеличьте габариты, уменьшите количество или выберите элементы меньшего размера."
+          "Для новой композиции количество элементов зависит от габаритов и плотности. В режиме «Настроить» можно задать от 1 до 1 500 элементов. Этот диапазон доступен в полной Beta 13 и в стартовом пакете Full Beta 11 с 3ddd. Для старых сцен могут действовать прежние ограничения. Если места мало, увеличьте габариты, уменьшите количество или выберите элементы меньшего размера."
         ]
       },
       "en": {
@@ -163,7 +184,7 @@
           "Open “Composition shape” and select a shape by its icon. All 21 shapes keep their familiar order. The vector icons stay sharp as the interface scales. Adjustable compositions update in the viewport.",
           "In panel order the shapes are cube / box, sphere, dome, cone, cylinder, pyramid, cascade, ring, wave, spiral, drop / paraboloid, lens, funnel, frame, arc / ribbon, serpentine, helix, tiers, bowl, wedge, bioform.",
           "Start with medium density. Airy increases the space between elements and dense reduces it. Choose the custom option to enter an exact count.",
-          "Dimensions and density determine the element count in a new composition. The custom range of 1 to 1,500 elements applies to Full Beta 12 and to the Full Beta 11 starter from 3ddd. Older scenes may retain their original limits. If space is tight, enlarge the zone, reduce the count or use smaller elements."
+          "Dimensions and density determine the element count in a new composition. The custom range of 1 to 1,500 elements applies to Full Beta 13 and to the Full Beta 11 starter from 3ddd. Older scenes may retain their original limits. If space is tight, enlarge the zone, reduce the count or use smaller elements."
         ]
       }
     },
@@ -192,7 +213,7 @@
         "title": "Дополнительные диоды G4",
         "steps": [
           "Если модель и выбранные размеры поддерживают G4, включите «Добавить диоды в композицию». Введите нужное количество в поле G4. В новых композициях можно задать от 1 до 500 дополнительных источников, если для них достаточно места. При редактировании старой сцены учитывайте предел, указанный в поле.",
-          "Для уже размещённой композиции сначала выделите её деталь или центральный кубик и нажмите «Изменить выбранную». Затем в «Параметрах» включите «Добавить диоды в композицию», задайте число G4, проверьте результат во вьюпорте и нажмите «Применить». Если внизу видна кнопка «Изменить выбранную», число в панели относится к следующему размещению.",
+          "Если композиция уже в сцене, выделите деталь или контур и нажмите «Изменить» рядом с артикулом. В зависимости от режима кнопка может называться «Изменить выбранную». В разделе «Параметры» включите «Добавить диоды в композицию», задайте число G4 и проверьте результат во вьюпорте. Нажмите «Применить». При простом выделении параметры доступны для просмотра.",
           "Количество G4 задаётся отдельно от числа основных элементов. Для этих дополнительных источников панель показывает по 2 Вт на штуку. Это значение относится только к добавленным G4.",
           "Чтобы убрать дополнительные источники, отключите эту опцию во время редактирования и примените изменения. Основные элементы сохранятся."
         ]
@@ -201,7 +222,7 @@
         "title": "Optional G4 lamps",
         "steps": [
           "If the product and selected sizes support G4 lamps, enable “Add G4 lamps to the composition”. For a new composition, enter 1 to 500 extra lamps in the G4 field, subject to available space. When editing an older scene, check the limit shown for that field.",
-          "For an existing composition, select a part or the central cube and click “Edit selected” first. In Parameters enable “Add G4 lamps to the composition”, set the G4 count, check the preview and click “Apply”. While “Edit selected” is still visible, the panel count is for the next placement.",
+          "For an existing composition, select a part or its outline. Click “Edit” next to the product code or “Edit selected” if that label is shown. In Parameters enable “Add G4 lamps to the composition”, enter the G4 count and check the preview. Click “Apply”. Selecting a composition alone only displays its settings.",
           "The G4 count is separate from the main element count. The panel shows 2 W per extra G4 lamp. This figure covers only the additional lamps.",
           "To remove the extra lamps, switch the option off while editing and apply the change. The main elements stay in place."
         ]
@@ -212,42 +233,42 @@
       "ru": {
         "title": "Авторские композиции и готовые модели",
         "steps": [
-          "Если для модели доступна галерея, нажмите «Авторские композиции». В разделе «Форма композиции» эта плитка занимает ширину трёх обычных ячеек. У готовой модели ищите её под фотографией. Если идёт редактирование, сначала сохраните или отмените текущие изменения.",
-          "Во встроенной галерее выберите миниатюру и проверьте номер варианта. Нажмите кнопку выбора точки и укажите нужную поверхность. Нажатие «К параметрам» оставит размещённую композицию в сцене.",
+          "Выделите композицию или выберите артикул в каталоге. В разделе «Форма композиции» нажмите «Авторские композиции». Для готовой модели ищите кнопку под фотографией. Сверьте артикул в заголовке галереи. Если вы редактировали другую композицию, сначала примените или отмените изменения.",
+          "Выберите миниатюру. Проверьте номер, размеры и количество элементов. Для отдельной композиции нажмите кнопку выбора точки и укажите поверхность. Для замены существующего подвеса выберите «Заменить на месте», если кнопка доступна.",
           "У авторского варианта размеры и расположение элементов заданы дизайнером. Для своего размера используйте настраиваемый режим, если он предусмотрен для выбранной модели. У готовых моделей может быть только кнопка размещения.",
           "Если после установки с 3ddd нет нужного варианта, проверьте подключение к интернету и дождитесь бесплатного обновления галереи с 1 200 до 2 512 композиций. Можно сразу установить полный пакет с vargov.ru. Если у артикула нет встроенных вариантов, кнопка «3ddd ↗» открывает подборку на площадке. Условия скачивания определяет площадка.",
-          "В полной Beta 12 авторские композиции доступны для 214 артикулов. В стартовом установщике с 3ddd до обновления они доступны для 213 артикулов."
+          "В полной Beta 13 авторские композиции доступны для 214 артикулов. В стартовом установщике с 3ddd до обновления они доступны для 213 артикулов."
         ]
       },
       "en": {
         "title": "Designer compositions and ready models",
         "steps": [
-          "When a gallery is available, click “Original compositions”. In the “Composition shape” section this tile spans three standard cells. For a ready-made model, look below the photo. If you are editing, save or discard the current changes first.",
-          "In the embedded gallery, select a thumbnail and check the variant number. Click the placement button and pick the indicated surface. “Back to settings” keeps the placed composition in the scene.",
+          "Select a composition or choose a product from the catalogue. Under “Composition shape” click “Original compositions”. For a ready model, look below the photo. Check the code in the “Author compositions” gallery title. Finish or cancel any edits to another composition first.",
+          "Choose a thumbnail and check the preset ID, dimensions and element count. To add a separate composition, click the point selection button and pick a surface. To replace an existing pendant, use “Replace in place” when available.",
           "Designer presets preserve the original dimensions and arrangement. To change dimensions, use the adjustable mode if available for your model. A ready model may offer placement only.",
           "If a preset is missing after installation from 3ddd, check your internet connection and allow the free update to expand the gallery from 1,200 to 2,512 presets. You can also install the complete package directly from vargov.ru. When a product has no built-in presets, the “3ddd ↗” button opens an external collection. The platform’s download terms apply.",
-          "Full Beta 12 includes original layouts for 214 products. The 3ddd starter covers 213 products before the first update."
+          "Full Beta 13 includes original layouts for 214 products. The 3ddd starter covers 213 products before the first update."
         ]
       }
     },
     {
       "id": "edit",
       "ru": {
-        "title": "Перемещение, сохранение и повторная правка",
+        "title": "Просмотр параметров, правка и сохранение",
         "steps": [
-          "Перемещайте композицию целиком в плоскости потолка. При изменении высоты и отступа проверьте крепления и нижнюю точку на виде сбоку.",
-          "Для настраиваемой модели нажмите «Применить», затем сохраните MAX. Чтобы вернуться к настройкам после открытия сцены, выделите одну деталь или корневой объект и нажмите «Изменить выбранную».",
-          "«Отменить» или закрытие окна до применения убирает новую пробную композицию. При редактировании уже сохранённой композиции отмена возвращает исходные параметры. Шаги доступны и в истории Undo/Redo самого Max.",
-          "После отмены через Ctrl+Z выберите объект заново. При смене состава плагин может пересоздать детали. Закончите настройку до ручного редактирования геометрии и материалов. Храните копию исходной сцены."
+          "Выделите деталь, центральный кубик или видимый контур одной композиции. Плагин покажет её артикул и доступные параметры. Если снять выделение, параметры этой композиции скроются. Для новой композиции выберите артикул в каталоге.",
+          "Чтобы изменить уже размещённую модель, нажмите «Изменить» с её артикулом или «Изменить» в строке помещения. У фиксированных расстановок настройки недоступны. Для отдельной копии используйте «Создать новую» и укажите другую точку размещения.",
+          "Проверьте изменения во вьюпорте. «Применить» сохраняет их в сцене. «Отменить» возвращает прежние параметры или убирает новую пробную композицию. При закрытии окна во время правки можно продолжить работу, отменить изменения или применить их и закрыть окно.",
+          "Сохраните сам файл MAX. После повторного открытия выделите композицию и нажмите «Изменить». После Undo или Redo выберите её заново. Ручное изменение иерархии, геометрии и модификаторов может помешать дальнейшей правке через плагин."
         ]
       },
       "en": {
-        "title": "Move, save and edit again",
+        "title": "Inspect settings, edit and save",
         "steps": [
-          "Move the composition as a unit along the ceiling plane. Check the mounts and lowest point in a side view after changing the height or offset.",
-          "For an adjustable composition, click “Apply”, then save the MAX scene. After reopening, select one component or its root and click “Edit selected”.",
-          "“Cancel” or closing the window before applying removes a new preview. When editing an existing composition, cancellation restores its previous settings. Max also tracks individual changes in Undo and Redo.",
-          "Reselect after Ctrl+Z. Changing the set of parts can rebuild geometry. Finish the layout before making manual edits to parts or materials. Keep a copy of the original scene."
+          "Select a part, the central cube or the visible outline of one composition. The plug-in shows its code and available settings. Clearing the selection hides those settings. Choose a code from the catalogue to start a new composition.",
+          "To change a placed model, click “Edit” with its code or “Edit” in its room row. Fixed layouts have no editable parameters. To start a separate composition, click “Create new” and pick another location.",
+          "Check the changes in the viewport. “Apply” commits them to the scene. “Cancel” restores the previous settings or removes a new preview. Closing the window during editing offers “Continue editing”, “Discard changes” and “Apply changes and close”.",
+          "Save the MAX file itself. After reopening, select the composition and click “Edit”. Reselect it after Undo or Redo. Manual changes to the hierarchy, geometry or modifiers can prevent further plug-in edits."
         ]
       }
     },
@@ -257,7 +278,7 @@
         "title": "Материалы и рендер в Corona",
         "steps": [
           "Проверьте, что Corona установлена для вашей версии Max. В Render Setup выберите Corona, установите камеру и настройте освещение и экспозицию интерьера. Сделайте небольшой пробный рендер.",
-          "В полной Beta 12 материалы Corona для новых композиций автономны. Вместо внешних растровых текстур используются встроенные карты 3ds Max. Для тросов, проводов и потолочных креплений заданы общие материалы, для светящихся деталей используется CoronaLightMtl. Старые сцены автоматически не пересобираются.",
+          "В полной Beta 13 материалы Corona для новых композиций автономны. Вместо внешних растровых текстур используются встроенные карты 3ds Max. Для тросов, проводов и потолочных креплений заданы общие материалы, для светящихся деталей используется CoronaLightMtl. Старые сцены автоматически не пересобираются.",
           "Для изменения отделки или яркости выберите материал детали пипеткой в редакторе материалов 3ds Max. Рисунок процедурных карт и отражения могут отличаться от авторского рендера. При сообщении Missing DLL проверьте совместимость Corona и 3ds Max."
         ]
       },
@@ -265,8 +286,172 @@
         "title": "Materials and rendering in Corona",
         "steps": [
           "Check that Corona is installed for your Max release. In Render Setup choose Corona, set the camera, light the interior and adjust exposure. Start with a small test render.",
-          "Full Beta 12 includes self-contained Corona materials for new compositions. Built-in 3ds Max maps replace external bitmap textures. Cables, wires and ceiling mounts have standard material presets. Emissive parts use CoronaLightMtl. Existing scenes are not rebuilt automatically.",
+          "Full Beta 13 includes self-contained Corona materials for new compositions. Built-in 3ds Max maps replace external bitmap textures. Cables, wires and ceiling mounts have standard material presets. Emissive parts use CoronaLightMtl. Existing scenes are not rebuilt automatically.",
           "To adjust a finish or brightness, sample the part in the 3ds Max Material Editor. Procedural patterns and reflections can differ from the original render. If you see Missing DLL, check that Corona is compatible with your version of 3ds Max."
+        ]
+      }
+    },
+    {
+      "id": "tools",
+      "ru": {
+        "title": "Что нового в Beta 13 и почему «Инструменты PRO» неактивны",
+        "steps": [
+          "«Инструменты PRO» входят в бесплатную полную версию. Раздел активен, когда в сцене есть хотя бы одна композиция Vargov®Design. В пустой сцене начните с кнопки каталога вверху, разместите первую композицию и завершите размещение.",
+          "Выделите композицию для просмотра параметров. В разделе «Проект, помещения, композиции» задайте помещения. В нужной строке нажмите «Изменить» для правки, круглую стрелку «Вариант композиции» для другой раскладки или «Заменить модель» для выбора модели и авторской расстановки.",
+          "«Разместить над объектом» позволяет создать новый подвес или перенести существующий. «Выбрать плоскость пола» задаёт уровень чистого пола. В «Спецификации и стоимости» можно открыть, сохранить или отправить PDF по одной композиции либо по всему проекту.",
+          "В этом же разделе можно открыть композицию в конфигураторе или применить ссылку. Настройки видимости во вьюпорте находятся внизу основного окна."
+        ]
+      },
+      "en": {
+        "title": "What’s new in Beta 13 and why Tools PRO is disabled",
+        "steps": [
+          "Tools PRO is included in the free full edition. It becomes active when the scene contains at least one Vargov®Design composition. In an empty scene, use the catalogue button at the top, place your first composition and finish placement.",
+          "Select a composition to inspect its settings. Open “Project, rooms, compositions” to name the rooms. In the relevant row, click “Edit” for settings, the “Composition variant” circular arrow for another arrangement or “Replace model” to choose a model or designer preset.",
+          "“Place above object” lets you create a pendant or move an existing one. “Select floor plane” sets the finished floor level. “Specification and pricing” lets you open, save or share a PDF for one composition or the whole project.",
+          "You can also open a layout in the configurator or apply a link here. Viewport visibility is at the bottom of the main window."
+        ]
+      }
+    },
+    {
+      "id": "project",
+      "ru": {
+        "title": "Проект, помещения и варианты композиции",
+        "steps": [
+          "После размещения откройте «Инструменты PRO» → «Проект, помещения, композиции». Введите название проекта и подпишите помещение в каждой строке. Если состав сцены изменился, нажмите «Обновить».",
+          "Нажмите номер с артикулом слева, чтобы выделить в сцене именно эту позицию. Так можно различать одинаковые модели в разных помещениях. Для настройки нажмите «Изменить» в той же строке.",
+          "Для настраиваемой композиции круглая стрелка «Вариант композиции» создаёт другую раскладку при том же артикуле, форме и габаритах. Дождитесь обновления во вьюпорте и нажмите «Применить» или «Отменить».",
+          "Нажмите «Сохранить названия», затем сохраните файл MAX. Проверьте номера, названия и состав позиций перед выпуском общей спецификации."
+        ]
+      },
+      "en": {
+        "title": "Project, rooms and composition variants",
+        "steps": [
+          "After placement, open Tools PRO → “Project, rooms, compositions”. Enter a project name and name the room in each row. If the scene has changed, click “Refresh”.",
+          "Click the number and product code on the left to select that exact item in the scene. This distinguishes identical models in different rooms. Click “Edit” in the same row to adjust it.",
+          "For an adjustable composition, the “Composition variant” circular arrow generates a new arrangement with the same product, shape and dimensions. Wait for the viewport to update and click “Apply” or “Cancel”.",
+          "Click “Save names”, then save the MAX file. Check the numbers, names and contents before exporting the project specification."
+        ]
+      }
+    },
+    {
+      "id": "replace",
+      "ru": {
+        "title": "Как заменить модель или авторскую композицию на месте",
+        "steps": [
+          "Завершите текущую правку. Откройте «Инструменты PRO» → «Проект, помещения, композиции». В строке нужного подвеса нажмите «Заменить модель». Проверьте артикул и помещение.",
+          "Для готовой расстановки выберите карточку и нажмите «Авторские композиции» с артикулом. Для того же артикула можно выделить подвес в сцене и открыть «Форма композиции» → «Авторские композиции».",
+          "Выберите миниатюру и проверьте габариты. Нажмите «Заменить на месте». Сохранятся точка на потолке, поворот и помещение. «Выбрать точку на потолке» размещает отдельную композицию. Замена на месте доступна для совместимых потолочных вариантов.",
+          "Авторские размеры и раскладка фиксированы. Чтобы снова менять параметры, откройте «Заменить модель» в той же строке и выберите доступный настраиваемый вариант. При смене модели проверьте размеры элементов и дополнительные G4. Если открыта правка, нажмите «Применить»."
+        ]
+      },
+      "en": {
+        "title": "Replace a model or designer preset in place",
+        "steps": [
+          "Finish the current edit. Open Tools PRO → “Project, rooms, compositions”. In the pendant’s row, click “Replace model”. Check the product code and room.",
+          "To use a preset, choose a card and click “Author compositions” with the product code. For the same code you can also select the pendant in the scene and open “Composition shape” → “Original compositions”.",
+          "Select a thumbnail and review its dimensions. Click “Replace in place” to keep the ceiling point, rotation and room. “Pick a point on the ceiling” places a separate composition. In-place replacement requires a compatible ceiling layout.",
+          "Designer layouts have fixed dimensions and arrangements. To adjust settings again, click “Replace model” in the same row and choose an available editable version. Check element sizes and extra G4 lamps after changing a model. Click “Apply” if editing is active."
+        ]
+      }
+    },
+    {
+      "id": "placement",
+      "ru": {
+        "title": "Новый или существующий подвес над столом или островом",
+        "steps": [
+          "Завершите правку кнопкой «Применить» или «Отменить». Если «Инструменты PRO» неактивны, сначала разместите первую композицию через каталог.",
+          "Для переноса существующего подвеса выделите в сцене один стол или остров. В «Инструментах PRO» откройте «Разместить над объектом». Сверьте название и размеры мебели. Нажмите «Композиция в сцене» и щёлкните по детали нужного подвеса. Выбирать артикул заново не требуется.",
+          "Подвес переместится по центру и вдоль длинной стороны объекта. Его размеры, уровень потолка, высота низа и помещение сохранятся. Если по высоте подвес пересекает мебель, перенос блокируется. Проверьте зазоры сбоку.",
+          "Для нового подвеса выберите настраиваемый артикул в каталоге и выделите мебель. В «Разместить над объектом» задайте длину, ширину, зазор от верха мебели до низа подвеса и ориентир отступа от потолка. Нажмите «Разместить новую», укажите горизонтальную плоскость потолка, проверьте результат и нажмите «Применить»."
+        ]
+      },
+      "en": {
+        "title": "Place a new or existing pendant above a table or island",
+        "steps": [
+          "Finish editing with “Apply” or “Cancel”. If Tools PRO is disabled, place your first composition from the catalogue.",
+          "To move an existing pendant, select one table or island in the scene. Open Tools PRO → “Place above object”. Check the furniture name and dimensions. Click “Composition in scene” and pick a part of the pendant. You do not need to choose its code again.",
+          "The pendant moves to the centre and aligns with the object’s long side. Its dimensions, ceiling elevation, bottom height and room stay the same. The move is blocked if the pendant overlaps the furniture vertically. Check clearance in a side view.",
+          "For a new pendant, choose an adjustable product from the catalogue and select the furniture. In “Place above object” set the length, width, bottom clearance above the furniture and approximate ceiling gap. Click “Place new”, pick a horizontal ceiling plane, check the result and click “Apply”."
+        ]
+      }
+    },
+    {
+      "id": "floor",
+      "ru": {
+        "title": "Чистый пол и фиксация высоты низа",
+        "steps": [
+          "В сцене с композицией откройте «Инструменты PRO» → «Выбрать плоскость пола» и щёлкните по горизонтальной поверхности чистого пола. На кнопке появится отметка выбранной плоскости. Значение «Пол · 0 мм» означает уровень нуля сцены.",
+          "При редактировании настраиваемого подвеса включите «Фиксировать высоту низа». Введите расстояние от чистого пола до нижней точки в миллиметрах. При изменении высоты облака плагин пересчитает отступ от потолка. Проверьте результат сбоку и нажмите «Применить».",
+          "Если пол переместили или удалили, укажите плоскость заново либо отключите фиксацию. «Сбросить» снимает предварительный выбор пола. Отметка плоскости относительно нуля сцены и расстояние от пола до низа подвеса измеряются от разных точек."
+        ]
+      },
+      "en": {
+        "title": "Finished floor and locking the bottom height",
+        "steps": [
+          "In a scene containing a composition, open Tools PRO → “Select floor plane” and pick a horizontal finished floor surface. The button shows the elevation of that plane. “Floor · 0 mm” means the floor is at scene zero.",
+          "While editing an adjustable pendant, enable “Lock bottom height”. Enter the distance from the finished floor to the lowest point in millimetres. Changing the cloud height recalculates the ceiling offset. Check the side view and click “Apply”.",
+          "If the floor moves or is deleted, pick the plane again or unlock the height. “Reset” clears a preliminary floor selection. Floor elevation is measured from scene zero. Bottom height is measured from the chosen floor."
+        ]
+      }
+    },
+    {
+      "id": "links",
+      "ru": {
+        "title": "Как перенести расстановку между конфигуратором и 3ds Max",
+        "steps": [
+          "На https://vargov.design/ нажмите «Поделиться конфигурацией». Для новой композиции откройте каталог вверху окна плагина и вставьте ссылку в строку поиска. Проверьте параметры и укажите точку размещения.",
+          "Для замены настроек существующей композиции выделите её, откройте «Инструменты PRO» и «Ссылка из конфигуратора». Вставьте ссылку и нажмите «Применить» под полем. Проверьте результат и завершите редактирование кнопкой «Применить» внизу окна. Подходит поддерживаемая настраиваемая композиция.",
+          "Для обратного перехода выделите в сцене композицию с доступной ссылкой и нажмите «Открыть в конфигураторе». Если кнопка подсказывает выбрать композицию, выделите деталь или артикул в списке проекта и повторите действие."
+        ]
+      },
+      "en": {
+        "title": "Transfer a layout between the configurator and 3ds Max",
+        "steps": [
+          "Click “Share configuration” on https://vargov.design/. For a new composition, open the catalogue at the top of the plug-in window and paste the link into the search box. Review the settings and choose the placement point.",
+          "To change an existing adjustable composition, select it, expand Tools PRO and open “Link from configurator”. Paste a supported link and click “Apply” below the field. Review the layout and finish editing with “Apply” at the bottom of the window.",
+          "To go back to the website, select a scene composition with an available link and click “Open in configurator”. If the button prompts you to select a composition, click a part in the scene or the code in the project list and try again."
+        ]
+      }
+    },
+    {
+      "id": "viewport",
+      "ru": {
+        "title": "Габаритные рамки, контур и скрытие креплений",
+        "steps": [
+          "Выделите композицию или одну её деталь. Внизу окна найдите «Видимость во вьюпорте». «Габаритные рамки» показывают каждый элемент в сборе одной рамкой вместе с диодом и металлическими деталями.",
+          "«Скрыть тросы и провода» скрывает также потолочные крепления. От низа подвеса до потолка остаётся общий контур. В плане он квадратный, прямоугольный, круглый или овальный в зависимости от формы и пропорций. Отдельные детали могут выходить за номинальный размер расстановки.",
+          "В окне проекции наведите курсор на серую линию контура и щёлкните, чтобы выделить всю композицию. В текущем сеансе это работает и после закрытия окна плагина. Если контур не виден, проверьте отображение вспомогательных объектов и попробуйте выбрать центральный кубик или деталь.",
+          "Оба флажка можно включать вместе. Они меняют отображение во вьюпорте. В рендере сохраняются исходные элементы, тросы и крепления."
+        ]
+      },
+      "en": {
+        "title": "Bounding boxes, outline and hiding mounts",
+        "steps": [
+          "Select a composition or one of its parts. Find “Viewport visibility” at the bottom of the window. “Bounding boxes” shows one box per assembled element, including the lamp and metal parts.",
+          "“Hide cables and wires” also hides the ceiling mounts. An overall outline runs from the bottom of the pendant to the ceiling. Its plan is square, rectangular, circular or oval according to shape and proportions. Individual parts may project beyond the nominal layout dimensions.",
+          "Hover over a grey outline edge in a viewport and click to select the whole composition. In the current session this also works after closing the plug-in window. If the outline is missing, check helper visibility and try selecting the central cube or a part.",
+          "Both options can be enabled together. They affect the viewport. The original elements, cables and mounts remain in the render."
+        ]
+      }
+    },
+    {
+      "id": "pdf",
+      "ru": {
+        "title": "Как открыть, сохранить или передать спецификацию PDF",
+        "steps": [
+          "Завершите размещение и нажмите «Применить». Проверьте названия в разделе проекта. Выберите RU или EN. Откройте «Инструменты PRO» → «Спецификация и стоимость».",
+          "Для одной позиции выделите её в сцене или нажмите артикул в строке помещения и выберите «Выбранная композиция». Для общей спецификации выберите «Весь проект». В документ войдут распознанные композиции проекта.",
+          "Нажмите «Открыть PDF» для просмотра или «Сохранить PDF» для выбора папки. Сверьте номера, помещения, артикулы, размеры и количество элементов. Фотография показывает модель, схемы отражают геометрию сцены. QR-код добавляется при наличии точной ссылки.",
+          "«Поделиться PDF» открывает выбор приложения в Windows. Также можно перетащить эту кнопку в чат или письмо, если приложение принимает файлы. Для заказа и монтажа отдельно согласуйте техническое задание с фабрикой."
+        ]
+      },
+      "en": {
+        "title": "Open, save or share a PDF specification",
+        "steps": [
+          "Finish placement and click “Apply”. Check the project and room names. Choose RU or EN. Open Tools PRO → “Specification and pricing”.",
+          "For one item, select it in the scene or click the product code in the room row and choose “Selected composition”. Choose “Entire project” to include all recognised compositions in the project.",
+          "Click “Open PDF” to review the document or “Save PDF” to choose a folder. Check the item numbers, rooms, codes, dimensions and element counts. The photo illustrates the product. The diagrams reflect the scene geometry. A QR code is included when an exact link is available.",
+          "“Share PDF” opens Windows Share. You can also drag the button into a chat or email if the application accepts files. Agree on a separate technical brief with the factory for production and installation."
         ]
       }
     },
@@ -275,17 +460,17 @@
       "ru": {
         "title": "Как запросить стоимость",
         "steps": [
-          "Разверните «Узнать стоимость». Проверьте сформированный текст, артикул и параметры или номер авторского варианта. Для расчёта важны выбранная комплектация и количество.",
-          "Выберите Telegram, WhatsApp, MAX или почту. В MAX вставьте подготовленный текст из буфера обмена. Проверьте получателя и сообщение, затем отправьте его самостоятельно.",
-          "Цену рассчитывают по проекту. Для изготовления и монтажа требуется согласованное техническое задание. Вопросы по плагину можно отправить на info@vargov.ru."
+          "Откройте «Инструменты PRO» → «Спецификация и стоимость». Укажите «Выбранная композиция» или «Весь проект». Нажмите «Открыть PDF» и проверьте, что в документе нужные позиции.",
+          "Выберите Telegram, WhatsApp, MAX или почту. Для мессенджера вставьте скопированный PDF в беседу. В письме проверьте адрес и вложение. Если приложение не открылось или файл не прикрепился, сохраните PDF и приложите вручную к письму на info@vargov.ru.",
+          "Добавьте вопрос о стоимости и отправьте сообщение самостоятельно. Расчёт подготовит фабрика."
         ]
       },
       "en": {
         "title": "Request a quote",
         "steps": [
-          "Expand “Request a quote”. Check the draft, article code and dimensions or preset number. The selected configuration and quantity matter for pricing.",
-          "Choose Telegram, WhatsApp, MAX or email. In MAX, paste the prepared text from the clipboard. Review the recipient and message before sending it yourself.",
-          "The team quotes each project individually. Production and installation require an approved technical specification. Contact info@vargov.ru for plug-in support."
+          "Open Tools PRO → “Specification and pricing”. Choose “Selected composition” or “Entire project”. Click “Open PDF” and check the contents.",
+          "Choose Telegram, WhatsApp, MAX or email. Paste the copied PDF into the chat. For email, check the recipient and attachment. If the app does not open or the file is missing, save the PDF and attach it manually to a message to info@vargov.ru.",
+          "Add your pricing question and send the message yourself. The factory will prepare the quote."
         ]
       }
     },
@@ -294,7 +479,8 @@
       "ru": {
         "title": "Что делать, если точка не выбирается или пропала кнопка",
         "steps": [
-          "При сообщении “Finish picking the ceiling point first” нажмите Esc или правую кнопку мыши, дождитесь возврата окна и завершите текущую операцию. Если сообщение повторяется в старой сборке, сохраните сцену, перезапустите Max и установите полную Beta 12.",
+          "Если после «Разместить новую» окно пропало, 3ds Max ждёт выбора точки. Нажмите «Отменить» на компактной панели, Esc при активном окне Max или правую кнопку мыши. Повторное нажатие значка плагина во время выбора точки тоже возвращает окно. Если уже началась сборка модели, дождитесь её окончания.",
+          "Если не выбирается поверхность, проверьте привязки и перекрывающие объекты. Для подвеса укажите горизонтальную грань потолка, для бра вертикальную стену, для торшера ровный пол. После подсказки нажмите кнопку выбора ещё раз.",
           "Если точка не подходит, плагин вернёт вас к настройкам с подсказкой. Нажмите кнопку выбора ещё раз. Для подвеса нужна горизонтальная грань потолка, для бра — ровная вертикальная стена, для торшера — горизонтальный пол. Проверьте привязку и убедитесь, что нужную поверхность не закрывают другие объекты. Нажмите Esc или правую кнопку мыши для отмены.",
           "Если кнопки плагина нет, нажмите X и найдите Vargov 3D. Проверьте, что MZP установлен именно в активном профиле Max. При старом значке сохраните работу и перезапустите Max.",
           "Если недоступна правка, убедитесь, что выделена одна деталь настраиваемой композиции этой версии. После изменения иерархии, добавления модификаторов или анимации используйте сохранённую копию до ручных изменений. Проверьте, что в Max включена история отмены.",
@@ -304,7 +490,8 @@
       "en": {
         "title": "Troubleshooting picking, editing and toolbar issues",
         "steps": [
-          "If you see “Finish picking the ceiling point first”, press Esc or right-click, wait for the dialog to return and finish the current action. If this repeats in an older build, save the scene, restart Max and install full Beta 12.",
+          "If the window disappears after “Place new”, Max is waiting for a point. Click “Cancel” on the small panel, press Esc with Max in focus or right-click. Clicking the plug-in icon again during point selection also restores the window. If the model is already loading, wait for it to finish.",
+          "If a surface cannot be picked, check snaps and obstructing objects. Pick a horizontal ceiling face for a pendant, a vertical wall for a wall light or a level floor for a floor lamp. After the hint, click the pick button again.",
           "If the point is unsuitable, the plug-in returns to settings with a hint. Click the pick button again. Use a horizontal ceiling for pendants, a flat vertical wall for wall lights and a level floor for floor lamps. Check object snaps and make sure nothing blocks the surface. Press Esc or right-click to cancel.",
           "If the icon is missing, press X and search for Vargov 3D. Make sure you installed the MZP in the active Max profile. Save and restart Max if the old icon persists.",
           "If editing is unavailable, select one part of an adjustable composition created with this version. If you changed the hierarchy, added modifiers or animated parts, use a copy saved before those changes. Check that Undo is enabled.",
@@ -317,118 +504,21 @@
       "ru": {
         "title": "Обновление, удаление и условия использования",
         "steps": [
-          "Если у вас 3ddd Edition Beta 8 или более ранняя редакция с площадки, установите Beta 12 вручную. Полные версии Beta 9–11 получают обновления с vargov.ru. Для полной Beta 8 нужен доступ к GitHub. Перед ручной установкой сохраните копию сцены, завершите размещение или редактирование и закройте окно плагина. Распакуйте ZIP с vargov.ru и перетащите Vargov-3D-Setup.mzp во вьюпорт 3ds Max в том же профиле. Удалять предыдущую версию не нужно.",
+          "Для ручного обновления с прежней версии сохраните копию сцены, завершите выбор точки или правку и закройте окно плагина. Скачайте полный ZIP с vargov.ru, распакуйте его и перетащите Vargov-3D-Setup.mzp в окно проекции того же профиля Max. Удалять прежнюю установку не требуется. Для ранних 3ddd Edition используйте ручную установку. Полная Beta 8 получает обновления через GitHub, полные версии начиная с Beta 9 проверяют vargov.ru.",
           "В стартовой версии Full Beta 11 с 3ddd обновления включены по умолчанию. При открытии плагин проверяет обновления в фоне на vargov.ru. Если сервер недоступен, плагин обращается к GitHub. Он проверяет подпись данных обновления и контрольные суммы ZIP и MZP. После загрузки закройте и снова откройте окно плагина. Первое успешное обновление бесплатно расширит галерею с 1 200 до 2 512 композиций. Без подключения останется доступен установленный набор. Чтобы отключить автообновление, задайте переменную среды Windows VARGOV3D_AUTOUPDATE=0 и перезапустите 3ds Max.",
           "Для удаления откройте плагин, нажмите F11, выполните Vargov3D_Uninstall() в MAXScript Listener и подтвердите действие. Перезапустите Max. Уже размещённые объекты остаются в сценах.",
           "Плагин бесплатен для личных и коммерческих визуализаций. Перепродажа и отдельная передача моделей запрещены. Скачивайте ZIP по ссылке в этом руководстве.",
-          "После первого обновления стартового пакета с 3ddd проверьте версию в заголовке. Полная Beta 11 получит Beta 12 при следующем обновлении. Для прямого перехода установите полный пакет Beta 12 вручную в том же профиле Max."
+          "Для перехода с полной Beta 12 на Beta 13 после фоновой загрузки закройте и снова откройте плагин. Проверьте версию в заголовке. Для стартовой версии с 3ddd сначала устанавливается полная Beta 11, а при следующем обновлении Beta 13. Чтобы пропустить промежуточный шаг, установите полную Beta 13 вручную."
         ]
       },
       "en": {
         "title": "Update, uninstall and usage terms",
         "steps": [
-          "If you have 3ddd Edition Beta 8 or an earlier marketplace edition, install Beta 12 manually. Full Beta 9–11 receive updates from vargov.ru. Full Beta 8 needs GitHub access. For a manual update, save a copy of the scene, finish placement or editing, and close the plug-in window. Extract the ZIP from vargov.ru and drag Vargov-3D-Setup.mzp into a 3ds Max viewport in the same profile. You can leave the previous installation in place.",
+          "For a manual update, save a copy of the scene, finish picking or editing and close the plug-in window. Extract the full ZIP from vargov.ru and drag Vargov-3D-Setup.mzp into a viewport in the same Max profile. Leave the previous installation in place. Use manual installation for early 3ddd Editions. Full Beta 8 requires GitHub for updates. Full editions from Beta 9 onwards check vargov.ru.",
           "Automatic updates are enabled by default in the Full Beta 11 starter from 3ddd. When you open the plug-in, it checks vargov.ru in the background and tries GitHub if the server is unavailable. It verifies the signature on the update metadata and the ZIP and MZP checksums. Once the download finishes, close and reopen the plug-in window. The first successful update expands the gallery from 1,200 to 2,512 presets at no charge. Your installed presets remain available offline. To disable automatic updates, set the Windows environment variable VARGOV3D_AUTOUPDATE=0 and restart 3ds Max.",
           "To remove the plug-in, open it, press F11, run Vargov3D_Uninstall() in MAXScript Listener and confirm. Restart Max. Placed objects remain in saved scenes.",
           "The plug-in is free for personal and commercial visualization. Resale and separate redistribution of models are prohibited. Use the ZIP linked in this guide.",
-          "After the first 3ddd starter update, check the version in the title bar. Full Beta 11 will receive Beta 12 on its next update. To skip the intermediate step, install Full Beta 12 manually in the same Max profile."
-        ]
-      }
-    },
-    {
-      "id": "tools",
-      "ru": {
-        "title": "Что нового в Beta 12 и как открыть Инструменты PRO",
-        "steps": [
-          "Разверните «Инструменты» со значком PRO в основном окне. Все функции уже входят в полный установщик Beta 12. Оплата и отдельная загрузка инструментов не нужны.",
-          "В «Каталоге Vargov®Design» ищите по артикулу, названию и фильтрам или нажмите «По фото». Можно перетащить снимок в окно для подбора похожих моделей. Звёздочка добавляет модель в «Избранное». Последние выбранные модели находятся во вкладке «Недавние».",
-          "Чтобы попробовать другой артикул, выделите настраиваемую композицию, нажмите «Заменить модель» и выберите настраиваемую модель. Проверьте размеры элементов и дополнительные G4. Кнопка «Вариант композиции» меняет расстановку элементов с сохранением артикула, формы и габаритов. Для изменения существующей композиции сначала нажмите «Изменить выбранную», а после проверки нажмите «Применить».",
-          "В том же разделе можно разместить подвес над объектом, открыть расстановку в конфигураторе, применить ссылку и сохранить спецификацию в PDF. Переключатели видимости всегда доступны внизу окна."
-        ]
-      },
-      "en": {
-        "title": "What’s new in Beta 12 and where to find Tools PRO",
-        "steps": [
-          "Expand “Tools” with the PRO badge in the main window. All tools come with the full Beta 12 installer at no extra cost or download.",
-          "Open “Vargov®Design catalogue” to search by product code, name or filters. Choose “By photo” or drop an image into the window to find similar models. Click the star to save a favourite. The Recent tab lists your latest selections.",
-          "To try a different product, select an adjustable composition, click “Replace model” and choose another adjustable model. Check the element sizes and extra G4 lamps. “Composition variant” rearranges the elements while preserving the product code, shape and overall dimensions. For an existing composition, click “Edit selected” first and “Apply” after reviewing the result.",
-          "The same section lets you place a pendant above an object, open a layout in the configurator, apply a link and save a PDF specification. Viewport controls are always at the bottom of the window."
-        ]
-      }
-    },
-    {
-      "id": "placement",
-      "ru": {
-        "title": "Как разместить подвес над столом или островом",
-        "steps": [
-          "Завершите текущее размещение кнопкой «Применить» или «Отменить». Выберите настраиваемый артикул подвеса. В сцене выделите один объект с геометрией, например стол. Разверните «Инструменты PRO» и нажмите «Разместить над объектом».",
-          "Под кнопкой проверьте имя, габариты и угол объекта. Задайте длину и ширину композиции, зазор от верха объекта до низа подвеса и ориентир отступа от потолка.",
-          "Нажмите «Выбрать плоскость потолка» и укажите горизонтальную поверхность над объектом. Плагин рассчитает высоту и разместит композицию над центром объекта. Проверьте фактический просвет сбоку и нажмите «Применить»."
-        ]
-      },
-      "en": {
-        "title": "Place a pendant above a table or kitchen island",
-        "steps": [
-          "Finish the current placement with “Apply” or “Cancel”. Choose an adjustable pendant. Select a single object with geometry in the scene, such as a table. Expand Tools PRO and click “Place above object”.",
-          "Check the object name, dimensions and angle under the button. Set the composition length and width, bottom clearance above the object and approximate ceiling gap.",
-          "Click “Pick horizontal ceiling” and indicate a horizontal surface above the object. The plug-in calculates the height and centres the composition over the object. Check clearance in a side view and click “Apply”."
-        ]
-      }
-    },
-    {
-      "id": "links",
-      "ru": {
-        "title": "Как перенести расстановку между конфигуратором и 3ds Max",
-        "steps": [
-          "На https://configurator.vargov.ru/ нажмите «Поделиться конфигурацией». Для новой композиции вставьте полученную ссылку в поле «Артикул» и выберите точку размещения.",
-          "Для замены настроек существующей композиции выделите её, откройте «Инструменты PRO» и «Ссылка из конфигуратора». Вставьте ссылку и нажмите «Применить» под полем. Проверьте результат и завершите редактирование кнопкой «Применить» внизу окна. Подходит поддерживаемая настраиваемая композиция.",
-          "Чтобы открыть совместимую расстановку из Max в браузере, нажмите «Открыть в конфигураторе». Ссылку можно скопировать на сайте через «Поделиться конфигурацией»."
-        ]
-      },
-      "en": {
-        "title": "Transfer a layout between the configurator and 3ds Max",
-        "steps": [
-          "Choose “Share configuration” on https://vargov.design/. To place a new composition, paste the link into the Article field and pick a placement point.",
-          "To change an existing adjustable composition, select it, expand Tools PRO and open “Link from configurator”. Paste a supported link and click “Apply” below the field. Review the layout and finish editing with “Apply” at the bottom of the window.",
-          "To view a compatible layout from Max in a browser, click “Open in configurator”. Use “Share configuration” on the website to copy the link."
-        ]
-      }
-    },
-    {
-      "id": "viewport",
-      "ru": {
-        "title": "Видимость во вьюпорте и центральный кубик",
-        "steps": [
-          "Выделите композицию или одну из её деталей. Во время редактирования настройки относятся к текущей композиции. Блок «Видимость во вьюпорте» находится над нижними кнопками.",
-          "Включите «Габаритные рамки» для упрощённого вида или «Скрыть тросы и провода» для проверки расстановки. Обе настройки можно включить одновременно. Они влияют только на вид в окне проекции и не меняют рендер.",
-          "Центральный кубик служит для выбора композиции. На виде сверху рядом с ним видны логотип и артикул. Это вспомогательные обозначения для работы со сценой."
-        ]
-      },
-      "en": {
-        "title": "Viewport visibility and the central cube",
-        "steps": [
-          "Select a composition or one of its parts. While editing, the settings affect the current composition. Find “Viewport visibility” above the bottom buttons.",
-          "Enable “Bounding boxes” for a simpler display or “Hide cables and wires” to inspect the arrangement. You can enable both at once. These options affect the viewport only and leave the render unchanged.",
-          "Select the central cube to select a composition. In the top view, the logo and product code next to it help identify the model in the scene."
-        ]
-      }
-    },
-    {
-      "id": "pdf",
-      "ru": {
-        "title": "Как сохранить спецификацию проекта в PDF",
-        "steps": [
-          "Проверьте композиции Vargov®Design в сцене и завершите редактирование. Выберите язык кнопкой RU или EN. В «Инструментах PRO» нажмите «Спецификация в PDF».",
-          "Проверьте предложенное имя файла с артикулом и выберите папку. В PDF для каждой распознанной композиции отведена отдельная страница. Проверьте количество элементов, размеры и доступные ссылки на расстановки.",
-          "Используйте документ для обсуждения проекта и запроса стоимости. Для производства и монтажа согласуйте техническое задание с фабрикой."
-        ]
-      },
-      "en": {
-        "title": "Save a project specification as a PDF",
-        "steps": [
-          "Check the Vargov®Design compositions in the scene and finish editing. Select RU or EN. Expand Tools PRO and click “Specification PDF”.",
-          "Review the suggested file name with the product code and choose a folder. Each recognised composition has its own page. Check the element counts, dimensions and available links to the layouts.",
-          "Use this PDF to discuss the project and request a quote. Agree on a technical brief with the factory before production and installation."
+          "To upgrade from Full Beta 12 to Beta 13, close and reopen the plug-in after the background download. Check the window title. The 3ddd starter installs Full Beta 11 first and then Beta 13 on the next update. To skip the intermediate step, install Full Beta 13 manually."
         ]
       }
     },
@@ -437,8 +527,8 @@
       "ru": {
         "title": "Как получить помощь в Claude и ChatGPT",
         "steps": [
-          "В чате с подключённым Vargov®Design попросите «Покажи полную инструкцию по плагину 3ds Max» или задайте вопрос об отдельном шаге. Укажите артикул, номер варианта и версию в заголовке. Выберите в справке 3ddd Edition для стартовой галереи. Для новых инструментов и распределения вариантов полной Beta 12 дождитесь второго обновления после установки с 3ddd либо установите Beta 12 вручную.",
-          "Примеры вопросов — «Как установить MZP?», «Почему не выбирается потолок в 3ds Max?», «Доступны ли дополнительные G4 в плагине для моей модели?», «Как снова изменить композицию после открытия MAX?».",
+          "В чате с подключённым Vargov®Design попросите «Покажи полную инструкцию по плагину 3ds Max» или задайте вопрос об отдельном шаге. Укажите артикул, номер варианта и версию в заголовке. Выберите в справке 3ddd Edition для стартовой галереи. Для новых инструментов и распределения вариантов полной Beta 13 дождитесь второго обновления после установки с 3ddd либо установите Beta 13 вручную.",
+          "Примеры запросов — «Почему кнопка PRO в плагине 3ds Max серая?», «Как в плагине заменить подвес на авторскую композицию?», «Как в 3ds Max перенести подвес над столом?» или «Как сохранить в плагине PDF всего проекта?».",
           "Общий адрес удалённого сервера — https://vargov.ru/api/mcp. Инструмент ask_brand возвращает справку. В локальной сборке из исходников Vargov MCP доступен max_plugin_guide. Подсказки помогают выполнить шаги в Max. Чат сам не устанавливает плагин и не редактирует вашу сцену.",
           "Для отдельного FBX или IFC4 запросите экспорт через конфигуратор, указав размеры. Файл модели и установщик MZP выполняют разные задачи."
         ]
@@ -446,8 +536,8 @@
       "en": {
         "title": "Get help in Claude and ChatGPT",
         "steps": [
-          "In a chat connected to Vargov®Design, ask for the complete 3ds Max plug-in guide or help with a specific step. Supply the product code, preset ID and version from the title bar. Select 3ddd Edition for the starter gallery. To get the new tools and the layout assignments in Full Beta 12, let the 3ddd starter update twice or install Beta 12 manually.",
-          "Try “How do I install the MZP?”, “Why can’t I pick the ceiling in 3ds Max?”, “Does my model support extra G4 lamps in the plug-in?” or “How do I edit the composition after reopening a MAX file?”.",
+          "In a chat connected to Vargov®Design, ask for the complete 3ds Max plug-in guide or help with a specific step. Supply the product code, preset ID and version from the title bar. Select 3ddd Edition for the starter gallery. To get the new tools and the layout assignments in Full Beta 13, let the 3ddd starter update twice or install Beta 13 manually.",
+          "Try “Why is Tools PRO disabled in the 3ds Max plug-in?”, “How can I replace a pendant with a preset in the plug-in?”, “How do I move an existing pendant over a table in 3ds Max?” or “How can I export a project PDF from the plug-in?”.",
           "The remote server is https://vargov.ru/api/mcp. Use ask_brand for help. In a local build from Vargov MCP source, use max_plugin_guide. The chat can guide you through Max. It does not install the plug-in or edit your scene.",
           "For a separate FBX or IFC4 model, request a configurator export with dimensions. The MZP is an installer for the plug-in."
         ]

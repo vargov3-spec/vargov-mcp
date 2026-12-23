@@ -16,7 +16,7 @@ type Manual = {
 };
 export const maxTopics = ['start','install','requirements','editions','ceiling','dimensions','shapes','rotation',
   'g4','authors','edit','corona','quote','troubleshooting','update','mcp',
-  'tools','placement','links','viewport','pdf','all'] as const;
+  'tools','catalog','project','replace','placement','floor','links','viewport','pdf','all'] as const;
 export type MaxTopic = typeof maxTopics[number];
 
 export function maxGuide(manual: Manual, index: Record<string, Item>, lang: Language, topic: MaxTopic,

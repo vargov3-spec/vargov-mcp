@@ -87,7 +87,34 @@ try{
       assert(reply.text.length>90);
     }
   }
-  for (const topic of ['tools','placement','links','viewport','pdf']) assert(maxTopics.includes(topic));
+  assert.equal(guide.meta.release,'Beta 13');
+  assert.equal(guide.sections.length,25);
+  assert.equal(guide.meta.bytes,419402466);
+  assert.equal(guide.meta.sha256,'5e90b4cf2a45e2524562e7ad91adba24a9aa8a94472f61cedd13694e1ddac868');
+  assert.equal(guide.meta.zip,'https://vargov.ru/models/3ds-max/beta.13/Vargov-3D-Setup.zip');
+  for (const [topic,ru,en] of [
+    ['tools','первую композицию','first composition'],
+    ['catalog','сердечко','heart'],
+    ['project','Сохранить названия','Save names'],
+    ['replace','Заменить на месте','Replace in place'],
+    ['placement','Композиция в сцене','Composition in scene'],
+    ['floor','Фиксировать высоту низа','Lock bottom height'],
+    ['links','Ссылка из конфигуратора','Link from configurator'],
+    ['viewport','контур','outline'],
+    ['pdf','Весь проект','Entire project'],
+    ['quote','Спецификация и стоимость','Specification and pricing'],
+    ['troubleshooting','Отменить','Cancel']
+  ]) {
+    for(const [lang,expected] of [['ru',ru],['en',en]]) {
+      const result=await call({topic,lang});
+      assert(result.text.includes(expected),topic+' '+expected);
+      assert.equal(result.links.compact,'https://'+(lang==='ru'?'3ddd.ru':'3dsky.org')+'/3dmodels/show/vargov-r-design-dlia-3ds-max-2020-2027-corona');
+    }
+  }
+  const preset=await call({topic:'replace',lang:'ru',code:'LC0172',variant:'0'});
+  assert.equal(preset.items[0].preset.count,56);
+  assert.equal(preset.items[0].presetIds.length,7);
+  assert.equal((await call({topic:'replace',lang:'en',code:'LC0264'})).items[0].presetIds.length,10);
   const lamps=await call({topic:'g4',lang:'ru',code:'LC0260'});
   assert(lamps.items[0].g4 && lamps.items[0].sizes.includes('H300'));
   assert.match(lamps.text,/Изменить выбранную/);

@@ -12,9 +12,11 @@
 
 В локальной сборке из этой ветки после `npm ci` и `npm run build` запустите `node dist/index.js`. Инструмент `max_plugin_guide` принимает `topic`, `lang`, `code`, `edition` и `variant`. Для всех разделов передайте `{"topic":"all","lang":"ru"}`. Ресурс для чтения — `vargov://guides/3ds-max/ru`.
 
-**3ds Max 2020–2027 и Corona.** Поддержка версий 2026 и 2027 экспериментальная. [Скачать плагин Beta 12 · 419 МБ](https://vargov.ru/models/3ds-max/beta.12/Vargov-3D-Setup.zip) · [Инструкция](integrations/3ds-max/). В **Инструментах PRO** можно [найти модель по фото или сменить расстановку](integrations/3ds-max/GUIDE-RU.md#tools), [разместить подвес над столом](integrations/3ds-max/GUIDE-RU.md#placement), [перенести настройки по ссылке](integrations/3ds-max/GUIDE-RU.md#links) и [сохранить спецификацию в PDF](integrations/3ds-max/GUIDE-RU.md#pdf). Настройки [видимости во вьюпорте](integrations/3ds-max/GUIDE-RU.md#viewport) находятся внизу окна. Новые композиции используют автономные материалы Corona со встроенными картами 3ds Max.
+**3ds Max 2020–2027 и Corona.** Поддержка версий 2026 и 2027 экспериментальная. [Скачать плагин Beta 13 · 419 МБ](https://vargov.ru/models/3ds-max/beta.13/Vargov-3D-Setup.zip) · [Инструкция](integrations/3ds-max/). Начните с каталога и разместите первую композицию. После этого откройте «Инструменты PRO».
 
-Стартовый установщик Full Beta 11 на 3ddd и 3dsky включает все 449 артикулов, 21 форму и 1 200 авторских композиций для 213 артикулов. Сначала он автоматически обновляется до полной Beta 11 с 2 512 композициями. Следующее обновление добавляет инструменты Beta 12. Чтобы сразу получить Beta 12, установите полный пакет с vargov.ru поверх стартового.
+[Поиск по фото](integrations/3ds-max/GUIDE-RU.md#catalog) · [Названия помещений](integrations/3ds-max/GUIDE-RU.md#project) · [Замена на месте](integrations/3ds-max/GUIDE-RU.md#replace) · [Подвес над столом](integrations/3ds-max/GUIDE-RU.md#placement) · [Высота от пола](integrations/3ds-max/GUIDE-RU.md#floor) · [Ссылки](integrations/3ds-max/GUIDE-RU.md#links) · [Контур](integrations/3ds-max/GUIDE-RU.md#viewport) · [Спецификация PDF](integrations/3ds-max/GUIDE-RU.md#pdf)
+
+Стартовый установщик Full Beta 11 на 3ddd и 3dsky включает все 449 артикулов, 21 форму и 1 200 авторских композиций для 213 артикулов. Сначала он автоматически обновляется до полной Beta 11 с 2 512 композициями. Следующее обновление добавляет инструменты Beta 13. Чтобы сразу получить Beta 13, установите полный пакет с vargov.ru поверх стартового.
 
 Кнопка **«Авторские композиции»** доступна для всех 449 артикулов. Она открывает встроенную галерею или, если есть отметка **3ddd**, подборку Vargov в браузере.
 
@@ -95,9 +97,11 @@ Connect Claude or ChatGPT to [Vargov®Design MCP](https://vargov.ru/api/mcp). As
 
 For the local source build, run `npm ci`, `npm run build` and `node dist/index.js`. The `max_plugin_guide` tool accepts `topic`, `lang`, `code`, `edition` and `variant`. For all sections use `{"topic":"all","lang":"en"}`. Read the same guide at `vargov://guides/3ds-max/en`.
 
-**3ds Max 2020–2027 and Corona.** Support for 2026 and 2027 is experimental. [Download the Beta 12 plug-in · 419 MB](https://vargov.ru/models/3ds-max/beta.12/Vargov-3D-Setup.zip) · [Installation guide](integrations/3ds-max/#english). Use **Tools PRO** to [search by photo or try another layout](integrations/3ds-max/GUIDE-EN.md#tools), [centre a pendant over a table](integrations/3ds-max/GUIDE-EN.md#placement), [transfer settings by link](integrations/3ds-max/GUIDE-EN.md#links) and [save a PDF specification](integrations/3ds-max/GUIDE-EN.md#pdf). [Viewport visibility](integrations/3ds-max/GUIDE-EN.md#viewport) is at the bottom of the window. New compositions use self-contained Corona materials with native 3ds Max maps.
+**3ds Max 2020–2027 and Corona.** Support for 2026 and 2027 is experimental. [Download the Beta 13 plug-in · 419 MB](https://vargov.ru/models/3ds-max/beta.13/Vargov-3D-Setup.zip) · [Installation guide](integrations/3ds-max/#english). Start in the catalogue and place your first composition to enable Tools PRO.
 
-The Full Beta 11 starter on 3ddd and 3dsky includes all 449 products, 21 shapes and 1,200 original layouts for 213 products. It first updates automatically to Full Beta 11 with 2,512 layouts. The next update adds the Beta 12 tools. To go straight to Beta 12, install the full package from vargov.ru over the starter.
+[Photo search](integrations/3ds-max/GUIDE-EN.md#catalog) · [Room names](integrations/3ds-max/GUIDE-EN.md#project) · [Replace in place](integrations/3ds-max/GUIDE-EN.md#replace) · [Above a table](integrations/3ds-max/GUIDE-EN.md#placement) · [Floor height](integrations/3ds-max/GUIDE-EN.md#floor) · [Links](integrations/3ds-max/GUIDE-EN.md#links) · [Outline](integrations/3ds-max/GUIDE-EN.md#viewport) · [PDF specification](integrations/3ds-max/GUIDE-EN.md#pdf)
+
+The Full Beta 11 starter on 3ddd and 3dsky includes all 449 products, 21 shapes and 1,200 original layouts for 213 products. It first updates automatically to Full Beta 11 with 2,512 layouts. The next update adds the Beta 13 tools. To go straight to Beta 13, install the full package from vargov.ru over the starter.
 
 The **Original compositions** button is available for all 449 products. It opens the built-in gallery or, when marked **3ddd**, the Vargov collection in your browser.
 
