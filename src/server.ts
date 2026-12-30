@@ -8,7 +8,7 @@ import { bimGuide } from './bim.js';
 import { brandFacts } from './brand.js';
 import { dealerForCountry } from './dealers.js';
 import { exportSchema, export3D } from './export.js';
-import { readySchema, ready3D } from './ready.js';
+import { photoSchema, photoListing } from './photoListing.js';
 import { FORMS, SEARCH_LIMIT_DEFAULT, SEARCH_LIMIT_MAX, buildConfiguratorLink, compositionCard, isLinkError, searchCompositions } from './catalog.js';
 import { FAMILIES, LANGS, getData } from './data.js';
 import { configurationGuide, projectGuide } from './guides.js';
@@ -33,7 +33,7 @@ export function createServer(): McpServer {
         'Use search_compositions to find candidates for a room, get_composition for the card, build_configurator_link to open the 3D configurator with the plan dimensions and ceiling height, how_to_get_bim for the IFC4/FBX steps, brand_facts for the brand card, dealer_for_country for who supplies and installs in a given country. ' +
         'For the 3ds Max and Corona plug-in use max_plugin_guide in ru or en. Include the exact code, edition and preset ID if given. Use topic all for the full instructions. Beta 13 is the public download. Beta 15 is a local preview only. ' +
         'For setup questions use configuration_guide with the exact code, including its suffix. Follow the returned mode and ask for missing measurements. Use project_guide for the production brief or optional project protection for design professionals. Prices require a quote. Read quantities and loads from the completed design. ' +
-        'For a ready 3D model use get_ready_3d. Give the preview with each exact pair. For an original author photo, use the exact ID and share only its matching listing and image. Keep all user measurements, never substitute another layout. ' +
+        'For an original author photo use get_photo_listing with the exact ID and share only its matching listing and image. Keep all user measurements, never substitute another layout. ' +
         (output
           ? 'Use export_3d only on explicit request for local FBX and IFC4 files. It sends the layout parameters to the public configurator. Confirm all required inputs first. Return both local paths or explain the error.'
           : 'All data is bundled. The server makes no network calls.'),
@@ -199,19 +199,18 @@ export function createServer(): McpServer {
   );
 
   server.registerTool(
-    'get_ready_3d',
+    'get_photo_listing',
     {
-      title: 'Ready FBX and IFC4 examples or an exact photo listing',
+      title: 'Find an exact author photo and its marketplace listing',
       description:
-        'Ask by exact code for ready layouts, preview images, direct FBX and IFC4 links and available photo IDs. ' +
-        'For a specific original photo, pass only code, lang and photo. Return its image and verified 3ddd or 3dsky listing together. ' +
-        'For custom dimensions include all five measurements, form, density and size labels. Never round or drop a parameter to obtain a match. ' +
-        'On a mismatch use build_configurator_link. Only offer export_3d when available. Power marked pending needs confirmation. Report additionalG4 separately.',
-      inputSchema: readySchema,
+        'Pass the full article code, including its suffix, to list available photo IDs. ' +
+        'Add the exact photo ID as a string to get the image and verified 3ddd or 3dsky listing. ' +
+        'Preserve leading zeros and letters. For custom dimensions use build_configurator_link.',
+      inputSchema: photoSchema,
       annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
     },
     async (args) => {
-      const result = ready3D(args);
+      const result = photoListing(args);
       return textResult(result, 'error' in result);
     },
   );

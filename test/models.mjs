@@ -1,95 +1,58 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
 import { LANGS, getData } from '../dist/data.js';
 import { FORMS } from '../dist/catalog.js';
-import { ready3D } from '../dist/ready.js';
+import { photoListing } from '../dist/photoListing.js';
 import { exportSchema, prepareRequest, verifyPair } from '../dist/export.js';
 
-const {examples,market} = JSON.parse(readFileSync(new URL('../data/ready-3d.json',import.meta.url),'utf8'));
-assert.equal(examples.length,410);
-// Each ceiling series in the 24-article release has one verified free-layout example.
-const newCodes = JSON.parse(readFileSync(new URL('../integrations/3ds-max/catalog24.json',import.meta.url),'utf8'));
-const newInputs = newCodes.filter(row => row.anchor === 'ceiling').map(row => row.code);
-assert.equal(newInputs.length,16);
-assert.equal(getData().openSet.size,400);
-assert.deepEqual(new Set(examples.map(x=>x.sku)),getData().openSet);
-for (const code of newInputs) {
-  const response=ready3D({code});
-  assert.equal(response.status,'examples',code);
-  assert.equal(response.examples.length,1,code);
-  const [sample]=response.examples;
-  assert.equal(sample.mode,undefined,code);
-  assert.equal(sample.density,'medium',code);
-  const source=examples.find(x=>x.sku===code);
-  assert.deepEqual(sample.sizes,source.sizes,code);
-  assert.deepEqual(sample.partSizes,source.partSizes,code);
-  assert.equal(sample.ifcElementCount,source.ifcElementCount,code);
-  const parts=JSON.parse(new URL(sample.parametersUrl).searchParams.get('qr'));
-  assert.equal(parts.reduce((sum,x)=>sum+x.qty,0),sample.elements,code);
-  if(sample.partSizes) assert.deepEqual(sample.partSizes,Object.fromEntries(parts.map(x=>[x.size,x.qty])),code);
-  const orientation=new URL(sample.parametersUrl).searchParams.get('orient')??'vertical';
-  assert.equal(ready3D({code,orientation}).examples[0].code,sample.code);
-  assert.deepEqual(ready3D({code,orientation:orientation==='horizontal'?'vertical':'horizontal'}).examples,[]);
+// A local package must not offer retired downloads, including via a stale build.
+const root = new URL('../', import.meta.url);
+const manifest = JSON.parse(readFileSync(new URL('data/manifest.json', root)));
+const bundled = ['README.md', 'DATA-LICENSE.md', '3D.md', 'data/manifest.json'];
+for (const {file, bytes, sha256} of manifest.files) {
+  const contents = readFileSync(new URL('data/'+file, root));
+  assert.equal(contents.length, bytes, file);
+  assert.equal(createHash('sha256').update(contents).digest('hex'), sha256, file);
 }
-assert.equal(new Set(examples.map(x=>[x.sku,x.mode??x.density].join('-'))).size,examples.length);
+for (const dir of ['data', 'dist']) {
+  for (const file of readdirSync(new URL(dir+'/', root))) bundled.push(dir+'/'+file);
+}
+for (const file of bundled) {
+  assert.doesNotMatch(readFileSync(new URL(file, root), 'utf8'), /\/3d(?:\/|[?#])|ready[-_]3d\b/i, file);
+}
+
+const market = JSON.parse(readFileSync(new URL('../data/photo-listings.json',import.meta.url),'utf8'));
+assert.equal(getData().openSet.size,400);
 assert.equal(Object.keys(market).length,1453);
 assert.equal(Object.values(market).filter(x=>x.sky).length,1399);
-assert.equal(examples.filter(x=>x.powerPending && x.powerW===null).length,3);
-assert.equal(examples.filter(x=>x.additionalG4).length,9);
-assert.equal(examples.find(x=>x.sku==='LC0487').mix[1].size,'LC0488 H100');
-
 const hosts = lang => lang==='ru' ? 'https://configurator.vargov.ru' : 'https://vargov.design';
-for(const x of examples) {
-  const {sku:code,mode,form,density,lengthMm,widthMm,heightMm,topMm,ceilingMm,sizes} = x;
-  const query={code,form,density,lengthMm,widthMm,heightMm,topMm,ceilingMm,sizes};
-  for(const lang of LANGS) {
-    const result=ready3D({code,lang});
-    const item=result.examples.find(y=>y.code===x.code);
-    assert(item,x.code);
-    const prefix=hosts(lang)+'/3d/files/'+code+'-'+(mode??density);
-    assert.equal(item.fbx,prefix+'.fbx');
-    assert.equal(item.ifc,prefix+'.ifc');
-    assert.equal(item.preview,prefix+'.png');
-    const u=new URL(item.parametersUrl);
-    assert.equal(u.origin,hosts(lang));
-    assert.equal(u.searchParams.get('sku'),code);
-    assert.equal(u.searchParams.get('lang'),lang);
-    assert.equal(u.searchParams.get('step'),'3d');
-  }
-  if(mode) {
-    assert.deepEqual(ready3D({code,heightMm}).examples,[]);
-    continue;
-  }
-  assert.equal(ready3D(query).examples[0].code,x.code);
-  for(const k of ['lengthMm','widthMm','heightMm','topMm','ceilingMm']) {
-    const miss=ready3D({...query,[k]:query[k]+1});
-    assert.equal(miss.status,'no_exact_layout');
-    assert(!JSON.stringify(miss).includes('/files/'));
-  }
-  assert.deepEqual(ready3D({...query,sizes:['no-match']}).examples,[]);
-  assert.equal(ready3D({...query,sizes:undefined}).status,'no_exact_layout');
-  assert.equal(ready3D({...query,form:form==='cube'?'ring':'cube'}).status,'no_exact_layout');
+const codes = new Set(Object.keys(market).map(id => id.split('/')[0]));
+for (const code of codes) {
+  const photoIds = Object.keys(market).filter(key => key.startsWith(code+'/')).map(id => id.split('/')[1]);
+  assert.deepEqual(photoListing({code}), {code, lang:'en', status:'photo_ids', photoIds});
 }
 for(const [id,x] of Object.entries(market)) {
   const [code,photo]=id.split('/');
   assert.deepEqual(Object.keys(x).sort(),['image','sky','slug']);
-  for(const lang of ['en','ru']){
-    const r=ready3D({code,photo,lang});
+  assert(x.image.startsWith('/author/'));
+  for(const lang of LANGS){
+    const r=photoListing({code,photo,lang});
     assert.equal(r.status,'exact_photo');
     assert.equal(r.imageUrl,hosts(lang)+x.image);
     assert.equal(r.threeDdd,'https://3ddd.ru/3dmodels/show/'+x.slug);
     assert.equal(r.threeDsky,x.sky?'https://3dsky.org/3dmodels/show/'+x.slug:undefined);
-    assert.equal(r.listing,lang==='en'&&x.sky?r.threeDsky:r.threeDdd);
-    assert(!r.examples);
+    assert.equal(r.listing,lang!=='ru'&&x.sky?r.threeDsky:r.threeDdd);
+    for (const key of ['examples','catalog','fbx','ifc','preview']) assert(!(key in r), key);
   }
 }
-assert.equal(ready3D({code:'LC0631',photo:'00010003'}).status,'no_exact_photo');
-assert(ready3D({code:'LC0631',photo:'10003',lengthMm:2800}).error);
-assert(ready3D({code:'LC0631-9'}).error);
-assert.throws(()=>ready3D({code:'LC0631',fakeKey:1}));
+assert.equal(photoListing({code:'LC0631',photo:'00010003'}).status,'no_exact_photo');
+assert.throws(()=>photoListing({code:'LC0631',photo:'10003',lengthMm:2800}));
+assert(photoListing({code:'LC0631-9'}).error);
+assert.throws(()=>photoListing({code:'LC0631',fakeKey:1}));
 const job={code:'LC0631',lang:'en',lengthMm:2840,widthMm:2840,heightMm:2301,ceilingMm:6200,topMm:621,sizes:['L200','L300'],form:'cascade',density:'airy'};
 assert.equal(FORMS.length,21);
 for(const form of FORMS) {
@@ -111,13 +74,17 @@ for(const enabled of [false,true]){
     await client.connect(transport);
     const {tools}=await client.listTools();
     assert.equal(tools.length,enabled?11:10);
-    assert(tools.some(t=>t.name==='get_ready_3d'));
+    assert(tools.some(t=>t.name==='get_photo_listing'));
     const invoke=(name,args)=>client.callTool({name,arguments:args});
-    const hit=await invoke('get_ready_3d',{code:'LC0631',photo:'10003',lang:'en'});
-    assert.deepEqual(JSON.parse(hit.content[0].text),ready3D({code:'LC0631',photo:'10003',lang:'en'}));
-    const miss=await invoke('get_ready_3d',job);
-    assert.deepEqual(JSON.parse(miss.content[0].text).examples,[]);
-    assert((await invoke('get_ready_3d',{code:'LC0631',unknownMeasurement:1})).isError);
+    const hit=await invoke('get_photo_listing',{code:'LC0631',photo:'10003',lang:'en'});
+    assert.deepEqual(JSON.parse(hit.content[0].text),photoListing({code:'LC0631',photo:'10003',lang:'en'}));
+    assert.deepEqual(Object.keys(tools.find(t=>t.name==='get_photo_listing').inputSchema.properties).sort(), ['code','lang','photo']);
+    const ids = await invoke('get_photo_listing',{code:'LC0631'});
+    assert(JSON.parse(ids.content[0].text).photoIds.includes('10003'));
+    const miss = await invoke('get_photo_listing',{code:'LC0631',photo:'00010003'});
+    assert.equal(JSON.parse(miss.content[0].text).status,'no_exact_photo');
+    assert((await invoke('get_photo_listing',job)).isError);
+    assert((await invoke('get_photo_listing',{code:'LC0631',unknownMeasurement:1})).isError);
     if(enabled){
       const tool=tools.find(x=>x.name==='export_3d');
       assert.deepEqual(tool.inputSchema.properties.form.enum,FORMS);
@@ -127,4 +94,4 @@ for(const enabled of [false,true]){
     }else assert(!tools.some(x=>x.name==='export_3d'));
   } finally { await client.close(); }
 }
-console.log('Ready models: '+examples.length+' layouts, '+Object.keys(market).length+' photos, '+FORMS.length+' forms, offline and opt-in stdio checks passed.');
+console.log('Marketplace: '+Object.keys(market).length+' photos, '+LANGS.length+' languages, '+FORMS.length+' forms, offline and opt-in stdio checks passed.');

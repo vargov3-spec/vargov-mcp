@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T12:45:39.200Z",
+  "updated_at": "2026-12-30T14:07:05.548Z",
   "sources": {
     "vargov-ai-kb": "6e8bc2504251",
     "configurator": "0d0fce0591bf"
@@ -18,10 +18,10 @@
       "sha256": "8c68f1381b7950e43f0fb18d4fcde98c674af0eba2640fe05ec995794a4010af"
     },
     {
-      "file": "ready-3d.json",
-      "from": "https://vargov.design/3d/",
-      "bytes": 390900,
-      "sha256": "d4862ed6df5cc6a7878a552179338543f993951bd61a080bb1daf8519707d847"
+      "file": "photo-listings.json",
+      "from": "vargov-mcp/data/photo-listings.json",
+      "bytes": 181623,
+      "sha256": "ec5be481b4a0526ce2f0746b6af30c701b533c01e1e05a85079c2c5d5aaff6a5"
     },
     {
       "file": "guides-ru.json",

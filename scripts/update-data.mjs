@@ -33,8 +33,7 @@ const SOURCES = [
     const name = 'max-plugin-' + key + '.json';
     return { to:name, src:'vargov-mcp/data/' + name, from:join(dataDir,name), required:true, kind:'json' };
   }),
-  // Ready links are released as a checked snapshot together with the public library.
-  { to: 'ready-3d.json', src: 'https://vargov.design/3d/', from: join(dataDir, 'ready-3d.json'), required: true, kind: 'json' },
+  { to: 'photo-listings.json', src: 'vargov-mcp/data/photo-listings.json', from: join(dataDir, 'photo-listings.json'), required: true, kind: 'json' },
   ...languages.map(lang => ({
     to: 'guides-' + lang + '.json', src: 'vargov-ai-kb/datasets/configurator-guides/' + lang + '.json',
     from: join(kbDir, 'datasets', 'configurator-guides', lang + '.json'), required: true, kind: 'json',
