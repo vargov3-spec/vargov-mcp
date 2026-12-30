@@ -14,7 +14,7 @@ import { FAMILIES, LANGS, getData } from './data.js';
 import { configurationGuide, projectGuide } from './guides.js';
 
 export const SERVER_NAME = 'vargov-design';
-export const SERVER_VERSION = '0.5.0';
+export const SERVER_VERSION = '0.5.1';
 
 const LangSchema = z.enum(LANGS);
 
