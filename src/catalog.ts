@@ -352,7 +352,7 @@ export function buildConfiguratorLink(params: LinkParams): { url: string; code: 
     return {
       error: guide
         ? guide.steps[0]
-        : `${code} is not a code of the Vargov®Design catalogue (LC0001…LC0631, some with a -1/-2 suffix). Use search_compositions to find the code.`,
+        : `${code} is not a code of the Vargov®Design catalogue (LC0001…LC0646, some with a -1/-2 suffix). Use search_compositions to find the code.`,
       code,
       ...(guide ? { next_step: guide.handoff.next, brief_url: guide.handoff.brief, author_url: guide.authorExample?.url } : {}),
       ...(e ? { product_page: e.p.urls?.[lang] ?? sitePage(code, lang) } : {}),

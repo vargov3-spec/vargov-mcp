@@ -29,6 +29,10 @@ const cfgDir = resolve(process.env.CONFIGURATOR_DIR);
 
 const languages = ['ru', 'en', 'de', 'fr', 'it', 'vi', 'es', 'ar'];
 const SOURCES = [
+  ...['guide','index'].map(key => {
+    const name = 'max-plugin-' + key + '.json';
+    return { to:name, src:'vargov-mcp/data/' + name, from:join(dataDir,name), required:true, kind:'json' };
+  }),
   // Ready links are released as a checked snapshot together with the public library.
   { to: 'ready-3d.json', src: 'https://vargov.design/3d/', from: join(dataDir, 'ready-3d.json'), required: true, kind: 'json' },
   ...languages.map(lang => ({

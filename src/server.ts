@@ -29,9 +29,9 @@ export function createServer(): McpServer {
     { name: SERVER_NAME, version: SERVER_VERSION },
     {
       instructions:
-        'Vargov®Design: 629 made-to-order light and decorative compositions (codes LC0001…LC0631). ' +
+        'Vargov®Design: 653 made-to-order light and decorative compositions (codes LC0001…LC0646). ' +
         'Use search_compositions to find candidates for a room, get_composition for the card, build_configurator_link to open the 3D configurator with the plan dimensions and ceiling height, how_to_get_bim for the IFC4/FBX steps, brand_facts for the brand card, dealer_for_country for who supplies and installs in a given country. ' +
-        'For the 3ds Max and Corona plug-in use max_plugin_guide in ru or en. Include the exact code, edition and preset ID if given. Use topic all for the full instructions. ' +
+        'For the 3ds Max and Corona plug-in use max_plugin_guide in ru or en. Include the exact code, edition and preset ID if given. Use topic all for the full instructions. Beta 13 is the public download. Beta 15 is a local preview only. ' +
         'For setup questions use configuration_guide with the exact code, including its suffix. Follow the returned mode and ask for missing measurements. Use project_guide for the production brief or optional project protection for design professionals. Prices require a quote. Read quantities and loads from the completed design. ' +
         'For a ready 3D model use get_ready_3d. Give the preview with each exact pair. For an original author photo, use the exact ID and share only its matching listing and image. Keep all user measurements, never substitute another layout. ' +
         (output
@@ -45,10 +45,10 @@ export function createServer(): McpServer {
     {
       title: 'Search Vargov®Design compositions',
       description:
-        'Search the Vargov®Design catalogue: 629 made-to-order light and decorative compositions, codes LC0001…LC0631. ' +
+        'Search the Vargov®Design catalogue: 653 made-to-order light and decorative compositions, codes LC0001…LC0646. ' +
         'Full-text over codes, type labels and the brand\'s own texts (description, where it works, style) in Russian and English; other site languages are matched too. ' +
         'Filters: family (lighting | decorative | sculptural-decor | floor-table-lamps); lit (true = the lighting family or a type label mentioning light/lamp/backlit — a hint derived from labels, not a measured property); ' +
-        'awarded (has a listed award); configurable (opens in the 3D configurator with a full calculation: IFC4, FBX, PDF specification, tender sheet — 384 of 629); ' +
+        'awarded (has a listed award); configurable (opens in the 3D configurator with a full calculation: IFC4, FBX, PDF specification, tender sheet — 400 of 653); ' +
         'material: "ceramic" — the ceramic collection published at vargov.ru/en/ceramics (ceramic elements, ceramic with glass or crystal, ceramic or opaque white glass to choose; from the brand\'s own material marking). ' +
         'Returns compact rows: code, names RU/EN, family, type, flags, site pages, cover image, English snippet. ' +
         'Use get_composition for details and follow the mode in its guide. Request a quote for a price.',
@@ -83,7 +83,7 @@ export function createServer(): McpServer {
     },
     async ({ code, lang }) => {
       const card = compositionCard(code, lang ?? 'en');
-      if (!card) return textResult({ error: `Code "${code}" is not in the catalogue (LC0001…LC0631, some with a -1/-2 suffix). Use search_compositions.` }, true);
+      if (!card) return textResult({ error: `Code "${code}" is not in the catalogue (LC0001…LC0646, some with a -1/-2 suffix). Use search_compositions.` }, true);
       return textResult(card);
     },
   );
@@ -125,7 +125,7 @@ export function createServer(): McpServer {
       title: 'Configurator link with room dimensions',
       description:
         'Builds a link that opens the Vargov®Design 3D configurator on a composition with the plan dimensions and the room ceiling height already filled in. ' +
-        'Only codes that open with a full calculation are accepted (384 of 629; others return an error with the product page). ' +
+        'Only codes that open with a full calculation are accepted (400 of 653; others return an error with the product page). ' +
         'lengthMm → the "Length" field of the plan, widthMm → the "Width" field, both integer millimetres, at least 300 (the plan is the zone the composition is laid out in, not a product size); ' +
         'heightMm → height of the cloud of elements (optional); ceilingMm → room ceiling height (optional, default 2700 in the configurator; it goes into the IFC4 file and AR); ' +
         'lang → interface language (ru opens configurator.vargov.ru, other languages vargov.design); openOnFormStep → open scrolled to the "Composition form" step. ' +
@@ -250,7 +250,7 @@ export function createServer(): McpServer {
       title: 'Vargov®Design PRO for 3ds Max and Corona',
       description: 'Read plug-in instructions or check an exact article, edition and preset. Choose all for the full manual. For Beta 13 use tools for PRO availability, catalog for photo search and favourites, project for room names and variants, replace for in-place preset replacement, placement for a new or existing pendant over an object, floor for bottom height, links for configurator links, viewport for selectable outlines, pdf for specifications and g4 for extra lamps. Also covers installation, compatibility, editing and troubleshooting. No scene access, installation, fees or network calls.',
       inputSchema: {
-        topic: z.enum(maxTopics).optional().describe('Default start. Use all for the complete step-by-step manual.'),
+        topic: z.enum(maxTopics).optional().describe('Use preview15 for local Beta 15, fit15 for comparing three options, portal15 for project sync, new24 for the 24 new codes. Full and 3ddd are public editions. localPreview is separate. Default start. Use all for the complete manual.'),
         lang: z.enum(['ru','en']).optional().describe('Manual language, default English'),
         code: z.string().trim().regex(/^LC\d{4}(?:-\d+)?$/i).optional().describe('Exact product code with suffix'),
         edition: z.enum(['full','3ddd']).optional().describe('Full edition by default'),

@@ -10,6 +10,8 @@
 
 В Claude или ChatGPT с подключённым [Vargov®Design MCP](https://vargov.ru/api/mcp) спросите «Как выбрать точку на потолке в плагине для 3ds Max?» или «Покажи полную инструкцию по плагину 3ds Max». Для модели укажите полный артикул, редакцию и номер варианта. Удалённый сервер использует `ask_brand`.
 
+В [справочнике 24 новых артикулов](integrations/3ds-max/catalog24.md) собраны 254 авторские расстановки. В 3ds Max они доступны в [локальной Beta 15](integrations/3ds-max/GUIDE-RU.md#preview15). Для скачивания доступна Beta 13. В сборке MCP из этого репозитория выберите тему `new24` для списка, `fit15` для примерки или `portal15` для связи с проектом.
+
 В локальной сборке из этой ветки после `npm ci` и `npm run build` запустите `node dist/index.js`. Инструмент `max_plugin_guide` принимает `topic`, `lang`, `code`, `edition` и `variant`. Для всех разделов передайте `{"topic":"all","lang":"ru"}`. Ресурс для чтения — `vargov://guides/3ds-max/ru`.
 
 **3ds Max 2020–2027 и Corona.** Поддержка версий 2026 и 2027 экспериментальная. [Скачать плагин Beta 13 · 419 МБ](https://vargov.ru/models/3ds-max/beta.13/Vargov-3D-Setup.zip) · [Инструкция](integrations/3ds-max/). Начните с каталога и разместите первую композицию. После этого откройте «Инструменты PRO».
@@ -85,13 +87,15 @@
 
 ### Охват
 
-В каталоге 629 карточек. В конфигураторе доступны 543 артикула. У 384 есть расчёт, 65 открываются в авторских вариантах, 94 ведут к индивидуальному подбору. Для остальных 86 начните с карточки и ручного заполнения ТЗ. Из 384 расчётных моделей у 372 по типу расстановки возможна схема 1:1. Доступность зависит от подвесов, способа монтажа и этапа заказа.
+В каталоге 653 карточек. В конфигураторе доступны 567 артикулов. У 400 есть расчёт, 73 открываются в авторских вариантах, 94 ведут к индивидуальному подбору. Для остальных 86 начните с карточки и ручного заполнения ТЗ. Из 400 расчётных моделей у 388 по типу расстановки возможна схема 1:1. Доступность зависит от подвесов, способа монтажа и этапа заказа.
 
 Пакет выдаёт публичные инструкции и ссылки. Заявку отправляет сам заказчик на сайте. Цена определяется по запросу. Портал PRO предназначен для специалистов. Не передавайте в запросах персональные данные и ссылки на частные заказы.
 
 ## English
 
 [Full plug-in manual](integrations/3ds-max/GUIDE-EN.md) · [Video walkthrough](https://vargov.ru/en/video)
+
+The [24 new entries](integrations/3ds-max/catalog24.md) include 254 designer presets in [local Beta 15](integrations/3ds-max/GUIDE-EN.md#preview15). The public download remains Beta 13. In a build from this repository, use `new24` for the list, `fit15` for the comparison workflow and `portal15` for project sync. Try `{"topic":"new24","code":"LC0621-1","variant":"10002-amber","lang":"en"}` with `max_plugin_guide`.
 
 Connect Claude or ChatGPT to [Vargov®Design MCP](https://vargov.ru/api/mcp). Ask “How do I pick a ceiling point in the 3ds Max plug-in?” or “Show the full 3ds Max plug-in manual.” Supply the exact product code, edition and preset number for model-specific help. The hosted server uses `ask_brand`.
 
@@ -138,7 +142,7 @@ Free for personal and commercial visualizations. You may not resell or distribut
 ]
 ```
 
-Use the plan of the installation zone. Set all three zone dimensions when choosing form, density or top offset. A ring needs a square plan. Fixed products keep their dimensions. The `configurable` search flag identifies the 384 full-calculation models. Of the other 245 entries, 65 offer an author layout, 94 have an individual configurator route and 86 start on the catalogue page. The guide covers all 629 codes. Check `mode` before requesting a link. Drawing support is conditional on layout, mounting and production status.
+Use the plan of the installation zone. Set all three zone dimensions when choosing form, density or top offset. A ring needs a square plan. Fixed products keep their dimensions. The `configurable` search flag identifies the 400 full-calculation models. Of the other 253 entries, 73 offer an author layout, 94 have an individual configurator route and 86 start on the catalogue page. The guide covers all 653 codes. Check `mode` before requesting a link. Drawing support is conditional on layout, mounting and production status.
 
 ### Install and connect
 

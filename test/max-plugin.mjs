@@ -9,6 +9,29 @@ import {maxTopics} from '../dist/maxGuideCore.js';
 const read = file => readFileSync(new URL('../'+file,import.meta.url),'utf8');
 const index = JSON.parse(read('data/max-plugin-index.json'));
 const guide = JSON.parse(read('data/max-plugin-guide.json'));
+const additions = JSON.parse(read('integrations/3ds-max/catalog24.json'));
+assert.equal(new Set(additions.map(x=>x.code)).size,24);
+assert.equal(additions.reduce((n,row)=>n+row.variants.length,0),254);
+assert.equal(additions.reduce((n,row)=>n+row.gallery_total,0),260);
+for (const row of additions) {
+  assert.equal(row.authors,row.variants.length);
+  assert.equal(new Set(row.variants.map(v=>v.id)).size,row.authors);
+  for (const lang of ['ru','en']) {
+    assert(pluginGuide('new24',lang).text.includes(row.code));
+    for (const edition of ['full','3ddd']) for (const v of row.variants) {
+      const [item]=pluginGuide('authors',lang,row.code,edition,v.id).items;
+      assert(item.known && !item.availableInEdition && item.preset===null && !item.presetIds.length);
+      assert.equal(item.localPreview.publicDownload,false);
+      assert.deepEqual(item.localPreview.preset,v);
+      assert.equal(item.localPreview.anchor,row.anchor);
+      assert(item.text.includes('Beta 13') && item.text.includes('Beta 15') && item.text.includes(row.urls[lang]));
+    }
+    assert.equal(pluginGuide('authors',lang,row.code,'full','bad-id').items[0].localPreview.preset,null);
+  }
+}
+assert.equal(pluginGuide('new24','ru','LC0635-9').items[0].known,false);
+assert.match(pluginGuide('new24','ru','LC0621-1','full','10002-amber').text,/янтарный/);
+assert.match(pluginGuide('new24','en','LC0621-1','full','10002').text,/white/);
 assert.deepEqual(Object.keys(index).sort(),JSON.parse(read('data/products.json')).map(p=>p.code).sort());
 assert.deepEqual(guide.sections.map(p=>p.id).sort(),maxTopics.filter(t=>t!=='all').sort());
 for(const lang of ['ru','en']) {
@@ -105,7 +128,10 @@ try{
     }
   }
   assert.equal(guide.meta.release,'Beta 13');
-  assert.equal(guide.sections.length,25);
+  assert.equal(guide.sections.length,29);
+  const amber=await call({topic:'new24',code:'LC0621-1',lang:'ru',variant:'10002-amber'});
+  assert.equal(amber.items[0].localPreview.preset.id,'10002-amber');
+  assert.equal(amber.items[0].availableInEdition,false);
   assert.equal(guide.meta.bytes,419402466);
   assert.equal(guide.meta.sha256,'5e90b4cf2a45e2524562e7ad91adba24a9aa8a94472f61cedd13694e1ddac868');
   assert.equal(guide.meta.zip,'https://vargov.ru/models/3ds-max/beta.13/Vargov-3D-Setup.zip');
@@ -140,4 +166,4 @@ try{
   assert.equal((await call({code:'LC9999'})).items[0].known,false);
   assert((await client.callTool({name:'max_plugin_guide',arguments:{variant:'1'}})).isError);
 }finally{await client.close()}
-console.log('3ds Max guide passed for 2 languages, 629 codes and '+checked+' preset/edition checks.');
+console.log('3ds Max guide passed for 2 languages, 653 codes and '+checked+' preset/edition checks.');

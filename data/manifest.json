@@ -1,75 +1,93 @@
 {
-  "updated_at": "2026-12-23T13:30:36.269Z",
+  "updated_at": "2026-12-30T12:21:01.347Z",
   "sources": {
-    "vargov-ai-kb": "7650346c21a6",
-    "configurator": "350f35502380"
+    "vargov-ai-kb": "6e8bc2504251",
+    "configurator": "0d0fce0591bf"
   },
   "files": [
     {
+      "file": "max-plugin-guide.json",
+      "from": "vargov-mcp/data/max-plugin-guide.json",
+      "bytes": 81759,
+      "sha256": "64b9c10ad5ce3ad5b2511c7ead7fd3b7a246eb371857e248253a1d0dd91e5168"
+    },
+    {
+      "file": "max-plugin-index.json",
+      "from": "vargov-mcp/data/max-plugin-index.json",
+      "bytes": 343961,
+      "sha256": "8c68f1381b7950e43f0fb18d4fcde98c674af0eba2640fe05ec995794a4010af"
+    },
+    {
+      "file": "ready-3d.json",
+      "from": "https://vargov.design/3d/",
+      "bytes": 380182,
+      "sha256": "607089fff17cd27003affb2d982a7cad8e3ffe8e4231683f4fed245e4f785320"
+    },
+    {
       "file": "guides-ru.json",
       "from": "vargov-ai-kb/datasets/configurator-guides/ru.json",
-      "bytes": 2105448,
-      "sha256": "517e87f8b06f1d5f4c261fcdb779287fb77cafc1ba24da938e9b049254d0ad25"
+      "bytes": 2202555,
+      "sha256": "ac0c1893b45c08daaa9493d1d6983daee88ba8ca6b53d5ec4a8dbaeb7d361f85"
     },
     {
       "file": "guides-en.json",
       "from": "vargov-ai-kb/datasets/configurator-guides/en.json",
-      "bytes": 1447616,
-      "sha256": "6b92d4698d1966c75e47ffbb7a23404c2005aed68658504bf36f3cea7328cf0f"
+      "bytes": 1516291,
+      "sha256": "461910dec1b458e4ac1e3aaaf8fdd2d0ade8f6e38611d76d2d1d31b71670413e"
     },
     {
       "file": "guides-de.json",
       "from": "vargov-ai-kb/datasets/configurator-guides/de.json",
-      "bytes": 1580882,
-      "sha256": "e275d9935a635ed50846a23cc203b53e3f27cdefeb949ff7f38f7d857a7e46c9"
+      "bytes": 1655235,
+      "sha256": "bf8b4627abb118ed650763002238c61e8c44aea0d733907fe41e686a6df7f442"
     },
     {
       "file": "guides-fr.json",
       "from": "vargov-ai-kb/datasets/configurator-guides/fr.json",
-      "bytes": 1600871,
-      "sha256": "6a27559712717f41373221b6e1af7de943c01a75bfa253df6bf0218e0cdaec63"
+      "bytes": 1676024,
+      "sha256": "1039de1589782967dacf0cf31f3e620c4a0c3bf4c89c49e91083167bf356cdd9"
     },
     {
       "file": "guides-it.json",
       "from": "vargov-ai-kb/datasets/configurator-guides/it.json",
-      "bytes": 1544887,
-      "sha256": "dc0564544cc026a58e05abedc8f4d39c1ccd000b678c2333379da21cd1a4ac6d"
+      "bytes": 1617885,
+      "sha256": "137002afb2e9df84d589e9efc7c0615b5b06cff3d6c20f105d1938464906b771"
     },
     {
       "file": "guides-vi.json",
       "from": "vargov-ai-kb/datasets/configurator-guides/vi.json",
-      "bytes": 1702019,
-      "sha256": "cc1cea442922dfe7167ec239e7843a48bf445b89ba6feef31c7401542aa53fb0"
+      "bytes": 1781512,
+      "sha256": "8498c24e1fb66d5499ca658cca5f0e3d2417abd3cfd48612dd52a52a9015f230"
     },
     {
       "file": "guides-es.json",
       "from": "vargov-ai-kb/datasets/configurator-guides/es.json",
-      "bytes": 1541380,
-      "sha256": "bc96005952c8f60acb21e84dca209b374cfe470b67a2d4965777a9018e1105f9"
+      "bytes": 1614060,
+      "sha256": "ec6fe2fdfef8ceeb5aaa6a09cfe71709d1432a4c28ef0a8d2cb36834b69ef60a"
     },
     {
       "file": "guides-ar.json",
       "from": "vargov-ai-kb/datasets/configurator-guides/ar.json",
-      "bytes": 1893142,
-      "sha256": "4d552f19c33f6e65b665eccc4529be1580398c67be12e7bda270743106ccce64"
+      "bytes": 1981012,
+      "sha256": "222abaf99db0c868df53c385bd6fba688952b1f0505965ae4fe4e668b39080de"
     },
     {
       "file": "products.json",
       "from": "vargov-ai-kb/datasets/products.json",
-      "bytes": 9983557,
-      "sha256": "d3ceec1b20b441d4ec88b499432f18c456a6482b2ff443f9f49ee2352d7406fe"
+      "bytes": 10335464,
+      "sha256": "e923224a4c7ad57d0f7f8e029c336ebeadd27a11c29288fc9f380aec71992f4e"
     },
     {
       "file": "organization.jsonld",
       "from": "vargov-ai-kb/references/organization.jsonld",
-      "bytes": 11101,
-      "sha256": "02e246638f524bdc9b8a02bce0ce79d26cc2cea6ff2ee66d277116270ad789c4"
+      "bytes": 11054,
+      "sha256": "48da93e1de14e8134b0ebc37d87b18748c976210f84a451953c05069bd87142e"
     },
     {
       "file": "brand-facts.json",
       "from": "vargov-ai-kb/references/brand-facts.json",
-      "bytes": 17183,
-      "sha256": "4c077014225fccb7f72eec3ebf9dcee46844b1321501afba150fb18ce8af1132"
+      "bytes": 17505,
+      "sha256": "cd78e56161b0e7624a892268f57047dad252e0058f776206e253a52d8629de3f"
     },
     {
       "file": "sketchfab-models.json",
@@ -80,44 +98,38 @@
     {
       "file": "llms-en.txt",
       "from": "vargov-ai-kb/en/llms.txt",
-      "bytes": 22347,
-      "sha256": "51c526f8f01714c317df503df5a4e5c0f7f610765a42f50da4aca1014a6c1990"
+      "bytes": 22643,
+      "sha256": "0f1375e42dade1b67e5177881324831bf19ed75694a91a43ce99446817ea61c8"
     },
     {
       "file": "llms-ru.txt",
       "from": "vargov-ai-kb/llms.txt",
-      "bytes": 31547,
-      "sha256": "4f6e074f392b44fd1808f99e38475f2bcd0cda4b5ab9f175b573584fe2213f42"
+      "bytes": 31978,
+      "sha256": "4c816180724ba91b7bf540e0b5fc2b7eeed90723dddc222c5da1168fd55a0322"
     },
     {
       "file": "open-skus.json",
       "from": "https://vargov.design/open-skus.json",
-      "bytes": 24594,
-      "sha256": "0ac816f675ced86bdb5febab611a8944a68dfc234a212bf8e9b7959b3698a0f1"
+      "bytes": 26023,
+      "sha256": "827af963cd2288d7f3716cf1eb4cb7a5317cc747d289773f49e337f68dea8abb"
     },
     {
       "file": "llms-configurator.txt",
       "from": "https://vargov.design/llms.txt",
       "bytes": 2591,
-      "sha256": "d19c3c3bba71663b7bef93c5f9ea8d929001c5de6f3dbbbddefb25e9cd8c0164"
+      "sha256": "9d60c7c5454ec4356ebe1e703c905c0638249e45bd4aca90185dabc358183c0d"
     },
     {
       "file": "ceramics.json",
-      "from": "https://vargov.ru/en/ceramics (owner material marking of the site)",
+      "from": "https://vargov.ru/en/ceramics",
       "bytes": 2582,
       "sha256": "f2e59e6abfee1ac70dad785c5f648869fd5d2a25955145a11801706c88be6761"
-    },
-    {
-      "file": "ready-3d.json",
-      "from": "https://vargov.design/3d/",
-      "bytes": 380182,
-      "sha256": "607089fff17cd27003affb2d982a7cad8e3ffe8e4231683f4fed245e4f785320"
     }
   ],
   "counts": {
-    "products": 629,
-    "open_skus": 384,
-    "in_configurator": 543,
+    "products": 653,
+    "open_skus": 400,
+    "in_configurator": 567,
     "guide_languages": 8
   }
 }

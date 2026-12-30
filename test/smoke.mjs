@@ -75,10 +75,10 @@ check(j.total_matches === 34, `awarded compositions in the dataset = 34 (got ${j
 
 r = await client.callTool({ name: 'search_compositions', arguments: { configurable: true, limit: 1 } });
 j = jsonOf(r);
-check(j.total_matches === 384, `configurable compositions = 384 (got ${j.total_matches})`);
+check(j.total_matches === 400, `configurable compositions = 400 (got ${j.total_matches})`);
 r = await client.callTool({ name: 'search_compositions', arguments: { limit: 1 } });
 j = jsonOf(r);
-check(j.total_matches === 629, `catalogue = 629 (got ${j.total_matches})`);
+check(j.total_matches === 653, `catalogue = 653 (got ${j.total_matches})`);
 
 // ---- get_composition
 console.log('\n# get_composition {code:"LC0564"}');
@@ -182,21 +182,21 @@ console.log(trim(t, 500));
 check(t.includes('авторск') && t.includes('Заполнить ТЗ'), 'BIM guide RU: author layout and brief');
 r = await client.callTool({ name: 'how_to_get_bim', arguments: {} });
 t = textOf(r);
-check(t.startsWith('# How to get the IFC4') && t.includes('372 of the 384'), 'BIM guide without a code');
+check(t.startsWith('# How to get the IFC4') && t.includes('388 of the 400'), 'BIM guide without a code');
 
 // ---- brand_facts
 console.log('\n# brand_facts {}');
 r = await client.callTool({ name: 'brand_facts', arguments: {} });
 j = jsonOf(r);
 console.log(trim(JSON.stringify({ ...j, awards: { ...j.awards, list: `[${j.awards.list.length} items]` }, links: '[…]', data_snapshot: '[…]' }, null, 1), 2200));
-check(j.catalogue.compositions === 629, 'brand: 629 compositions');
-check(j.configurator.compositions_with_full_calculation === 384, 'brand: 384 with full calculation');
-check(j.configurator.compositions_with_1to1_ceiling_drawing === 372, 'brand: 372 may support a 1:1 drawing');
+check(j.catalogue.compositions === 653, 'brand: 653 compositions');
+check(j.configurator.compositions_with_full_calculation === 400, 'brand: 400 with full calculation');
+check(j.configurator.compositions_with_1to1_ceiling_drawing === 388, 'brand: 388 may support a 1:1 drawing');
 check(j.configurator.without_1to1_drawing.ribbons === 10 && j.configurator.without_1to1_drawing.on_frame === 0 && j.configurator.without_1to1_drawing.ready_scenes === 2, '10 ribbons + 2 ready scenes');
-check(j.configurator.in_configurator === 543 && j.configurator.catalogue_only === 86 && j.configurator.author_layouts_only === 65 && j.configurator.individual_in_configurator === 94, 'brand: configuration routes');
+check(j.configurator.in_configurator === 567 && j.configurator.catalogue_only === 86 && j.configurator.author_layouts_only === 73 && j.configurator.individual_in_configurator === 94, 'brand: configuration routes');
 check(j.awards.count === 27 && j.awards.wording_en === '27 awards from international juries', `brand: 27 awards (got ${j.awards.count})`);
 check(j.awards.wording_ru === '27 достижений на международных премиях', 'brand: Russian awards wording');
-check(j.catalogue.families.lighting.count === 375 && j.catalogue.families.decorative.count === 115 && j.catalogue.families['sculptural-decor'].count === 82 && j.catalogue.families['floor-table-lamps'].count === 57, 'families 375/115/82/57');
+check(j.catalogue.families.lighting.count === 390 && j.catalogue.families.decorative.count === 116 && j.catalogue.families['sculptural-decor'].count === 84 && j.catalogue.families['floor-table-lamps'].count === 63, 'families 390/116/84/63');
 check(j.certification.certified_in_dataset === 310, `certified articles in dataset = 310 (got ${j.certification.certified_in_dataset})`);
 const facts = JSON.stringify(j);
 check(!/[₽$€]\s?\d|\d\s?[₽$€]|руб\.|USD|EUR/.test(facts), 'brand card carries no price figures');
@@ -255,7 +255,7 @@ check(uris.includes('llms://vargov') && uris.includes('llms://vargov/ru'), 'llms
 const rr = await client.readResource({ uri: 'llms://vargov' });
 const llms = rr.contents[0]?.text ?? '';
 console.log(`  llms://vargov → ${llms.length} chars, starts: ${JSON.stringify(llms.slice(0, 60))}`);
-check(llms.startsWith('# Vargov®Design') && llms.includes('629 compositions'), 'llms://vargov returns en/llms.txt');
+check(llms.startsWith('# Vargov®Design') && llms.includes('653 compositions'), 'llms://vargov returns en/llms.txt');
 if (uris.includes('llms://vargov/configurator')) {
   const rc = await client.readResource({ uri: 'llms://vargov/configurator' });
   check((rc.contents[0]?.text ?? '').startsWith('# Vargov®Design Configurator'), 'llms://vargov/configurator returns the configurator llms.txt');

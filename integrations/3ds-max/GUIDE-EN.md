@@ -31,6 +31,10 @@ Windows · 3ds Max 2020–2025 · 2026–2027 experimental · Beta 13 · 23 Dece
 23. [Troubleshooting picking, editing and toolbar issues](#troubleshooting)
 24. [Update, uninstall and usage terms](#update)
 25. [Get help in Claude and ChatGPT](#mcp)
+26. [Beta 15 · local test build dated 30 December 2026](#preview15)
+27. [Compare three options in local Beta 15](#fit15)
+28. [Link to VargovDesign.pro in local Beta 15](#portal15)
+29. [24 new product codes and 254 designer presets](#new24)
 
 <a id="start"></a>
 
@@ -295,6 +299,50 @@ Try “Why is Tools PRO disabled in the 3ds Max plug-in?”, “How can I replac
 The remote server is https://vargov.ru/api/mcp. Use ask_brand for help. In a local build from Vargov MCP source, use max_plugin_guide. The chat can guide you through Max. It does not install the plug-in or edit your scene.
 
 For a separate FBX or IFC4 model, request a configurator export with dimensions. The MZP is an installer for the plug-in.
+
+<a id="preview15"></a>
+
+## Beta 15 · local test build dated 30 December 2026
+
+Check the Vargov 3D window title. The public download is Full Beta 13 dated 23 December with 449 codes and 2,512 presets. There is no public installer or automatic update to Beta 15 yet.
+
+The local Beta 15 build has 473 codes and 2,766 designer presets. It adds three in-scene alternatives, links to a project item in VargovDesign.pro and keeps the H2 ceiling gap when replacing an adjustable preset.
+
+H2 measures the gap in millimetres from the ceiling to the top of an adjustable suspended composition. Check it after replacement and on the specification. Fixed models retain their mounting geometry.
+
+<a id="fit15"></a>
+
+## Compare three options in local Beta 15
+
+In a copy of the scene, select a table, staircase or target area below a level ceiling. Open Tools PRO and choose Suggest a composition. Check the target size and ceiling height. The shortlist depends on available presets and the viewing angle.
+
+Switch between the options at one location. Check furniture clearance and walking space. Each option uses one product code. Extra LEDs are counted separately.
+
+Choose Cancel to remove the preview. With a project item selected, use Keep and link. Send 3 variants to project sends alternatives for comparison. The active project item stays in place until an option is explicitly applied.
+
+<a id="portal15"></a>
+
+## Link to VargovDesign.pro in local Beta 15
+
+The local portal and Max run on the same computer. Open the room in the original browser. Choose “В 3ds Max” in the project, then pick the mounting point in Max. Press Esc or right-click to cancel picking.
+
+For an existing composition, open “Примерка и сравнение” in the project. If no code is visible, use “Связать с Max”. Select a part in Max, open Project link, refresh the list and match the project, room and eight-character code.
+
+Linking alone sends no changes. Check the code, preset, dimensions and H2. Choose Save to project and wait for confirmation from the portal. If the tab was closed, reopen it in the original browser. Compare both versions before resolving conflicts.
+
+<a id="new24"></a>
+
+## 24 new product codes and 254 designer presets
+
+These entries are in the catalogue and local Beta 15. Full Beta 13 and the starter archive do not include them. Use the full code including its suffix and the exact preset ID. The 260 photos include additional angles.
+
+Ceiling · LC0557, LC0632, LC0633, LC0634, LC0635, LC0636, LC0637, LC0638, LC0639, LC0640, LC0641, LC0642, LC0643, LC0644, LC0645, LC0646.
+
+Wall · LC0542-1, LC0554-1, LC0621-1, LC0626-1, LC0635-1.
+
+Floor · LC0621-2, LC0626-2, LC0635-2.
+
+[All 24 codes with dimensions and mounting types](catalog24.md)
 
 ## Verify the complete download from vargov.ru
 

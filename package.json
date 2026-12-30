@@ -2,7 +2,7 @@
   "name": "@vargov/mcp",
   "version": "0.5.0",
   "mcpName": "io.github.vargov3-spec/vargov-mcp",
-  "description": "Vargov®Design MCP server with 629 catalogue entries, multilingual configurator guides, production briefs, PRO project protection, optional local FBX and IFC4 export.",
+  "description": "Vargov®Design MCP server with 653 catalogue entries, multilingual configurator guides, production briefs, PRO project protection, optional local FBX and IFC4 export.",
   "type": "module",
   "license": "MIT",
   "author": "Vargov®Design (https://vargov.ru)",

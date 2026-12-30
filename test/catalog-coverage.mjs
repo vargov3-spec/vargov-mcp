@@ -10,7 +10,7 @@ const pkg=read('package.json'),m=read('data/manifest.json'),p=read('data/product
 const counts={version:pkg.version, artifacts:m.files.length,products:p.length,exactMatches:0,translated:0,configurable:0,schemes:0,withoutCalculation:0,freeSizeLinks:0,errors:[]};
 assert.equal(pkg.version,SERVER_VERSION);assert.equal(pkg.version,read('server.json').version);assert.equal(pkg.version,read('server.json').packages[0].version);
 for(const q of m.files){const buf=readFileSync('data/'+q.file);assert.equal(buf.length,q.bytes);assert.equal(createHash('sha256').update(buf).digest('hex'),q.sha256)}
-assert.equal(p.length,629);assert.equal(new Set(p.map(x=>x.code)).size,629);assert.equal(c.skus.length,384);
+assert.equal(p.length,653);assert.equal(new Set(p.map(x=>x.code)).size,653);assert.equal(c.skus.length,400);
 assert.deepEqual(Object.keys(read('data/guides-en.json').models).sort(),p.map(x=>x.code).sort());
 if (process.argv[2]) {
   const source=readFileSync(process.argv[2],'utf8').trim().split(/\r?\n/).map(x=>JSON.parse(x));
@@ -42,5 +42,5 @@ for(const v of p){
   }catch(error){counts.errors.push([v.code,error.message]);}
 }
 console.log(JSON.stringify({...counts,errors:counts.errors.slice(0,5),totalErrors:counts.errors.length},null,2));
-assert.equal(counts.errors.length,0);assert.equal(counts.translated,5032);assert.equal(counts.configurable,384);assert.equal(counts.schemes,372);
-assert.equal(counts.freeSizeLinks,363);
+assert.equal(counts.errors.length,0);assert.equal(counts.translated,5224);assert.equal(counts.configurable,400);assert.equal(counts.schemes,388);
+assert.equal(counts.freeSizeLinks,379);

@@ -12,14 +12,14 @@ const read = file => JSON.parse(readFileSync(new URL('../data/' + file, import.m
 const codes = read('products.json').map(p => p.code).sort();
 const open = read('open-skus.json');
 const calc = new Set(open.skus);
-const expected = { free: 363, frame: 4, ribbon: 10, chain: 3, jelly: 1, fixed: 3, archive: 65, individual: 94, catalog: 86 };
+const expected = { free: 379, frame: 4, ribbon: 10, chain: 3, jelly: 1, fixed: 3, archive: 73, individual: 94, catalog: 86 };
 const samples = {
   LC0631: 'free', LC0106: 'jelly', LC0066: 'individual', LC0564: 'archive', LC0023: 'catalog',
   LC0328: 'ribbon', LC0358: 'chain', LC0406: 'frame', 'LC0406-1': 'fixed', LC0606: 'fixed',
 };
-assert.equal(codes.length, 629);
+assert.equal(codes.length, 653);
 assert.equal(new Set(codes).size, codes.length);
-assert.equal(calc.size, 384);
+assert.equal(calc.size, 400);
 assert.deepEqual([...LANGS].sort(), ['ar', 'de', 'en', 'es', 'fr', 'it', 'ru', 'vi']);
 
 function checkLink(raw, code, lang) {
@@ -97,8 +97,8 @@ for (const lang of LANGS) {
     }
   }
   assert.deepEqual(totals, expected);
-  assert.equal(examples, 213);
-  assert.equal(variants, 2512);
+  assert.equal(examples, 238);
+  assert.equal(variants, 2766);
 }
 assert.equal(configurationGuide('LC9999', 'en'), null);
 assert.deepEqual(configurationGuide('LC0631', 'ru').sizes.available, ['L200', 'L300']);

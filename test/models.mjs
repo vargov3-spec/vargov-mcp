@@ -10,7 +10,12 @@ import { exportSchema, prepareRequest, verifyPair } from '../dist/export.js';
 
 const {examples,market} = JSON.parse(readFileSync(new URL('../data/ready-3d.json',import.meta.url),'utf8'));
 assert.equal(examples.length,394);
-assert.deepEqual(new Set(examples.map(x=>x.sku)),getData().openSet);
+// New calculation inputs are independent of the published FBX/IFC4 snapshot.
+const newCodes = JSON.parse(readFileSync(new URL('../integrations/3ds-max/catalog24.json',import.meta.url),'utf8'));
+const newInputs = newCodes.filter(row => row.anchor === 'ceiling').map(row => row.code);
+assert.equal(newInputs.length,16);
+assert.deepEqual(new Set(examples.map(x=>x.sku)),new Set([...getData().openSet].filter(code=>!newInputs.includes(code))));
+for (const code of newInputs) assert.equal(ready3D({code}).status,'no_ready_layout');
 assert.equal(new Set(examples.map(x=>[x.sku,x.mode??x.density].join('-'))).size,examples.length);
 assert.equal(Object.keys(market).length,1453);
 assert.equal(Object.values(market).filter(x=>x.sky).length,1399);
