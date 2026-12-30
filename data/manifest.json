@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T12:21:01.347Z",
+  "updated_at": "2026-12-30T12:45:39.200Z",
   "sources": {
     "vargov-ai-kb": "6e8bc2504251",
     "configurator": "0d0fce0591bf"
@@ -20,8 +20,8 @@
     {
       "file": "ready-3d.json",
       "from": "https://vargov.design/3d/",
-      "bytes": 380182,
-      "sha256": "607089fff17cd27003affb2d982a7cad8e3ffe8e4231683f4fed245e4f785320"
+      "bytes": 390900,
+      "sha256": "d4862ed6df5cc6a7878a552179338543f993951bd61a080bb1daf8519707d847"
     },
     {
       "file": "guides-ru.json",

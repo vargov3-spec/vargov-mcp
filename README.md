@@ -65,7 +65,7 @@
 
 ### Как получить модель
 
-Спросите «Покажи готовые варианты LC0631 с превью, FBX и IFC». Библиотека содержит 394 примера для 384 артикулов. У каждого примера свои размеры и расстановка. Для модели с фотографии уточните номер, например «Покажи LC0631, фото 10003, и ссылку на 3ddd». Сохраняйте буквы, дефисы и начальные нули. Пара для примерки и авторская сцена с фотографии могут отличаться.
+Спросите «Покажи готовые варианты LC0631 с превью, FBX и IFC». Библиотека содержит 410 примеров для 400 артикулов. У каждого примера свои размеры и расстановка. Для модели с фотографии уточните номер, например «Покажи LC0631, фото 10003, и ссылку на 3ddd». Сохраняйте буквы, дефисы и начальные нули. Пара для примерки и авторская сцена с фотографии могут отличаться.
 
 Для индивидуальной пары на своём компьютере добавьте поле `env` рядом с `command` в конфигурации локального сервера и перезапустите клиент. Укажите собственную папку абсолютным путём.
 
@@ -163,7 +163,7 @@ Use [the hosted MCP endpoint](https://vargov.ru/api/mcp) in compatible clients f
 
 ### Ready models and custom files
 
-Ask for “LC0631 ready previews with FBX and IFC4” or “LC0631, photo 10003 and its 3dsky listing”. The library contains 394 layouts for 384 codes. Preserve the exact photo ID, including leading zeros and suffixes. The marketplace listing belongs to the original image. The preview belongs to the downloadable example.
+Ask for “LC0631 ready previews with FBX and IFC4” or “LC0631, photo 10003 and its 3dsky listing”. The library contains 410 layouts for 400 codes. Preserve the exact photo ID, including leading zeros and suffixes. The marketplace listing belongs to the original image. The preview belongs to the downloadable example.
 
 For custom free layouts, add `"env": { "VARGOV_EXPORT_DIR": "/absolute/path/to/Models" }` alongside `command` in the local server configuration. Choose your own absolute folder path and restart the client. Without this setting, only the nine offline lookup tools are available.
 

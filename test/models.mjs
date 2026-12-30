@@ -9,13 +9,31 @@ import { ready3D } from '../dist/ready.js';
 import { exportSchema, prepareRequest, verifyPair } from '../dist/export.js';
 
 const {examples,market} = JSON.parse(readFileSync(new URL('../data/ready-3d.json',import.meta.url),'utf8'));
-assert.equal(examples.length,394);
-// New calculation inputs are independent of the published FBX/IFC4 snapshot.
+assert.equal(examples.length,410);
+// Each ceiling series in the 24-article release has one verified free-layout example.
 const newCodes = JSON.parse(readFileSync(new URL('../integrations/3ds-max/catalog24.json',import.meta.url),'utf8'));
 const newInputs = newCodes.filter(row => row.anchor === 'ceiling').map(row => row.code);
 assert.equal(newInputs.length,16);
-assert.deepEqual(new Set(examples.map(x=>x.sku)),new Set([...getData().openSet].filter(code=>!newInputs.includes(code))));
-for (const code of newInputs) assert.equal(ready3D({code}).status,'no_ready_layout');
+assert.equal(getData().openSet.size,400);
+assert.deepEqual(new Set(examples.map(x=>x.sku)),getData().openSet);
+for (const code of newInputs) {
+  const response=ready3D({code});
+  assert.equal(response.status,'examples',code);
+  assert.equal(response.examples.length,1,code);
+  const [sample]=response.examples;
+  assert.equal(sample.mode,undefined,code);
+  assert.equal(sample.density,'medium',code);
+  const source=examples.find(x=>x.sku===code);
+  assert.deepEqual(sample.sizes,source.sizes,code);
+  assert.deepEqual(sample.partSizes,source.partSizes,code);
+  assert.equal(sample.ifcElementCount,source.ifcElementCount,code);
+  const parts=JSON.parse(new URL(sample.parametersUrl).searchParams.get('qr'));
+  assert.equal(parts.reduce((sum,x)=>sum+x.qty,0),sample.elements,code);
+  if(sample.partSizes) assert.deepEqual(sample.partSizes,Object.fromEntries(parts.map(x=>[x.size,x.qty])),code);
+  const orientation=new URL(sample.parametersUrl).searchParams.get('orient')??'vertical';
+  assert.equal(ready3D({code,orientation}).examples[0].code,sample.code);
+  assert.deepEqual(ready3D({code,orientation:orientation==='horizontal'?'vertical':'horizontal'}).examples,[]);
+}
 assert.equal(new Set(examples.map(x=>[x.sku,x.mode??x.density].join('-'))).size,examples.length);
 assert.equal(Object.keys(market).length,1453);
 assert.equal(Object.values(market).filter(x=>x.sky).length,1399);
