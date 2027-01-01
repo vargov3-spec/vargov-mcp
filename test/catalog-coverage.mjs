@@ -36,6 +36,12 @@ for(const v of p){
       const url = new URL(buildConfiguratorLink({code, lengthMm:3000, widthMm:2200, heightMm:1000, sizes}).url);
       const axis = c.series[code].sh ? 'sh' : 'sd';
       assert.equal(url.searchParams.get(axis), c.series[code][axis].join(','));
+      // A display label does not always equal a URL parameter (e.g. paired elements).
+      for (const [i, label] of sizes.entries()) {
+        const pick = buildConfiguratorLink({code, lengthMm:3000, widthMm:2200, heightMm:1000, sizes:[label]});
+        assert.equal(new URL(pick.url).searchParams.get(axis), String(c.series[code][axis][i]), code+' '+label);
+        counts.singleSizeLinks = (counts.singleSizeLinks ?? 0) + 1;
+      }
       counts.freeSizeLinks++;
     }
     if(card.configurator.mount_scheme_1to1)counts.schemes++;

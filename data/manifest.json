@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-30T14:07:05.548Z",
+  "updated_at": "2027-01-01T09:50:25.211Z",
   "sources": {
-    "vargov-ai-kb": "6e8bc2504251",
-    "configurator": "0d0fce0591bf"
+    "vargov-ai-kb": "292b005e93ef",
+    "configurator": "33d352f663ba"
   },
   "files": [
     {
@@ -26,56 +26,56 @@
     {
       "file": "guides-ru.json",
       "from": "vargov-ai-kb/datasets/configurator-guides/ru.json",
-      "bytes": 2202555,
-      "sha256": "ac0c1893b45c08daaa9493d1d6983daee88ba8ca6b53d5ec4a8dbaeb7d361f85"
+      "bytes": 2202627,
+      "sha256": "fcf7111e2471386ff4a4ca3a1f007d18f0dc0a535444145a6b104b83fbc8520f"
     },
     {
       "file": "guides-en.json",
       "from": "vargov-ai-kb/datasets/configurator-guides/en.json",
-      "bytes": 1516291,
-      "sha256": "461910dec1b458e4ac1e3aaaf8fdd2d0ade8f6e38611d76d2d1d31b71670413e"
+      "bytes": 1516401,
+      "sha256": "3a873c612c7477eb608bd6f8a7e31064bd5348181b3a228baa29c66468586102"
     },
     {
       "file": "guides-de.json",
       "from": "vargov-ai-kb/datasets/configurator-guides/de.json",
-      "bytes": 1655235,
-      "sha256": "bf8b4627abb118ed650763002238c61e8c44aea0d733907fe41e686a6df7f442"
+      "bytes": 1655340,
+      "sha256": "9bc6650342096bea429ad5aee2e98cce9cf2a1ff4bb4777da66cf4ab197109bc"
     },
     {
       "file": "guides-fr.json",
       "from": "vargov-ai-kb/datasets/configurator-guides/fr.json",
-      "bytes": 1676024,
-      "sha256": "1039de1589782967dacf0cf31f3e620c4a0c3bf4c89c49e91083167bf356cdd9"
+      "bytes": 1676126,
+      "sha256": "fccf1a1ba803961f6533e9bcd6bbf489ed594a20e846bfdc5f62d57f6846a229"
     },
     {
       "file": "guides-it.json",
       "from": "vargov-ai-kb/datasets/configurator-guides/it.json",
-      "bytes": 1617885,
-      "sha256": "137002afb2e9df84d589e9efc7c0615b5b06cff3d6c20f105d1938464906b771"
+      "bytes": 1617986,
+      "sha256": "b1e85f400ebac41d6d7453f31a87f064e3e544556152fed4b3f629053404c5d3"
     },
     {
       "file": "guides-vi.json",
       "from": "vargov-ai-kb/datasets/configurator-guides/vi.json",
-      "bytes": 1781512,
-      "sha256": "8498c24e1fb66d5499ca658cca5f0e3d2417abd3cfd48612dd52a52a9015f230"
+      "bytes": 1781624,
+      "sha256": "59f4400efc7a20efcfadd092d7d9a6646938c0ef38859be9fdc1f0f861f39098"
     },
     {
       "file": "guides-es.json",
       "from": "vargov-ai-kb/datasets/configurator-guides/es.json",
-      "bytes": 1614060,
-      "sha256": "ec6fe2fdfef8ceeb5aaa6a09cfe71709d1432a4c28ef0a8d2cb36834b69ef60a"
+      "bytes": 1614160,
+      "sha256": "19533c4d30ffce1372d77816b1f8382ce280d26eee5fa81d87252dd0e5d1a618"
     },
     {
       "file": "guides-ar.json",
       "from": "vargov-ai-kb/datasets/configurator-guides/ar.json",
-      "bytes": 1981012,
-      "sha256": "222abaf99db0c868df53c385bd6fba688952b1f0505965ae4fe4e668b39080de"
+      "bytes": 1981116,
+      "sha256": "8f0648eccaeaf165777bd977a0b3b3b593f8c5730db7d9d03c2c19309f6303b3"
     },
     {
       "file": "products.json",
       "from": "vargov-ai-kb/datasets/products.json",
-      "bytes": 10335464,
-      "sha256": "e923224a4c7ad57d0f7f8e029c336ebeadd27a11c29288fc9f380aec71992f4e"
+      "bytes": 10336732,
+      "sha256": "576c1164c62c68b552e6c58dc020b1885bfff5b3452f6abcb936eaeaf64028fb"
     },
     {
       "file": "organization.jsonld",
@@ -86,8 +86,8 @@
     {
       "file": "brand-facts.json",
       "from": "vargov-ai-kb/references/brand-facts.json",
-      "bytes": 17505,
-      "sha256": "cd78e56161b0e7624a892268f57047dad252e0058f776206e253a52d8629de3f"
+      "bytes": 17508,
+      "sha256": "dbe080c98bb620d64c6f57629869c7ee69954d38d31c6081e4ac617b697da301"
     },
     {
       "file": "sketchfab-models.json",
@@ -110,14 +110,14 @@
     {
       "file": "open-skus.json",
       "from": "https://vargov.design/open-skus.json",
-      "bytes": 26023,
-      "sha256": "827af963cd2288d7f3716cf1eb4cb7a5317cc747d289773f49e337f68dea8abb"
+      "bytes": 26130,
+      "sha256": "3b673d79a922c17d4e0d78250082e3e2ed42a3ae730756dabd5bad0286c31bc4"
     },
     {
       "file": "llms-configurator.txt",
       "from": "https://vargov.design/llms.txt",
       "bytes": 2591,
-      "sha256": "9d60c7c5454ec4356ebe1e703c905c0638249e45bd4aca90185dabc358183c0d"
+      "sha256": "ae2ed95f055176930cea2b3046db1810ef56af7cff161ac2544409a6614b8fe6"
     },
     {
       "file": "ceramics.json",

@@ -12,7 +12,7 @@ Database: 478 catalogue articles have a 3D element here (329 of them with lit el
 
 Full calculations: 400 catalogue articles in total, including 399 with a 3D element. A full calculation includes a 3D layout for the room, an IFC4 model for BIM, a PDF specification and a tender sheet.
 
-Published article pages: 590 per language. On 399 of them the composition opens with a full calculation; 191 say “This composition is calculated individually”. 495 pages carry the element parameters table; the others are closed to search indexing (noindex) and left out of the sitemaps until the parameters are known.
+Published article pages: 592 per language. On 399 of them the composition opens with a full calculation; 193 say “This composition is calculated individually”. 519 pages carry the element parameters table; the others are closed to search indexing (noindex) and left out of the sitemaps until the parameters are known.
 
 ## Product pages
 

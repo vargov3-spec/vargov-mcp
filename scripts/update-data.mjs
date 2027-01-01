@@ -138,6 +138,7 @@ try {
   if (codes.size !== products.length || calculated.size !== open.skus.length ||
       open.skus.some(code => !codes.has(code))) throw new Error('Invalid catalogue or open SKU list');
   const modes = new Map();
+  const choices = new Map();
   for (const lang of languages) {
     const { models, specifications, pro } = JSON.parse(readFileSync(join(dataDir, 'guides-' + lang + '.json'), 'utf8'));
     if (Object.keys(models).length !== codes.size) throw new Error('Guide count mismatch for ' + lang);
@@ -147,6 +148,17 @@ try {
       if (g?.code !== code || g.lang !== lang || !g.steps?.length || !g.handoff?.brief ||
           calculated.has(code) !== ['free','ribbon','frame','chain','jelly','fixed'].includes(g.mode) ||
           (modes.has(code) && modes.get(code) !== g.mode)) throw new Error('Guide mismatch for ' + code + '/' + lang);
+      if (g.mode === 'free') {
+        const series = open.series[code];
+        const keys = series?.sh ?? series?.sd;
+        const labels = g.sizes?.available;
+        if (!keys?.length || keys.length !== new Set(keys).size ||
+            keys.length !== labels?.length || labels.length !== new Set(labels).size ||
+            !g.sizes.suggested?.length || g.sizes.suggested.some(x => !labels.includes(x)) ||
+            (choices.has(code) && choices.get(code) !== JSON.stringify(g.sizes)))
+          throw new Error('Size selector mismatch for ' + code + '/' + lang);
+        choices.set(code, JSON.stringify(g.sizes));
+      }
       modes.set(code, g.mode);
     }
   }
